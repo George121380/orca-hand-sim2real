@@ -6,10 +6,14 @@ The [ORCA Hand](https://www.orcahand.com) v1, a 17-DoF tendon-driven robot hand,
 STS3215 serial-bus servos — plus the tools to measure the hand, line it up with its official MuJoCo model, and the
 learning experiments run on it.
 
-![Real hand with the simulated model drawn on top](docs/media/align_random.gif)
+<p align="center">
+  <img src="docs/media/cube_hero.webp" width="100%" alt="The real hand turning a cube to random target orientations">
+</p>
 
-*The real hand in random poses, filmed by two cameras. Coloured lines are the official MuJoCo model, posed from the
-servo readings through the calibrated joint mapping. These poses were not used for calibration.*
+*The real hand turning a 55 mm cube to random target orientations (3x speed). The policy was trained only in
+simulation. Coloured faces: the cube pose tracked from its tags in each camera; top right: the current goal, which flies
+onto the cube when it is reached. 8 goals in a row within 90 s —
+[full run](docs/media/cube_real_p16_8goals.mp4) · [how it was done](algorithms/cube_reorientation).*
 
 ## What is here
 
@@ -29,9 +33,10 @@ unmodified official model is rendered over the photos and a bundle adjustment so
 poses at once (analytic Jacobians, Huber loss, 14 worker processes, about 14 minutes). Held-out random poses are fitted
 as well as the calibration poses, and the same run tells whether the hand itself changed since the last calibration.
 
-| Simulation | Real hand |
-|---|---|
-| ![cube in simulation](docs/media/cube_sim.gif) | ![cube on the real hand](docs/media/cube_real_flips.gif) |
+![Real hand with the simulated model drawn on top](docs/media/align_random.gif)
+
+*Random poses that were not used for calibration. Coloured lines: the official MuJoCo model, posed from the servo
+readings through the calibrated joint mapping.*
 
 **A servo model measured, not guessed.** 80 ms dead time, a firmware acceleration cap of 5000 ticks/s², 1900 ticks/s
 top speed, 0.78 amplitude at 2 Hz. A delay plus rate limits reproduces the real tracking within 0.04 in amplitude;
@@ -45,6 +50,10 @@ the thumb tip, simulated policies that flipped the cube by tossing it (which the
 orientations the policy had rarely seen. After fixing those, the hand reaches 8 random goals in a row within 90 s and
 3.6 goals per minute on average, against 20.9 in simulation. The cube folder lists what helped, what did not, and the
 remaining failure: the cube slowly drifts toward the fingertips.
+
+| Simulation | Real hand (8 goals in 65 s, 4x speed) |
+|---|---|
+| ![cube in simulation](docs/media/cube_sim.gif) | ![cube on the real hand](docs/media/cube_real_8in65.gif) |
 
 ## Repository layout
 
