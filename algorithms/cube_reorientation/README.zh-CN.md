@@ -5,9 +5,15 @@
 手心朝上，把一个每面都贴了 AprilTag 的 55 mm 方块翻到指定的面朝上。策略在仿真里训练，舵机模型来自实测数据，关节映射
 来自[真机-仿真对齐](../real2sim_alignment)；之后在真手上运行，用两台相机跟踪方块。
 
-| 仿真（策略 + 规划器，左边是目标姿态） | 第一次真机测试（向手腕方向翻，6.7 秒） |
+| 真手，策略 p16：随机目标，90 秒内连续完成 8 个（[完整视频](../../docs/media/cube_real_p16_8goals.mp4)） |
+|---|
+| ![real](../../docs/media/cube_real_flips.gif) |
+
+彩色面：每一帧都用二维码重新估计的方块位姿。右上角：同一台相机视角下的目标姿态；完成一个目标时，它会飞到方块上。4 倍速播放。
+
+| 仿真（策略 + 规划器，左边是目标姿态） | 第一次真机测试，2026-12-01（向手腕方向翻，6.7 秒） |
 |---|---|
-| ![sim](../../docs/media/cube_sim.gif) | ![real](../../docs/media/cube_real.gif) |
+| ![sim](../../docs/media/cube_sim.gif) | ![first real test](../../docs/media/cube_real.gif) |
 
 ## 方法
 
@@ -44,17 +50,39 @@
 
 ## 真机上
 
-整条链路已经跑通：两台 RealSense 跟踪方块（两路估计相差 2–3 mm），numpy 版策略和规划器以 20 Hz 运行，舵机模型预测的
-关节角和真机相差 1–4°，安全停机正常。但任务成功率还没有迁移过来：**大约 13 次启动的测试里完成了 3 个基本动作**
-（向手腕翻可以完成；±90° 转动卡在 30–45°），而同样设置下仿真每分钟能完成约 19 个目标。
+**结果（2026-12-02）。** 目标在全部 24 种朝向里随机选取，策略 p16 两次在 90 秒内**连续完成 8 个目标**，14 次运行平均
+每分钟 3.6 个（两个 checkpoint，15.8 分钟完成 56 个）。大部分目标需要向手腕方向翻，所以方块是真的被翻面，而不只是水平转动。
+如果目标只限于绕竖直轴转 ±90°，旧一些的策略 90 秒内连续完成 13 个。每一次运行都列在
+[`results/real_hand_20261202.md`](results/real_hand_20261202.md)。
 
-我们认为差距来自（按可能性排序）：
+第一次真机测试（2026-12-01）大约 13 次运行只完成 3 个基本动作。后来缩小差距的几件事，按作用大小排序：
 
-1. MuJoCo 用手掌网格的凸包做碰撞，凸包把掌心的凹陷填高了最多 1 cm，仿真里方块的位置比真手上高。
-2. 腱绳伸长：受力时手指被推回去，而编码器仍显示"到位"，恰好在需要用力的时候策略的观测是错的。
+1. **硬件：掉了一块硅胶垫。** 夜里测试时拇指指尖的硅胶垫掉了。把真机指令放进仿真重放，只去掉这一块垫、其余皮肤件仍按硅胶时，
+   仿真和真机最吻合；闭环仿真里少了它，每分钟完成数从 12.4 降到 4.0。第一步是把它装回去。
+2. **仿真里的策略在“抛”方块。** 把仿真里一次成功的翻转逐帧拆开看，方块被抬高约 17 mm，在空中 0.2 秒内转了 40°。真手做不到
+   这一点：力气稍大方块就飞出去，稍小就被顶起 25–30° 又落回去，这正是之前的策略在真机上的表现。p15 在训练时，方块比静止高度
+   高出 13 mm 以上、或转速超过 4 rad/s 就扣分，每一步关节目标最多变化 0.15 rad（和真机一致）。仿真里方块被抬起的时间减半，
+   第一次真机运行就在 60 秒内完成了 4 个目标。
+3. **没见过的起始朝向。** 训练时每个回合都从同一面朝上开始，其他朝向只有在翻转成功之后才会出现。一次从 ID2 朝上开始的运行里，
+   p15 一动不动卡了 85 秒。p16 让回合从全部 24 种朝向开始。
+4. **运行时的细节**（[`deploy/`](deploy)）：每一步关节目标最多变化 0.15 rad（原来有的步长达到 0.4–0.5 rad）；方块离当前子目标
+   超过 120° 时重新规划，即使它斜靠在手指上；松开舵机之前先回到托住方块的休息姿势，方块留在手里直接接下一次；两次运行之间，
+   方块离掌心 65 mm 以内会被自动拨回中间。
 
-后续版本用手掌的凸分解和更软的关节（[`scripts/palm_decomp.py`](scripts/palm_decomp.py)），在改过的仿真里达到每分钟 15.4
-个，但真机上还没有看到改善。
+在真机上没有帮助的尝试：全部按 PLA 低摩擦训练（那个仿真里每分钟 11 个，真手 0 个）、更难的随机化（更软的关节、更小的力）、
+把手腕固定往手腕方向倾斜（翻转变容易了，但水平转会把方块往侧面推出去）。加了“离开掌心中央扣分”的版本（p17）在仿真里让方块
+更靠中间，但 4 次真机运行没有更好。
+
+还没解决的问题：
+
+- **往指尖方向漂。** p16 每一次提前结束的运行里，方块都是先往指尖方向离开掌心中央（x 方向 37–54 mm），然后从指尖那边掉下去。
+- **翻转成功率和朝上的面有关。** 从 ID5 朝上开始的翻转 36 次只成功 13 次，其他面 50–78 %。仿真里没有这种差别，可能是打印出来的
+  方块本身不对称（比如贴着打印平台的那一面）。
+
+顺带测了手腕：17 号舵机的纯延迟 56–77 ms，8.8° 阶跃 0.25 秒到 90 %（0.5 / 1 / 2 Hz 跟随比例 0.97 / 0.95 / 0.64）；舵机每走
+1 个刻度，手掌绕手腕轴转 0.0485°（[`deploy/tools/wrist_response.py`](deploy/tools/wrist_response.py)、
+[`deploy/tools/wrist_calib.py`](deploy/tools/wrist_calib.py)）。运行程序可以让手腕保持倾斜，并把跟踪到的方块位姿换算到手掌坐标系
+（`--wrist-tilt-deg`）。
 
 ## 目录
 
@@ -62,9 +90,13 @@
 |---|---|
 | `orca_rl/` | 环境（`env.py`）、场景构建、舵机模型、手部参数、PPO、方块任务 |
 | `scripts/` | `train.py`、`evaluate.py`、`eval_planner.py`、导出、舵机回放、压力测试、遮挡分析 |
-| `params/hand_20261130/` | 发布的策略训练时用的关节映射和舵机响应 |
-| `exports/cube55-prim-final/` | TorchScript actor、接口说明和训练 checkpoint |
-| `deploy/` | 真机运行：numpy 策略、规划器、双相机二维码跟踪、标定、贴纸检查（[说明](deploy/README.md)） |
+| `params/hand_20261130/` | 策略训练时用的关节映射和舵机响应 |
+| `configs/` | 第一次真机测试之后各次训练的参数，以及得到 p16 的接力顺序（[说明](configs/README.md)） |
+| `exports/cube55-p16/` | **真机上最好的策略**：TorchScript actor、运行时用的 numpy 策略、接口说明、checkpoint |
+| `exports/cube55-prim-final/` | 第一次发布的策略（p6）：TorchScript actor、接口说明和训练 checkpoint |
+| `results/` | 仿真评估结果和真机运行表（[2026-12-02](results/real_hand_20261202.md)） |
+| `deploy/` | 真机运行：numpy 策略、规划器、双相机二维码跟踪、标定、贴纸检查、连续测试脚本、叠加视频（[说明](deploy/README.md)） |
+| `deploy/tests/` | 离线测试，以及仿真-真机对照工具：`replay_sysid.py`（把真机指令放进仿真重放）、`replay_attempts.py`（从真机起始状态开始仿真）、`drop_precursors.py`（用真机控制器做闭环仿真） |
 | `print/` | 55 mm 方块模型和二维码贴纸生成脚本 |
 
 ## 运行
@@ -76,7 +108,16 @@ pip install -r requirements-train.txt                # torch、mujoco、mujoco-w
 # 评估发布的策略（60 秒随机目标）
 python scripts/eval_planner.py --checkpoint exports/cube55-prim-final/checkpoint.pt --seconds 60 --video 1
 
-# 训练：先学一个 90° 转动，再学三个基本动作
+# p16 在闭环仿真里用真机控制器运行（方块从任意朝向开始）
+python scripts/palm_decomp.py                        # 只需一次，需要 coacd
+python deploy/tests/drop_precursors.py --policy exports/cube55-p16/policy.npz --checkpoint exports/cube55-p16/checkpoint.pt \
+    --worlds 96 --seconds 45 --replan 10 --max-step 0.15 \
+    --set '{"env.kp_range":[0.15,0.5],"env.scene.wrist_wall":true,"env.scene.gravity_up":[0.04,0.011,0.999],"start_any_face":true}'
+
+# 真手（在 deploy/ 目录下）：3 次 90 秒随机目标，录像并生成叠加视频
+cd deploy && tools/loop.sh 3 90 --policy assets/policy_p16.npz --max-step 0.15
+
+# 从头训练：先学一个 90° 转动，再学三个基本动作（之后的接力见 configs/README.md）
 python scripts/train.py --stage yaw90 --worlds 4096 --updates 2000 --entropy 0 --init-logstd -1.2 --max-logstd -0.7 \
     --set '{"action_mode":"abs"}' --out runs/yaw90
 python scripts/train.py --stage prim --init runs/yaw90/latest.pt --reset-logstd -1.2 --worlds 4096 --updates 20000 \

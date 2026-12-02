@@ -92,7 +92,7 @@ def main():
     (out / 'scene.xml').write_text(env.e.info.xml)
     T, N = a.rollout, env.n
     S = {k: torch.zeros((T, N, *shape), device='cuda') for k, shape in dict(
-        obs=(env.actor_dim,), critic=(env.critic_dim,), action=(env.action_dim,), logp=(), value=(), reward=(), done=()).items()}
+        obs=(env.actor_dim,), critic=(env.critic_dim,), action=(env.action_dim,), logp=(), value=(), reward=(), done=(), mask=()).items()}
     obs, critic = env.obs()
     t0 = time.monotonic()
     for update in range(start + 1, start + a.updates + 1):
@@ -106,6 +106,7 @@ def main():
                 (obs, critic), rew, done, timeouts, final, info = env.step(act)
                 rew = rew + ppo.gamma * agent.value(final[1]) * timeouts
                 S['reward'][t] = rew; S['done'][t] = done.float()
+                S['mask'][t] = info['acted'].float() if 'acted' in info else 1.0
                 succ += float(info['success'].float().mean())
             last_value = agent.value(critic)
         stats = ppo.update(S, last_value)

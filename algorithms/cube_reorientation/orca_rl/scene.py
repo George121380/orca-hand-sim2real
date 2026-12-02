@@ -33,6 +33,13 @@ class SceneConfig:
     ls_iterations: int = 40
     lock_thumb_dip: bool = False
     wrist_block_mm: float | None = None   # height of the real wrist base above the palm top
+    # slanted wrist wall measured on the real hand 2026-12-02 from tag 320 (20 mm, lies on it): a plane through
+    # wall_point_mm (relative to palm centre x/y and palm top z) with inward normal wall_normal; collides with the cube only
+    wrist_wall: bool = False
+    wall_point_mm: tuple = (-60.0, -7.0, 26.0)
+    wall_normal: tuple = (0.82, 0.0, 0.57)
+    gravity_up: tuple = (0.0, 0.0, 1.0)   # true "up" in the palm frame (real hand: (0.04, 0.011, 0.999) by the D435i IMU)
+    remove_collision: tuple = ()          # collision meshes to drop, by name substring (e.g. "thumb_dp_skin": the thumb-tip silicone pad came off)
     palm_decomp: bool = False             # palm collision = convex decomposition (keeps the palm cup) instead of one hull
     kp: float = 8.0
     force_limit: float = .30
@@ -82,6 +89,11 @@ def build(params: HandParams, cfg: SceneConfig):
                         ET.SubElement(asset, "mesh", name=mn, file=str(dec / f))
                         ng = ET.SubElement(body, "geom", **{kk: vv for kk, vv in g.attrib.items() if kk != "mesh"})
                         ng.set("mesh", mn)
+    if cfg.remove_collision:
+        for body in root.iter('body'):
+            for g in list(body.findall('geom')):
+                if g.get('class') == 'right_collision' and any(k in (g.get('mesh') or '') for k in cfg.remove_collision):
+                    body.remove(g)
     for body in root.iter('body'):
         if body.get('name') == 'right_tower':
             for g in body.findall('geom'):
@@ -89,8 +101,10 @@ def build(params: HandParams, cfg: SceneConfig):
                     g.set('contype', '0'); g.set('conaffinity', '0')
                 else:
                     g.set('rgba', '.35 .38 .42 .3')
+    up = np.asarray(cfg.gravity_up, float); up /= np.linalg.norm(up)
     ET.SubElement(root, 'option', timestep=str(cfg.timestep), integrator='implicitfast', solver=cfg.solver,
-                  iterations=str(cfg.iterations), ls_iterations=str(cfg.ls_iterations), cone='pyramidal')
+                  iterations=str(cfg.iterations), ls_iterations=str(cfg.ls_iterations), cone='pyramidal',
+                  gravity=' '.join(f'{-9.81 * v:.5f}' for v in up))
     vis = ET.SubElement(root, 'visual')
     ET.SubElement(vis, 'global', offwidth='1280', offheight='960')
     eq = ET.SubElement(root, 'equality')
@@ -105,12 +119,22 @@ def build(params: HandParams, cfg: SceneConfig):
         top = .1564 + h
         ET.SubElement(world, 'geom', name='wrist_block', type='box', pos=f'.075 .04 {top - .03}',
                       size='.018 .055 .03', rgba='.2 .2 .22 1')
+    if cfg.wrist_wall:
+        n = np.asarray(cfg.wall_normal, float); n /= np.linalg.norm(n)
+        T = np.array([PALM_CENTER[0], PALM_CENTER[1], .1564]) + np.asarray(cfg.wall_point_mm) / 1000
+        hx = .03
+        c = T - n * hx
+        phi = float(np.arctan2(-n[2], n[0]))                # rad (compiler angle=radian): box +x face normal onto n
+        ET.SubElement(world, 'geom', name='wrist_wall', type='box', pos=' '.join(f'{v:.5f}' for v in c),
+                      size=f'{hx} .06 .06', euler=f'0 {phi:.3f} 0', contype='2', conaffinity='2', rgba='.2 .2 .22 1')
     if cfg.obj == 'cube':
         h = cfg.cube_size / 2
         b = ET.SubElement(world, 'body', name='object', pos=f'{PALM_CENTER[0]} {PALM_CENTER[1]} {.1564 + h + .005}')
         ET.SubElement(b, 'freejoint', name='object_free')
-        ET.SubElement(b, 'geom', name='object_geom', type='box', size=f'{h} {h} {h}', mass=str(cfg.cube_mass),
-                      friction=f'{cfg.friction} .005 .0001', condim='4', rgba='.96 .78 .35 1')
+        og = ET.SubElement(b, 'geom', name='object_geom', type='box', size=f'{h} {h} {h}', mass=str(cfg.cube_mass),
+                           friction=f'{cfg.friction} .005 .0001', condim='4', rgba='.96 .78 .35 1')
+        if cfg.wrist_wall:
+            og.set('contype', '3'); og.set('conaffinity', '3')
         # Non-colliding face colours matching tag IDs: +x red(0) +y green(2) +z blue(4)
         for axis, color in ((0, '.85 .15 .1 1'), (1, '.15 .7 .3 1'), (2, '.15 .4 .9 1')):
             p = np.zeros(3); p[axis] = h + .0002

@@ -36,11 +36,19 @@ class CubeConfig:
     horizon: int = 600                 # 30 s at 20 Hz
     max_successes: int = 50
     history: int = 3
+    vis_bias_mm: tuple = (0.0, 0.0, 0.0)  # per-episode constant offset of the tracked cube position (camera calibration error)
+    vis_bias_deg: float = 0.0             # ... and of its orientation
     start_xy_mm: float = 0.0           # settled-start cache: drop the cube at +-this offset (x, y) ...
     start_yaw_deg: float = 0.0         # ... and +-this yaw, so episodes do not all start from one pose
     start_passes: int = 2
+    start_any_face: bool = False       # settled starts from any of the 24 face-aligned orientations (not only the model one)
     action_mode: str = 'delta'         # 'delta': target += action_delta*a ; 'abs': target -> EMA toward rest + a*half_range
     action_ema: float = .35            # abs mode: fraction of the way to the commanded pose per step
+    # settle pauses (abs mode): after a success, with this probability the hand is driven to the rest pose (action 0)
+    # for pause_steps so the cube falls back into the cup; the next move then starts from a settled cube, as on the
+    # real hand. Paused steps are masked out of the policy loss (info["acted"] = False).
+    pause_prob: float = 0.0
+    pause_steps: tuple = (10, 30)
     # simulated tag tracker
     vis_delay_steps: tuple = (1, 3)    # 50-150 ms
     vis_pos_noise: float = .002
@@ -56,6 +64,12 @@ class CubeConfig:
     w_barrier: float = 0.0             # per cm of horizontal offset beyond barrier_radius (0 = off)
     barrier_radius: float = .025
     w_joint_vel: float = .0005
+    # no-toss (real hand cannot repeat sim tosses): cube height above home beyond lift_free (per cm), spin beyond angvel_free
+    w_lift: float = 0.0
+    lift_free: float = .013
+    w_obj_angvel: float = 0.0
+    angvel_free: float = 4.0
+    max_step: float = 0.0              # abs mode: cap per-step target change (rad), like run.py --max-step; 0 = off
 
 
 class CubeReorientEnv:
@@ -72,9 +86,11 @@ class CubeReorientEnv:
         self.goal = z(n, 4); self.goal[:, 0] = 1
         self.last_action = z(n, J); self.steps = torch.zeros(n, dtype=torch.long, device=device)
         self.hold = torch.zeros(n, dtype=torch.long, device=device); self.successes = z(n)
+        self.pause = torch.zeros(n, dtype=torch.long, device=device)
         self.prev_dist = z(n)
         K = cfg.vis_delay_steps[1] + 1
         self.vis_buf = z(K, n, 7); self.vis_idx = 0
+        self.vis_bias_p = z(n, 3); self.vis_bias_q = torch.zeros(n, 4, device=self.device); self.vis_bias_q[:, 0] = 1
         self.vis_k = torch.ones(n, dtype=torch.long, device=device)
         self.vis_obs = z(n, 7); self.vis_age = z(n)
         self.frame_dim = 3 * J + 3 + 6 + 1 + 6 + 6
@@ -158,7 +174,8 @@ class CubeReorientEnv:
                 yaw = (2 * torch.rand(self.n, device=self.device, generator=g) - 1) * math.radians(c.start_yaw_deg)
                 e.q[:, o:o + 7] = drop
                 e.q[:, o:o + 2] += dxy
-                e.q[:, o + 3:o + 7] = torch.stack((torch.cos(yaw / 2), 0 * yaw, 0 * yaw, torch.sin(yaw / 2)), -1)
+                qy = torch.stack((torch.cos(yaw / 2), 0 * yaw, 0 * yaw, torch.sin(yaw / 2)), -1)
+                e.q[:, o + 3:o + 7] = quat_mul(qy, self._aligned_random(self.n)) if c.start_any_face else qy
                 e.v[:, ov:ov + 6] = 0
             for _ in range(settle_steps):
                 e.physics()
@@ -201,9 +218,16 @@ class CubeReorientEnv:
         if self.cfg.stage in ('face24', 'prim'):
             quat = self._snap_aligned(quat)   # goals chain from the nearest face-aligned pose
         self.goal[ids] = self._next_goal(ids, quat)
-        self.last_action[ids] = 0; self.steps[ids] = 0; self.hold[ids] = 0; self.successes[ids] = 0
+        self.last_action[ids] = 0; self.steps[ids] = 0; self.hold[ids] = 0; self.successes[ids] = 0; self.pause[ids] = 0
         self.prev_dist[ids] = quat_angle(quat_mul(self.goal[ids], quat_conj(quat)))
-        pose7 = torch.cat((pos, quat), -1)
+        c_ = self.cfg; g_ = e.gen
+        if any(c_.vis_bias_mm) or c_.vis_bias_deg:
+            bmm = torch.as_tensor(c_.vis_bias_mm, device=self.device, dtype=torch.float32) / 1000
+            self.vis_bias_p[ids] = (2 * torch.rand(m, 3, device=self.device, generator=g_) - 1) * bmm * e.cfg.randomize
+            ax_ = torch.randn(m, 3, device=self.device, generator=g_)
+            an_ = torch.rand(m, device=self.device, generator=g_) * math.radians(c_.vis_bias_deg) * e.cfg.randomize
+            self.vis_bias_q[ids] = axis_angle_quat(ax_, an_)
+        pose7 = torch.cat((pos + self.vis_bias_p[ids], quat_mul(self.vis_bias_q[ids], quat)), -1)
         self.vis_buf[:, ids] = pose7; self.vis_obs[ids] = pose7; self.vis_age[ids] = 0
         lo, hi = self.cfg.vis_delay_steps
         self.vis_k[ids] = torch.randint(lo, hi + 1, (m,), device=self.device, generator=e.gen)
@@ -215,7 +239,7 @@ class CubeReorientEnv:
         e, c = self.e, self.cfg
         pos, quat = e.object_pose()
         K = self.vis_buf.shape[0]
-        self.vis_buf[self.vis_idx % K] = torch.cat((pos, quat), -1)
+        self.vis_buf[self.vis_idx % K] = torch.cat((pos + self.vis_bias_p, quat_mul(self.vis_bias_q, quat)), -1)
         delayed = self.vis_buf[(self.vis_idx - self.vis_k) % K, torch.arange(self.n, device=self.device)]
         self.vis_idx += 1
         r = e.cfg.randomize
@@ -253,9 +277,15 @@ class CubeReorientEnv:
     def step(self, action):
         e, c = self.e, self.cfg
         a = action.clamp(-1, 1)
+        paused = self.pause > 0
+        if c.pause_prob > 0:
+            a = torch.where(paused[:, None], torch.zeros_like(a), a)    # rest pose; the policy sees last_action = 0
         if c.action_mode == 'abs':
             desired = e.rest + a * .5 * (e.hi - e.lo)     # a = 0 -> the cupped rest pose
-            e.target = (e.target + c.action_ema * (desired - e.target)).clamp(e.lo, e.hi)
+            step_ = c.action_ema * (desired - e.target)
+            if c.max_step > 0:
+                step_ = step_.clamp(-c.max_step, c.max_step)
+            e.target = (e.target + step_).clamp(e.lo, e.hi)
         else:
             e.target = (e.target + e.cfg.action_delta * a).clamp(e.lo, e.hi)
         e.physics()
@@ -267,7 +297,8 @@ class CubeReorientEnv:
         finite = torch.isfinite(e.q).all(-1) & torch.isfinite(e.v).all(-1)
         dropped |= ~finite
         self.hold = torch.where(dist < c.success_tol, self.hold + 1, torch.zeros_like(self.hold))
-        success = (self.hold >= c.hold_steps) & ~dropped
+        self.hold = torch.where(paused, torch.zeros_like(self.hold), self.hold)
+        success = (self.hold >= c.hold_steps) & ~dropped & ~paused
         jv = e.v[:, e.vi]
         reward = (c.w_rot / (dist + .1)
                   + c.w_progress * (self.prev_dist - dist).clamp(-.3, .3)
@@ -276,7 +307,9 @@ class CubeReorientEnv:
                   - c.w_pos * offset.square().sum(-1)
                   - c.w_barrier * 100 * (offset[:, :2].norm(dim=-1) - c.barrier_radius).clamp_min(0)
                   - c.w_action_rate * (a - self.last_action).square().sum(-1)
-                  - c.w_joint_vel * jv.square().sum(-1))
+                  - c.w_joint_vel * jv.square().sum(-1)
+                  - c.w_lift * 100 * (offset[:, 2] - c.lift_free).clamp_min(0)
+                  - c.w_obj_angvel * (ang.norm(dim=-1) - c.angvel_free).clamp_min(0).square())
         reward = torch.nan_to_num(reward, nan=-c.drop_penalty, posinf=0., neginf=-c.drop_penalty)
         # new goals for successes
         sid = success.nonzero().flatten()
@@ -284,6 +317,12 @@ class CubeReorientEnv:
             self.goal[sid] = self._next_goal(sid, self.goal[sid])
             self.hold[sid] = 0
             self.successes[sid] += 1
+            if c.pause_prob > 0:
+                lo_, hi_ = c.pause_steps
+                go = torch.rand(len(sid), device=self.device, generator=e.gen) < c.pause_prob
+                k_ = torch.randint(lo_, hi_ + 1, (len(sid),), device=self.device, generator=e.gen)
+                self.pause[sid] = torch.where(go, k_, torch.zeros_like(k_))
+        self.pause = torch.where(paused, self.pause - 1, self.pause)
         self.prev_dist = quat_angle(quat_mul(self.goal, quat_conj(quat)))
         self.last_action = a
         self.steps += 1
@@ -300,7 +339,7 @@ class CubeReorientEnv:
             for k in self.ep:
                 self.ep[k] = self.ep[k][-2048:]
             self.reset(ids)
-        info = dict(success=success, dropped=dropped, dist=dist)
+        info = dict(success=success, dropped=dropped, dist=dist, acted=~paused)
         return self.obs(), reward, done, timeout & ~dropped, final, info
 
     def episode_stats(self):

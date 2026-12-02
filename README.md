@@ -18,7 +18,7 @@ servo readings through the calibrated joint mapping. These poses were not used f
 | [**Hardware**](hardware) | bill of materials (~CNY 2,230), 9 printed parts for the STS3215 build, servo map, build notes | built and in use | |
 | [**Servo tools**](tools) | own STS3215 driver and CLI (345 Hz sync read), bench characterisation of all 16 finger servos | measured | |
 | [**Real-to-sim alignment**](algorithms/real2sim_alignment) | ticks -> joint angle for 16 joints and both camera poses, from photos only | 1.4 px (~0.4 mm) outline error | |
-| [**Cube reorientation**](algorithms/cube_reorientation) | GPU PPO with a measured servo model, primitives chained by a planner | full loop runs; first primitives done | 20.9 goals/min, 0.6 % drops |
+| [**Cube reorientation**](algorithms/cube_reorientation) | GPU PPO with a measured servo model, primitives chained by a planner | 8 random goals in a row within 90 s; 3.6 goals/min | 20.9 goals/min, 0.6 % drops |
 | [**Teleoperation & gestures**](algorithms/teleop_and_gestures) | webcam -> MediaPipe -> ORCA retargeting; PPO gesture tracking | not tested | 19 FPS live; 100 % gesture success |
 | [**Pen spinning**](algorithms/pen_spinning) | two attempts and what they taught | not reached | 30° turn at 81 % |
 
@@ -31,7 +31,7 @@ as well as the calibration poses, and the same run tells whether the hand itself
 
 | Simulation | Real hand |
 |---|---|
-| ![cube in simulation](docs/media/cube_sim.gif) | ![cube on the real hand](docs/media/cube_real.gif) |
+| ![cube in simulation](docs/media/cube_sim.gif) | ![cube on the real hand](docs/media/cube_real_flips.gif) |
 
 **A servo model measured, not guessed.** 80 ms dead time, a firmware acceleration cap of 5000 ticks/s², 1900 ticks/s
 top speed, 0.78 amplitude at 2 Hz. A delay plus rate limits reproduces the real tracking within 0.04 in amplitude;
@@ -39,9 +39,12 @@ the cube policy is trained against it.
 
 ![Servo step response](docs/media/actuator_step.png)
 
-**Honest about the gap.** In simulation the cube policy reaches 20.9 goals per minute; on the real hand the whole loop
-(two-camera tag tracking, numpy policy at 20 Hz, safety stops) runs, but only the simplest primitive transfers so far.
-The cube folder lists the two causes we believe in — the palm's convex collision hull and tendon stretch under load.
+**Closing the sim-to-real gap, one cause at a time.** The first real tests completed 3 primitives in about 13 runs.
+Replaying real commands in simulation and comparing frame by frame found the causes: a silicone pad that had come off
+the thumb tip, simulated policies that flipped the cube by tossing it (which the real hand cannot repeat), and starting
+orientations the policy had rarely seen. After fixing those, the hand reaches 8 random goals in a row within 90 s and
+3.6 goals per minute on average, against 20.9 in simulation. The cube folder lists what helped, what did not, and the
+remaining failure: the cube slowly drifts toward the fingertips.
 
 ## Repository layout
 

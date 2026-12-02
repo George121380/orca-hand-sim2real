@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import signal
 import sys
 import time
@@ -25,8 +26,10 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from cube_deploy.core import (ASSETS, FACE_AXES, PRIM_NAMES, Controller, Planner, Policy, load_constants,  # noqa: E402
+from cube_deploy.core import (ASSETS, FACE_AXES, PRIM_NAMES, Controller, CubeGuard, Planner, Policy, load_constants,  # noqa: E402
                               quat_angle, quat_conj, quat_mul, quat_to_mat)
+
+from cube_deploy.hand import WRIST_ID  # noqa: E402
 
 TRAINING_MAPPING_SHA = '5af66cf9728236a62eda4b9ea459c9728fc6fdbc28c7a221b8d41c1c41f9ca91'
 # mappings checked against the training one (python run.py check prints the per-joint comparison) and accepted
@@ -136,8 +139,11 @@ class Tasks:
             self.q = [('tag', int(g)) for g in a.goals]
         else:
             self.q = None    # random forever
+        self.yaw_only = bool(getattr(a, 'random_yaw', False))   # random targets 90 deg about the vertical (no flips)
 
     def next(self, cur):
+        if self.q is None and self.yaw_only:
+            return int(self.planner.nxt[cur, PRIM_NAMES.index(('yaw_plus', 'yaw_minus')[int(self.rng.integers(2))])])
         if self.q is None:
             t = int(self.rng.integers(24))
             while t == cur:
@@ -219,13 +225,120 @@ def mode_rest(a, const):
         log.save(meta)
 
 
+def mode_recenter(a, const):
+    """Cube resting off-centre on the fingers: from the cupped rest pose curl the four fingers further (MCP +mcp_delta,
+    PIP +pip_delta, slowly), hold, and go back to rest, so the cube slides back toward the palm centre. In the sim
+    (deploy/tests/recenter_sim.py, cube 40 mm out) +0.8/+0.6 rad brought it to ~20 mm with no extra drops."""
+    log = Logger('recenter')
+    hand = open_hand(const)
+    guard = make_guard(hand, a)
+    meta = dict(mode='recenter', args=vars(a))
+    rest = np.array(const['rest'], float); lo, hi = np.array(const['lower']), np.array(const['upper'])
+    curl = rest.copy()
+    for i, j in enumerate(const['joints']):
+        if j.split('_')[0] in ('index', 'middle', 'ring', 'pinky'):
+            if j.endswith('_mcp'):
+                curl[i] += a.mcp_delta
+            elif j.endswith('_pip'):
+                curl[i] += a.pip_delta
+    curl = np.clip(curl, lo, hi)
+    try:
+        log.event(f'rest pose (torque limit {a.move_tl})')
+        hand.go_to(const['rest'], guard, tl_move=a.move_tl)
+        time.sleep(.5)
+        log.event(f'curling the fingers: MCP +{a.mcp_delta} rad, PIP +{a.pip_delta} rad (slow)')
+        st, goal = hand.go_to(curl, guard, tl_move=a.move_tl, timeout=6.0)
+        time.sleep(1.0)
+        log.event('back to rest')
+        hand.go_to(const['rest'], guard, tl_move=a.move_tl, timeout=6.0)
+        time.sleep(1.0)
+    except KeyboardInterrupt:
+        log.event('Ctrl-C')
+    except Exception as ex:   # noqa: BLE001
+        log.event(f'ABORT: {ex!r}'); meta['abort'] = repr(ex)
+    finally:
+        hand.restore_safe()
+        log.event('torque off, torque limit back to 10 %')
+        hand.close()
+        log.save(meta)
+
+
+def mode_move(a, const):
+    """Slow scripted finger moves: --seq is a JSON list of {joint: delta rad from the rest pose}; each pose is reached
+    with the slow profile (torque limit --move-tl), held --hold-s, then the hand returns to rest (cube rescue moves)."""
+    log = Logger('move')
+    hand = open_hand(const)
+    guard = make_guard(hand, a)
+    meta = dict(mode='move', args=vars(a))
+    rest = np.array(const['rest'], float); lo, hi = np.array(const['lower']), np.array(const['upper']); J = const['joints']
+    try:
+        seq = json.loads(a.seq)
+        hand.go_to(const['rest'], guard, tl_move=a.move_tl)
+        for k, delta in enumerate(seq):
+            pose = rest.copy()
+            for j, v in delta.items():
+                pose[J.index(j)] = np.clip(rest[J.index(j)] + v, lo[J.index(j)], hi[J.index(j)])
+            log.event(f'pose {k + 1}/{len(seq)}: {delta}')
+            hand.go_to(pose, guard, tl_move=a.move_tl, timeout=6.0)
+            time.sleep(a.hold_s)
+        log.event('back to rest')
+        hand.go_to(const['rest'], guard, tl_move=a.move_tl, timeout=6.0)
+        time.sleep(1.0)
+    except KeyboardInterrupt:
+        log.event('Ctrl-C')
+    except Exception as ex:   # noqa: BLE001
+        log.event(f'ABORT: {ex!r}'); meta['abort'] = repr(ex)
+    finally:
+        hand.restore_safe()
+        log.event('torque off, torque limit back to 10 %')
+        hand.close()
+        log.save(meta)
+
+
 # ------------------------------------------------------------------ shadow / live
+
+# ------------------------------------------------------------------ wrist tilt (tools/wrist_calib.py, 2026-12-02)
+WRIST_DEG_PER_TICK = 0.0485                       # +ticks: palm rotates about -world_y (fingertips up, wrist side down)
+WRIST_ANCHOR = np.array([0.1049, 0.0406, 0.1400])  # a point on the wrist axis (training frame); axis = world y
+
+
+class TiltTracker:
+    """Wraps CubeTracker: rotates the tracked cube pose from the (fixed-base) training frame into the tilted palm frame."""
+
+    def __init__(self, tr, tilt_deg):
+        self.tr = tr
+        self.set_tilt(tilt_deg)
+
+    def set_tilt(self, tilt_deg):
+        al = math.radians(tilt_deg); c, s = math.cos(al), math.sin(al)
+        self.tilt = tilt_deg
+        self.Rw = np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]])       # rotation about -y by tilt
+        self.qw = np.array([math.cos(al / 2), 0.0, -math.sin(al / 2), 0.0])
+
+    def latest(self):
+        c = self.tr.latest()
+        if c is None:
+            return None
+        c = dict(c)
+        c['pos'] = WRIST_ANCHOR + self.Rw.T @ (np.asarray(c['pos'], float) - WRIST_ANCHOR)
+        c['quat'] = quat_mul(quat_conj(self.qw), np.asarray(c['quat'], float))
+        return c
+
+    def __getattr__(self, k):
+        return getattr(self.tr, k)
+
+
 def run_loop(a, const, live):
     log = Logger('live' if live else 'shadow')
     planner, policy = Planner(), (Policy(a.policy) if a.policy else Policy())
     if a.policy:
         print('policy file:', a.policy)
     ctl = Controller(const, policy, planner)
+    ctl.max_step = getattr(a, 'max_step', None)
+    if a.stall_s:
+        ctl.stall_steps = int(a.stall_s * const['control_hz'])
+    if a.replan_s:
+        ctl.replan_steps = max(1, int(round(a.replan_s * const['control_hz'])))
     rng = np.random.default_rng(a.seed)
     home = np.array(const['home_m']); palm_top = const['palm_top_z']
     settled = const['settled_start']['randomize_0']
@@ -242,6 +355,15 @@ def run_loop(a, const, live):
             err = np.abs(st['ticks'] - rest_ticks)
             hand.arm_for_policy(rest_ticks, a.torque_limit)
             armed = True
+            if getattr(a, 'wrist_tilt_deg', None):
+                wrist0 = hand.read_state(include_wrist=True)['wrist_ticks']
+                wt = int(round(wrist0 + a.wrist_tilt_deg / WRIST_DEG_PER_TICK))
+                hand.set_torque_limit([WRIST_ID], 500); hand.profile(WRIST_ID, wrist0, 150, 10); hand.torque_on([WRIST_ID])
+                if not a.wrist_roll_only:
+                    hand.profile(WRIST_ID, wt, 150, 10); time.sleep(1.5)
+                tr = TiltTracker(tr, 0.0 if a.wrist_roll_only else a.wrist_tilt_deg)
+                meta['wrist'] = dict(start=int(wrist0), tilted=wt, deg=a.wrist_tilt_deg)
+                log.event(f'wrist tilted {a.wrist_tilt_deg:+.1f} deg toward the wrist (ticks {wrist0} -> {wt}); cube poses rotated into the palm frame')
             log.event(f'holding rest (max error {err.max()} ticks); torque limit {a.torque_limit}, acc/speed registers 0 '
                       '(the configuration real2sim measured)')
         log.event('put the cube in the cup: ID4 up, ID0 toward the fingertips, let go. Press Enter to start (Ctrl-C aborts).')
@@ -263,7 +385,8 @@ def run_loop(a, const, live):
             if a.auto_start and c is not None:
                 now = time.monotonic()
                 still = [x for x in still if now - x[0] <= a.auto_start] + [(now, c['pos'].copy(), c['quat'].copy())]
-                steady = all(1000 * np.linalg.norm(p - c['pos']) < 3 and deg(quat_angle(quat_mul(q, quat_conj(c['quat'])))) < 4
+                steady = all(1000 * np.linalg.norm(p - c['pos']) < 6 and   # lit room: 3-4 tags, fused pose jitters ~3-4 mm
+                              deg(quat_angle(quat_mul(q, quat_conj(c['quat'])))) < 4
                              for _, p, q in still)
                 d_set = 1000 * np.linalg.norm(c['pos'] - np.array(settled['pos_mean']))
                 q_set = np.array(settled['quat_mean'])
@@ -292,14 +415,21 @@ def run_loop(a, const, live):
         last_seq = c['seq']
         log.event(f'start: cube {planner.describe(cur)} -> {planner.describe(target)} ({planner.dist[cur, target]} primitives)')
         reached, overruns, dt = 0, 0, 1.0 / const['control_hz']
+        cg = None if a.no_cube_guard else CubeGuard(home, xy_mm=a.guard_xy_mm, z_mm=a.guard_z_mm, age_steps=a.guard_age,
+                                                    resume_mm=a.guard_resume_mm, max_recover=a.guard_max,
+                                                    max_hold_steps=int(3 * const['control_hz']))
+        gmode, zero = 'run', np.zeros_like(np.array(const['rest'], float))
+        meta['cube_guard'] = None if cg is None else dict(xy_mm=a.guard_xy_mm, z_mm=a.guard_z_mm, age_steps=a.guard_age,
+                                                          resume_mm=a.guard_resume_mm, max_recover=a.guard_max)
         t_start = time.monotonic(); next_t = t_start; last_print = 0.0
+        wrist_cmd = None if not a.wrist_roll_only else 0.0
         meta['t_start_mono'] = t_start           # camera frames are stamped with time.monotonic() too
         if hasattr(tr, 'intrinsics') and hasattr(tr, 'serials'):
             meta['intrinsics'] = {s: tr.intrinsics(s) for s in tr.serials}
         if 'tracker' not in FAKE and Path(a.calib).exists():
             meta['calib_data'] = json.loads(Path(a.calib).read_text())
         for k in range(int(a.seconds * const['control_hz'])):
-            act, target_rad = ctl.act()
+            act, target_rad = ctl.act(zero if gmode != 'run' else None)
             sent = hand.send_rad(target_rad) if live else hand.rad_to_ticks(target_rad)
             next_t += dt
             slack = next_t - time.monotonic()
@@ -308,18 +438,44 @@ def run_loop(a, const, live):
             else:
                 overruns += 1
                 next_t = time.monotonic()
-            st = hand.read_state(include_wrist=False)
+            st = hand.read_state(include_wrist=bool(meta.get('wrist')))
+            if meta.get('wrist') and st.get('wrist_ticks') is not None:      # transform follows the measured wrist angle
+                tr.set_tilt((st['wrist_ticks'] - meta['wrist']['start']) * WRIST_DEG_PER_TICK)
             guard.check(st, hand.joints, time.monotonic() - t_start)
             c = tr.latest()
             fresh = c is not None and c['seq'] != last_seq
             if fresh:
                 last_seq = c['seq']
             res = ctl.observe(st['rad'], (c['pos'], c['quat']) if fresh else None)
+            if meta.get('wrist') and a.wrist_roll_only and live:
+                want = a.wrist_tilt_deg if (ctl.prim == 0 and gmode == 'run') else 0.0
+                if want != wrist_cmd:
+                    hand.profile(WRIST_ID, int(round(meta['wrist']['start'] + want / WRIST_DEG_PER_TICK)), 400, 20); wrist_cmd = want
             log.row(t=time.monotonic() - t_start, ticks=st['ticks'], q=st['rad'], target=target_rad, sent=sent, action=act,
                     cube_pos=ctl.vis_pos.copy(), cube_quat=ctl.vis_quat.copy(), age=ctl.age, goal=ctl.goal.copy(), prim=ctl.prim,
                     dist=res['dist'], success=res['success'], cur_ma=st['cur_ma'], temp=st['temp'], ok=st['ok'],
-                    target_idx=ctl.target_idx, fresh=fresh, reached=reached)
-            if res['reached_target']:
+                    target_idx=ctl.target_idx, fresh=fresh, reached=reached, guard=gmode != 'run', wrist_deg=getattr(tr, 'tilt', 0.0))
+            if cg is not None:
+                m = cg.update(ctl.vis_pos, ctl.age)
+                if m == 'hold' and gmode == 'run':
+                    log.event(f'cube guard: {cg.reason} -> back to the cupped pose (recovery {cg.recoveries})')
+                elif m == 'resume':
+                    ctl.new_target(ctl.target_idx, st['rad'])
+                    log.event('cube guard: cube back in the cup, policy resumes')
+                    m = 'run'
+                elif m == 'give_up' and gmode != 'give_up':
+                    log.event(f'cube guard gives up ({cg.reason}, recoveries {cg.recoveries}) -> holding the cupped pose 1.5 s, then stopping')
+                    gmode = m
+                    for _ in range(int(1.5 * const['control_hz'])):
+                        hand.send_rad(ctl.act(zero)[1]) if live else None
+                        time.sleep(dt)
+                    break
+                gmode = m
+            if res.get('replan'):
+                log.event(f'cube now {planner.describe(planner.index(ctl.vis_quat))}: re-planned, next {PRIM_NAMES[ctl.prim]}')
+            if res.get('detour'):
+                log.event(f'roll not done in {a.stall_s:.0f} s: detour, {PRIM_NAMES[ctl.prim]} first')
+            if res['reached_target'] and gmode == 'run':
                 reached += 1
                 cur = planner.index(ctl.vis_quat)
                 target = tasks.next(cur)
@@ -328,7 +484,7 @@ def run_loop(a, const, live):
                 ctl.new_target(target, st['rad'])
                 log.event(f'reached {reached} at {time.monotonic() - t_start:.1f} s; next {planner.describe(target)}')
             pos = ctl.vis_pos
-            if ctl.age > a.max_tracker_age:
+            if ctl.age > (a.max_tracker_age if gmode == 'run' else 3 * a.max_tracker_age):
                 log.event(f'cube not seen for {ctl.age} steps: stopping'); break
             if pos[2] < palm_top - .02 or np.linalg.norm(pos[:2] - home[:2]) > .09:
                 log.event(f'cube left the hand (offset {np.round(1000 * (pos - home)).astype(int).tolist()} mm): stopping'); break
@@ -350,6 +506,14 @@ def run_loop(a, const, live):
                 st = hand.read_state(include_wrist=False)
                 hand.send_ticks(st['ticks'])    # freeze where the fingers are before relaxing
                 time.sleep(.3)
+                if live:                         # back to the cupped rest pose so the cube stays for the next trial
+                    hand.go_to(const['rest'], guard, tl_move=a.move_tl, timeout=4.0)
+                    time.sleep(.5)
+            except Exception:   # noqa: BLE001
+                pass
+        if live and meta.get('wrist'):
+            try:
+                hand.profile(WRIST_ID, meta['wrist']['start'], 150, 10); time.sleep(1.5)    # wrist back before relaxing
             except Exception:   # noqa: BLE001
                 pass
         if live:
@@ -374,11 +538,19 @@ def _enter_pressed():
 
 def parse(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('mode', choices=['check', 'rest', 'shadow', 'live'])
+    ap.add_argument('mode', choices=['check', 'rest', 'recenter', 'move', 'shadow', 'live'])
+    ap.add_argument('--seq', default='[]', help='move mode: JSON list of {joint: delta rad from rest}')
+    ap.add_argument('--hold-s', type=float, default=0.8)
+    ap.add_argument('--mcp-delta', type=float, default=0.9)
+    ap.add_argument('--pip-delta', type=float, default=0.7)
     ap.add_argument('--calib', default=str(HERE / 'calib/latest.json'), help='camera calibration written by cube_deploy.calib')
     ap.add_argument('--seconds', type=float, default=60)
     ap.add_argument('--prims', nargs='*', choices=PRIM_NAMES, help='run these single primitives in order')
     ap.add_argument('--goals', nargs='*', help='tag ids that should end on top, in order (e.g. 2 5 1)')
+    ap.add_argument('--wrist-tilt-deg', type=float, default=None, help='hold the wrist tilted this many degrees toward the wrist (fingertips up)')
+    ap.add_argument('--wrist-roll-only', action='store_true', help='with --wrist-tilt-deg: tilt only during roll_to_wrist, level otherwise')
+    ap.add_argument('--max-step', type=float, default=None, help='slow mode: cap each joint target change per control step (rad)')
+    ap.add_argument('--random-yaw', action='store_true', help='random targets that only turn the cube 90 deg about the vertical')
     ap.add_argument('--torque-limit', type=int, default=500, help='torque-limit register during the policy (500 = as real2sim measured)')
     ap.add_argument('--move-tl', type=int, default=300, help='torque-limit register while moving slowly to rest')
     ap.add_argument('--temp-max', type=int, default=65)
@@ -397,6 +569,17 @@ def parse(argv=None):
                          '(within --start-tol-mm and --start-tol-deg of the settled pose, any face up)')
     ap.add_argument('--policy', default=None, help='policy npz (default assets/policy.npz = cube-p6 final)')
     ap.add_argument('--record', action='store_true', help='save camera frames (10/s per camera) into the run folder')
+    ap.add_argument('--replan-s', type=float, default=0.5, help='re-plan when the cube has rested this long in a face '
+                    'orientation that is neither the step start nor its goal (0 = off)')
+    ap.add_argument('--stall-s', type=float, default=None, help='if a roll is not done within this many seconds, yaw 90 deg '
+                    'first and re-plan (the next roll starts from another face orientation)')
+    ap.add_argument('--no-cube-guard', action='store_true', help='disable the cube guard (ease back to the cupped pose when '
+                    'the cube drifts / sinks / is not seen, resume when it is back)')
+    ap.add_argument('--guard-xy-mm', type=float, default=55.0, help='normal running reaches ~50 mm (sim 99.9th pct, real max 53)')
+    ap.add_argument('--guard-z-mm', type=float, default=20.0, help='cube this much below the palm centre (real normal min -16)')
+    ap.add_argument('--guard-resume-mm', type=float, default=45.0)
+    ap.add_argument('--guard-age', type=int, default=10, help='steps without a fresh cube pose (10 = 0.5 s)')
+    ap.add_argument('--guard-max', type=int, default=3, help='recoveries per run before stopping')
     ap.add_argument('--start-tol-mm', type=float, default=15.0)
     ap.add_argument('--start-tol-deg', type=float, default=12.0)
     ap.add_argument('--start-any-yaw', action='store_true', help='auto-start: ignore the rotation about the vertical, '
@@ -421,6 +604,10 @@ def main(argv=None):
         return mode_check(a, const)
     if a.mode == 'rest':
         return mode_rest(a, const)
+    if a.mode == 'recenter':
+        return mode_recenter(a, const)
+    if a.mode == 'move':
+        return mode_move(a, const)
     if 'tracker' not in FAKE and not Path(a.calib).exists():
         raise SystemExit(f'no camera calibration at {a.calib}: run  .venv/bin/python -m cube_deploy.calib  first')
     return run_loop(a, const, live=(a.mode == 'live'))

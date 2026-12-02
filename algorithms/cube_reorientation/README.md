@@ -6,9 +6,15 @@ Palm-up, the hand turns a 55 mm cube with an AprilTag on every face until a requ
 trained in simulation against a servo model fitted to bench measurements and the joint mapping from
 [real-to-sim alignment](../real2sim_alignment), then run on the real hand with two cameras tracking the cube.
 
-| Simulation (policy + planner, goal cube on the left) | First real-hand test (roll toward the wrist, 6.7 s) |
+| Real hand, policy p16: random goals, 8 in a row within 90 s ([full run](../../docs/media/cube_real_p16_8goals.mp4)) |
+|---|
+| ![real](../../docs/media/cube_real_flips.gif) |
+
+Coloured faces: the cube pose re-estimated from the tags in every frame. Top-right: the goal, seen from the same camera; when a goal is reached it flies onto the cube. Shown at 4x speed.
+
+| Simulation (policy + planner, goal cube on the left) | First real-hand test, 2026-12-01 (roll toward the wrist, 6.7 s) |
 |---|---|
-| ![sim](../../docs/media/cube_sim.gif) | ![real](../../docs/media/cube_real.gif) |
+| ![sim](../../docs/media/cube_sim.gif) | ![first real test](../../docs/media/cube_real.gif) |
 
 ## Approach
 
@@ -52,20 +58,48 @@ It is not understood yet ([`results/force_anomaly`](results/force_anomaly)).
 
 ## On the real hand
 
-The full loop runs: two RealSense cameras track the cube (the two estimates agree within 2-3 mm), the numpy policy and
-planner run at 20 Hz, the servo model predicts the real joint angles within 1-4 degrees, and the safety stops work.
-Task success does not transfer yet: **3 completed primitives in about 13 started runs** (the roll toward the wrist works;
-the ±90° turns stall at 30-45°), against about 19 goals per minute in simulation under matching settings.
+**Result (2026-12-02).** With random goals over all 24 orientations, policy p16 reached **8 goals in a row** within
+90 s twice, and averaged 3.6 goals per minute over 14 runs (two checkpoints, 56 goals in 15.8 minutes). Most goals need
+a roll toward the wrist, so the cube really is flipped, not only turned. With goals restricted to ±90° turns about the
+vertical, an older policy reached 13 in 90 s. Every run is listed in
+[`results/real_hand_20261202.md`](results/real_hand_20261202.md).
 
-What we believe causes the gap, in order:
+The first real tests (2026-12-01) managed 3 primitives in about 13 runs. What closed the gap, in order of effect:
 
-1. MuJoCo collides with the convex hull of the palm mesh, which fills the palm's cup by up to 1 cm. The cube sits higher
-   in simulation than on the real hand.
-2. Tendons stretch: under load a finger is pushed back while its encoder still reads "in position", so the policy's
-   observation is wrong exactly when force matters.
+1. **Hardware: a missing silicone pad.** The thumb-tip pad had come off during the night runs. Replaying the real
+   commands in simulation matched the real cube best with that one pad removed and the other skin pads silicone, and
+   closed-loop simulation without it dropped from 12.4 to 4.0 goals/min. Re-installing it was the first step.
+2. **The simulated policies tossed the cube.** Taken apart frame by frame, a successful simulated roll lifts the cube
+   about 17 mm and turns it 40° in the air in 0.2 s. The real hand cannot repeat that: a little too strong and the cube
+   flies off, a little too weak and it rocks up 25-30° and falls back, which is exactly what the earlier policies did on
+   hardware. p15 is penalised when the cube rises more than 13 mm above its resting height or spins faster than
+   4 rad/s, and its joint targets move at most 0.15 rad per step, as on the hand. The time the cube spends lifted
+   halved in simulation, and the first real run reached 4 goals in 60 s.
+3. **Unseen starting orientations.** Training episodes always started with the same face up, so other orientations
+   only appeared after successful rolls. p15 froze for 85 s when a run started with ID2 up. p16 starts episodes from
+   all 24 orientations.
+4. **Runtime details** ([`deploy/`](deploy)): joint targets capped at 0.15 rad per step (some steps had moved 0.4-0.5
+   rad); re-plan when the cube ends up more than 120° from the current sub-goal, even if it lies tilted on a finger;
+   back to the cupped rest pose before the servos are released, so the cube stays for the next run; the cube is slid
+   back to the palm centre between runs if it is within 65 mm.
 
-A follow-up policy with a convex decomposition of the palm and softer joints ([`scripts/palm_decomp.py`](scripts/palm_decomp.py))
-reaches 15.4 goals/min in the changed simulation but has not shown a hardware improvement yet.
+What did not help on hardware: training with low PLA friction everywhere (11 goals/min in that simulation, 0 on the
+hand), harder randomisation (weaker joints, less force), and holding the wrist tilted toward the wrist (the roll got
+easier but the turns pushed the cube off sideways). A version with an extra cost for leaving the palm centre (p17) keeps
+the cube more centred in simulation but was not better in four real runs.
+
+Open problems:
+
+- **Drift toward the fingertips.** In every p16 run that ended early, the cube first left the palm centre toward the
+  fingertips (37-54 mm along x) and then fell off there.
+- **Face-dependent rolls.** Rolls starting with ID5 up succeeded 13 of 36 times, other faces 50-78 %. The simulation
+  shows no such difference; the printed cube itself may not be symmetric (the face printed on the bed, for example).
+
+Measured along the way: the wrist servo (id 17) responds with 56-77 ms dead time and reaches 90 % of an 8.8° step in
+0.25 s (tracking gain 0.97 / 0.95 / 0.64 at 0.5 / 1 / 2 Hz); one servo tick turns the palm by 0.0485° about the
+wrist axis ([`deploy/tools/wrist_response.py`](deploy/tools/wrist_response.py),
+[`deploy/tools/wrist_calib.py`](deploy/tools/wrist_calib.py)). The runtime can hold the wrist tilted and rotates the
+tracked cube pose into the palm frame (`--wrist-tilt-deg`).
 
 ## Layout
 
@@ -73,9 +107,13 @@ reaches 15.4 goals/min in the changed simulation but has not shown a hardware im
 |---|---|
 | `orca_rl/` | environment (`env.py`), scene builder, servo model, hand parameters, PPO, cube task |
 | `scripts/` | `train.py`, `evaluate.py`, `eval_planner.py`, exports, servo replay, stress sweeps, occlusion study |
-| `params/hand_20261130/` | joint mapping and servo response the released policy was trained with |
-| `exports/cube55-prim-final/` | TorchScript actor + interface description + training checkpoint |
-| `deploy/` | real-hand runtime: numpy policy, planner, two-camera tag tracker, calibration, sticker checker ([README](deploy/README.md)) |
+| `params/hand_20261130/` | joint mapping and servo response the policies were trained with |
+| `configs/` | training overrides for the runs after the first real tests, and the chain that produced p16 ([README](configs/README.md)) |
+| `exports/cube55-p16/` | **best real-hand policy**: TorchScript actor, numpy policy for the runtime, interface description, checkpoint |
+| `exports/cube55-prim-final/` | the first released policy (p6): TorchScript actor + interface description + training checkpoint |
+| `results/` | simulation evaluations and the real-hand run table ([2026-12-02](results/real_hand_20261202.md)) |
+| `deploy/` | real-hand runtime: numpy policy, planner, two-camera tag tracker, calibration, sticker checker, trial loop, overlay videos ([README](deploy/README.md)) |
+| `deploy/tests/` | offline tests, plus the sim-vs-real tools: `replay_sysid.py` (replay real commands in simulation), `replay_attempts.py` (simulate from real start states), `drop_precursors.py` (closed-loop simulation with the runtime controller) |
 | `print/` | 55 mm cube model and the tag sticker generator |
 
 ## Running it
@@ -87,7 +125,16 @@ pip install -r requirements-train.txt                # torch, mujoco, mujoco-war
 # evaluate the released policy (60 s episodes, random goals)
 python scripts/eval_planner.py --checkpoint exports/cube55-prim-final/checkpoint.pt --seconds 60 --video 1
 
-# train: one 90-degree turn first, then the three primitives
+# the p16 policy in closed-loop simulation with the real-hand controller (cube starts in any orientation)
+python scripts/palm_decomp.py                        # once, needs coacd
+python deploy/tests/drop_precursors.py --policy exports/cube55-p16/policy.npz --checkpoint exports/cube55-p16/checkpoint.pt \
+    --worlds 96 --seconds 45 --replan 10 --max-step 0.15 \
+    --set '{"env.kp_range":[0.15,0.5],"env.scene.wrist_wall":true,"env.scene.gravity_up":[0.04,0.011,0.999],"start_any_face":true}'
+
+# real hand (from deploy/): three 90 s runs of random goals, recorded, with overlay videos
+cd deploy && tools/loop.sh 3 90 --policy assets/policy_p16.npz --max-step 0.15
+
+# train from scratch: one 90-degree turn first, then the three primitives (the chain after that: configs/README.md)
 python scripts/train.py --stage yaw90 --worlds 4096 --updates 2000 --entropy 0 --init-logstd -1.2 --max-logstd -0.7 \
     --set '{"action_mode":"abs"}' --out runs/yaw90
 python scripts/train.py --stage prim --init runs/yaw90/latest.pt --reset-logstd -1.2 --worlds 4096 --updates 20000 \

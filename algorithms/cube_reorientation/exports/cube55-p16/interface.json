@@ -1,0 +1,181 @@
+{
+ "schema": "orca-rl.cube-prim.v1",
+ "checkpoint": "runs/cube-p16-anyface/checkpoint-002000.pt",
+ "update": 2000,
+ "training_steps": 196608000,
+ "actor_sha256": "2018fca4aaad567e035923ce2542fa27ec174b2f2f3c1d8fcca02f9c87114dbe",
+ "real2sim_package": {
+  "package": "params/real2sim/20261130_v2",
+  "mapping_sha256": "cec38f52e6dd7dbe57a552ed17605b0b629cb831f55c1a821f1c2fbe7d081dd4",
+  "response_sha256": "a56d2df03ef3c719608deac30e4e1c69e6c5fcc73cf92d40a5d45fb4ae9c7a2a",
+  "created": "2026-11-30"
+ },
+ "control_hz": 20.0,
+ "joints": [
+  "thumb_mcp",
+  "thumb_abd",
+  "thumb_pip",
+  "thumb_dip",
+  "index_abd",
+  "index_mcp",
+  "index_pip",
+  "middle_abd",
+  "middle_mcp",
+  "middle_pip",
+  "ring_abd",
+  "ring_mcp",
+  "ring_pip",
+  "pinky_abd",
+  "pinky_mcp",
+  "pinky_pip"
+ ],
+ "joint_order_note": "16 finger joints, wrist locked at its ref angle (-0.15 rad); MuJoCo qpos radians of orcahand_description v1",
+ "joint_lower_rad": [
+  -0.5573038139837085,
+  -1.071518241683223,
+  -0.7943790327219049,
+  -0.8529263186478513,
+  -0.9512297706466022,
+  -0.17807256133505023,
+  -0.34826394996987986,
+  -0.4985030752515661,
+  -0.3485062521645923,
+  -0.3486528778777833,
+  -0.3126802702708188,
+  -0.3487697181311127,
+  -0.31949929012099254,
+  -0.12244,
+  -0.3487465778209353,
+  -0.3487956794851095
+ ],
+ "joint_upper_rad": [
+  0.8721010457901692,
+  -0.0009804108491655583,
+  1.2192581564933933,
+  1.3824368475268738,
+  0.2450410039416031,
+  1.655985266764517,
+  1.8454487421674957,
+  0.64577,
+  1.5791797491761597,
+  1.7625243102388075,
+  0.5512413797516806,
+  1.5199537251991933,
+  1.8011376762321119,
+  1.0764116286125853,
+  1.71042,
+  1.8843641808712228
+ ],
+ "rest_pose_rad": [
+  0.2,
+  -0.65,
+  0.2,
+  -0.50477,
+  -0.4,
+  0.45,
+  0.4,
+  0.0,
+  0.45,
+  0.4,
+  0.17,
+  0.45,
+  0.4,
+  0.52333,
+  0.45,
+  0.4
+ ],
+ "action": {
+  "mode": "abs",
+  "ema": 0.35,
+  "rule": "desired = rest + a * 0.5 * (upper - lower); target <- target + ema * (desired - target); clip to [lower, upper]; send target (converted to ticks with joint_mapping/convert.py rad_to_ticks) every control step"
+ },
+ "observation": {
+  "history": 3,
+  "layout": "concatenation of the last `history` frames, newest first",
+  "frame": [
+   {
+    "name": "joint_pos",
+    "size": 16,
+    "rule": "2*(q - lower)/(upper - lower) - 1, q = encoder ticks -> rad via joint_mapping"
+   },
+   {
+    "name": "joint_target",
+    "size": 16,
+    "rule": "same normalisation applied to the target sent last step"
+   },
+   {
+    "name": "last_action",
+    "size": 16,
+    "rule": "policy output of the previous step"
+   },
+   {
+    "name": "cube_pos",
+    "size": 3,
+    "rule": "(p - palm_home) * 20, p = tag-tracker cube centre in the palm-up model world frame (metres)"
+   },
+   {
+    "name": "cube_rot6",
+    "size": 6,
+    "rule": "first two columns of the cube rotation matrix (world frame), column-major [c0, c1]"
+   },
+   {
+    "name": "tracker_age",
+    "size": 1,
+    "rule": "min(steps since last fresh tag pose / 5, 2)"
+   },
+   {
+    "name": "goal_rot6",
+    "size": 6,
+    "rule": "goal orientation, same 6D format"
+   },
+   {
+    "name": "goal_rel_rot6",
+    "size": 6,
+    "rule": "6D of R_goal * R_cube^T"
+   }
+  ],
+  "palm_home_m": [
+   0.149,
+   0.05,
+   0.1859
+  ],
+  "world_frame": "palm-up model frame of assets/orca_v1/right_cube_orientation.mjcf: +x toward fingertips, +z palm normal (up), thumb on -y",
+  "quaternion": "w, x, y, z (MuJoCo order); R maps cube-body coordinates to the world frame; cube body axes = tag faces (+x ID0, +y ID2, +z ID4)",
+  "sanitise": "replace NaN/inf with 0, then clip every entry to [-50, 50] (as in training); normalisation is inside actor.pt",
+  "tracker_when_missing": "keep the last fresh pose (do not extrapolate) and let tracker_age grow"
+ },
+ "startup": [
+  "hand at the cupped rest pose (target = rest_pose_rad), cube resting near palm_home with a face-aligned orientation",
+  "target = rest_pose_rad, last_action = 0, tracker_age = 0",
+  "history: fill all `history` slots with copies of the first frame"
+ ],
+ "step_order": [
+  "1 run actor.pt on the current observation -> a",
+  "2 target <- clip(target + ema * (rest + a * 0.5 * (upper - lower) - target), lower, upper); send it to the servos",
+  "3 wait for the next 50 ms tick; read encoders and the newest tag pose",
+  "4 if the cube has been within success_tol_rad of the subgoal for hold_steps consecutive steps, ask the planner for the next subgoal now",
+  "5 build the new frame (joint_pos, the target just sent, a, cube pose, age, goal) and push it to the front of the history"
+ ],
+ "goals": {
+  "primitives": [
+   "roll toward the wrist: -90 deg about world y",
+   "yaw +90 deg about world z",
+   "yaw -90 deg about world z"
+  ],
+  "success_tol_rad": 0.4,
+  "hold_steps": 2,
+  "planner": "scripts/eval_planner.py: BFS over the 24 face-aligned orientations; re-plan from the snapped cube orientation after each reached subgoal"
+ },
+ "drop_check_sim": "episode ends if the cube centre is 2 cm below the palm top or more than 9 cm from palm_home horizontally",
+ "cube": {
+  "size_m": 0.055,
+  "mass_kg_nominal": 0.049,
+  "tags": "AprilTag 36h11 IDs 0..5 on +x,-x,+y,-y,+z,-z; corner geometry in site/cube/files/cube_55mm.json"
+ },
+ "sim_assumptions": {
+  "servo": "45 ms delay (30-70), trapezoid profile from real2sim, kp 8 N m/rad (4-16), force limit 0.3 N m, randomised log-uniform in [0.08, 0.6], each joint additionally x[0.4, 1]",
+  "stress_test_note": "in simulation the policy is most sensitive to uneven torque across joints, e.g. the torque_limit_ram ratio 200/300/500 recorded in hardware/servo_registers_dump.json; report the register values used on the real hand",
+  "wrist_base": "absent in simulation (height above palm not yet measured)",
+  "tracker": "pose noise 2 mm / 0.05 rad, 1-3 step latency, 15 % dropout"
+ }
+}

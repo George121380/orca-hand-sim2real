@@ -70,8 +70,10 @@ class ServoModel:
     def command(self, target):
         self.cmd = target.clamp(self.lo, self.hi)
 
-    def substep(self):
-        """Advance one physics substep; returns the actuator setpoint (n x J)."""
+    def substep(self, q=None, dmax=None):
+        """Advance one physics substep; returns the actuator setpoint (n x J). With q (joint angles) and dmax, the
+        motor cannot wind up more than dmax past the joint (a blocked finger stalls the servo: its torque limit can
+        only stretch the tendon by force_limit / stiffness), as the real servo-side encoders show."""
         self.buf[self.idx % self.L] = self.cmd
         delayed = self.buf[(self.idx - self.k) % self.L, self.arange]
         self.idx += 1
@@ -81,6 +83,10 @@ class ServoModel:
         dv = (vdes - self.v).clamp(-self.acc * self.dt, self.acc * self.dt)
         self.v = self.v + dv
         self.p = self.p + self.v * self.dt
+        if q is not None:
+            pc = torch.minimum(torch.maximum(self.p, q - dmax), q + dmax)
+            self.v = torch.where(pc != self.p, torch.zeros_like(self.v), self.v)
+            self.p = pc
         half = .5 * self.bw
         self.y = torch.minimum(torch.maximum(self.y, self.p - half), self.p + half)   # backlash play
         return self.y.clamp(self.lo, self.hi)

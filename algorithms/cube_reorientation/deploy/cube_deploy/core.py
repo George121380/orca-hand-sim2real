@@ -172,6 +172,15 @@ class Controller:
         self.tol, self.hold_steps = float(const['success_tol_rad']), int(const['hold_steps'])
         assert const['action_mode'] == 'abs'
         assert policy.obs_dim == self.H * (3 * len(self.lo) + 22), (policy.obs_dim, self.H)
+        # stall detour: if a roll subgoal is not reached within stall_steps, do a 90 deg yaw first (alternating
+        # direction) and re-plan from there, so the next roll starts from a different face orientation. None = off.
+        self.stall_steps, self.detours = None, 0
+        # re-plan: if the cube settles in a face orientation that is neither the one the current step started from nor
+        # its goal (e.g. it rolled the wrong way), plan again from where it is after replan_steps. Without this the
+        # goal can end up 180 deg away, which no single primitive covers. None = off (original behaviour).
+        self.replan_steps, self.replans = None, 0
+        # slow mode: cap the per-step change of each joint target (rad per control step). None = off.
+        self.max_step = None
 
     def norm(self, q):
         return 2 * (q - self.lo) / (self.hi - self.lo) - 1
@@ -182,8 +191,8 @@ class Controller:
         self.last_action = np.zeros_like(self.lo)
         self.vis_pos, self.vis_quat, self.age = np.array(cube_pos, float), np.array(cube_quat, float), 0
         self.target_idx = target_idx
-        self.goal, self.prim, _ = self.planner.subgoal(self.vis_quat, target_idx)
-        self.hold = 0
+        self.goal, self.prim, self.sub_from = self.planner.subgoal(self.vis_quat, target_idx)
+        self.hold = 0; self.sub_steps = 0; self.off = 0
         f = self.frame(q_meas)
         self.hist = [f] * self.H
 
@@ -198,11 +207,15 @@ class Controller:
         o = np.nan_to_num(o, nan=0., posinf=0., neginf=0.)
         return np.clip(o, -50, 50)
 
-    def act(self):
-        """Policy step: returns (action a, new joint target in rad). Call send(target) right after."""
-        a = np.clip(self.policy(self.obs()), -1, 1)
+    def act(self, override=None):
+        """Policy step: returns (action a, new joint target in rad). Call send(target) right after.
+        override: use this action instead of the policy (zeros = ease back to the cupped rest pose)."""
+        a = np.clip(self.policy(self.obs()) if override is None else np.asarray(override, float), -1, 1)
         desired = self.rest + a * .5 * (self.hi - self.lo)
-        self.target = np.clip(self.target + self.ema * (desired - self.target), self.lo, self.hi)
+        step = self.ema * (desired - self.target)
+        if self.max_step is not None:
+            step = np.clip(step, -self.max_step, self.max_step)
+        self.target = np.clip(self.target + step, self.lo, self.hi)
         self._a = a
         return a, self.target.copy()
 
@@ -216,23 +229,104 @@ class Controller:
         dist = quat_angle(quat_mul(self.goal, quat_conj(self.vis_quat)))
         self.hold = self.hold + 1 if dist < self.tol else 0
         success = self.hold >= self.hold_steps
-        reached = False
+        reached = detour = False
+        self.sub_steps += 1
+        replan = False
         if success:
-            self.hold = 0
+            self.hold = 0; self.sub_steps = 0; self.off = 0
             if self.planner.index(self.vis_quat) == self.target_idx:
                 reached = True
             else:
-                self.goal, self.prim, _ = self.planner.subgoal(self.vis_quat, self.target_idx)
+                self.goal, self.prim, self.sub_from = self.planner.subgoal(self.vis_quat, self.target_idx)
+        elif self.replan_steps and self._replan_due():
+            c = self.planner.index(self.vis_quat)
+            if c == self.target_idx:
+                self.goal, self.sub_from = self.planner.A[c].copy(), c
+            else:
+                self.goal, self.prim, self.sub_from = self.planner.subgoal(self.vis_quat, self.target_idx)
+            self.hold = self.sub_steps = self.off = 0; self.replans += 1
+            replan = True
+        elif self.stall_steps and self.prim == 0 and self.sub_steps >= self.stall_steps:
+            c = self.planner.index(self.vis_quat)
+            k = 1 + self.detours % 2
+            self.detours += 1
+            self.goal, self.prim, self.hold, self.sub_steps = self.planner.A[self.planner.nxt[c, k]].copy(), k, 0, 0
+            self.sub_from, self.off = c, 0
+            detour = True
         self.last_action = self._a
         self.hist = [self.frame(q_meas)] + self.hist[:-1]
-        return dict(success=success, reached_target=reached, dist=dist)
+        return dict(success=success, reached_target=reached, dist=dist, detour=detour, replan=replan)
+
+    def _replan_due(self):
+        c = self.planner.index(self.vis_quat)
+        gi = self.planner.index(self.goal)
+        near = quat_angle(quat_mul(self.vis_quat, quat_conj(self.planner.A[c]))) < math.radians(30)   # hysteresis
+        # cube resting tilted (e.g. leaning on a finger) but > 120 deg from the subgoal: no single primitive covers that
+        far = quat_angle(quat_mul(self.vis_quat, quat_conj(self.goal))) > math.radians(120)
+        self.off = self.off + 1 if (c != self.sub_from and c != gi and self.age <= 2 and (near or far)) else 0
+        return self.off >= self.replan_steps
 
     def new_target(self, target_idx, q_meas):
         """Switch to a new final orientation (after reaching one); rebuilds the newest frame like eval_planner."""
         self.target_idx = target_idx
-        self.goal, self.prim, _ = self.planner.subgoal(self.vis_quat, target_idx)
-        self.hold = 0
+        self.goal, self.prim, self.sub_from = self.planner.subgoal(self.vis_quat, target_idx)
+        self.hold = 0; self.sub_steps = 0; self.off = 0
         self.hist[0] = self.frame(q_meas)
+
+
+class CubeGuard:
+    """Cube protection shared by run.py and the sim tests. If the cube drifts too far from the palm centre, sinks,
+    or is not seen, the hand eases back to the cupped rest pose (action 0) and holds it; the policy resumes once the
+    cube has been back near the centre for a moment. Gives up (caller stops, hand keeps holding) after max_recover."""
+
+    def __init__(self, home, xy_mm=30.0, z_mm=12.0, age_steps=6, hold_steps=20, resume_mm=20.0, resume_steps=6,
+                 max_recover=3, max_hold_steps=None):
+        self.home = np.asarray(home, float)
+        self.xy, self.z, self.age_steps = xy_mm / 1000, z_mm / 1000, age_steps
+        self.hold_steps, self.resume, self.resume_steps, self.max_recover = hold_steps, resume_mm / 1000, resume_steps, max_recover
+        self.max_hold = max_hold_steps      # give up if the cube is not back near the centre after this many hold steps
+        self.mode, self.k, self.ok, self.recoveries, self.reason = 'run', 0, 0, 0, ''
+        self.counts = {'not': 0, 'far': 0, 'low': 0}
+
+    def bad(self, pos, age):
+        d = pos - self.home
+        if age > self.age_steps:
+            return f'cube not seen for {age} steps'
+        if np.hypot(d[0], d[1]) > self.xy:
+            return f'cube {1000 * np.hypot(d[0], d[1]):.0f} mm from the palm centre'
+        if d[2] < -self.z:
+            return f'cube {-1000 * d[2]:.0f} mm low'
+        return ''
+
+    def update(self, pos, age):
+        """Call once per control step with the latest tracked cube position and its age (steps since a fresh pose).
+        Returns 'run' (policy acts), 'hold' (send the rest action), 'resume' (policy acts again: re-plan the subgoal)
+        or 'give_up'."""
+        if self.mode == 'run':
+            r = self.bad(pos, age)
+            if not r:
+                return 'run'
+            self.recoveries += 1
+            self.reason = r
+            self.counts[r.split()[1] if r.startswith('cube not') else ('low' if r.endswith('low') else 'far')] += 1
+            if self.recoveries > self.max_recover:
+                self.mode = 'given_up'
+                return 'give_up'
+            self.mode, self.k, self.ok = 'hold', 0, 0
+            return 'hold'
+        if self.mode == 'given_up':
+            return 'give_up'
+        self.k += 1
+        d = pos - self.home
+        near = age <= self.age_steps and np.hypot(d[0], d[1]) < self.resume and d[2] > -self.z
+        self.ok = self.ok + 1 if near else 0
+        if self.k >= self.hold_steps and self.ok >= self.resume_steps:
+            self.mode = 'run'
+            return 'resume'
+        if self.max_hold is not None and self.k >= self.max_hold:
+            self.mode, self.reason = 'given_up', self.reason + '; not back in the cup after holding'
+            return 'give_up'
+        return 'hold'
 
 
 def load_constants(path=ASSETS / 'deploy_constants.json'):

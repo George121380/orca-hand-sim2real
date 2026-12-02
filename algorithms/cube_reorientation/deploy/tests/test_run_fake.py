@@ -4,6 +4,7 @@
 """
 import json
 import struct
+import time
 import sys
 from pathlib import Path
 
@@ -71,7 +72,6 @@ tl_writes = [struct.unpack('<H', w[2])[0] for w in t.log['writes'] if w[1] == 48
 results['live_torque_limits_written'] = sorted(set(tl_writes))
 
 # 5 live with an over-temperature fault after ~1.5 s of policy: must abort and restore
-import time  # noqa: E402
 T0 = [None]
 
 
@@ -87,9 +87,36 @@ m = run.main(['live', '--seconds', '10', '--yes'])
 results['fault_abort'] = m.get('abort')
 results['fault_final_safe'] = final_safe(t)
 
+# 6 cube guard: cube slides 40 mm off-centre at 1.0-2.0 s, back after -> hold, resume; then off for good -> give up
+class DriftTracker(FakeTracker):
+    def latest(self):
+        c = super().latest(); el = time.monotonic() - self.t0 - self.t_go
+        if self.t_go and (1.0 < el < 2.0 or el > 4.5):
+            c["pos"] = c["pos"] + np.array([0.07, 0.0, 0.0])
+        return c
+
+
+t = fresh()
+dt_ = DriftTracker(settled["pos_mean"], settled["quat_mean"]); dt_.t_go = 0
+run.FAKE["tracker"] = dt_
+orig_ctl_reset = run.Controller.reset
+def _reset(self, *a, **k):
+    dt_.t_go = time.monotonic() - dt_.t0      # drift clock starts when the policy starts
+    return orig_ctl_reset(self, *a, **k)
+run.Controller.reset = _reset
+m = run.main(["live", "--seconds", "12", "--yes", "--prims", "yaw_plus"])
+run.Controller.reset = orig_ctl_reset
+logdir = sorted((HERE / "runs").glob("live-*"))[-1]
+ev = [e["msg"] for e in json.loads((logdir / "events.json").read_text())["events"]]
+results["guard_events"] = [e for e in ev if "guard" in e]
+results["guard_final_safe"] = final_safe(t)
+results["guard_meta"] = {k: m.get(k) for k in ("seconds", "abort")}
+
 print(json.dumps(results, indent=1))
 ok = (results['check_no_writes'] and results['rest_reached_max_err_ticks'] <= 15 and results['rest_final_safe']
       and results['rest_wrist_untouched'] and results['shadow_never_torque'] and results['live_final_safe']
       and results['live_meta']['abort'] is None and results['live_sync_writes'] >= 70
-      and 'temperature' in str(results['fault_abort']) and results['fault_final_safe'])
+      and 'temperature' in str(results['fault_abort']) and results['fault_final_safe']
+      and any('back to the cupped' in e for e in results['guard_events']) and any('resumes' in e for e in results['guard_events'])
+      and any('gives up' in e for e in results['guard_events']) and results['guard_final_safe'])
 print('PASS' if ok else 'FAIL')

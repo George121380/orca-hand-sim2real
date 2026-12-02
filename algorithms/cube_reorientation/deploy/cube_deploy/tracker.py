@@ -45,6 +45,12 @@ def load_cube(cube_json=ASSETS / 'cube_55mm.json'):
     return out
 
 
+# In a dark room (lab lights off) tag contrast is only a few grey levels and the detector's fixed adaptive-threshold
+# constant (7) misses every tag; CLAHE first restores detection (2026-12-01 night: camera 6 0% -> 100% of frames).
+# Only applied when the frame mean is below DIM_MEAN, so normal lighting is processed exactly as before.
+DIM_MEAN = 40
+
+
 def make_detector(refine='subpix'):
     """36h11 detector. 'subpix' (default): ~2-10 ms/frame, ~0.9 mm range bias that the cube-in-cup calibration
     absorbs; 'apriltag': ~0.1 mm bias but ~100 ms/frame (too slow for 30 fps)."""
@@ -231,6 +237,7 @@ class _Camera(threading.Thread):
             self.error = repr(ex); self.ready.set(); return
         self.ready.set()
         det, t_prev, last_save = make_detector(), None, 0.0
+        clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))      # per thread (not shared between cameras)
         try:
             while self.running:
                 try:
@@ -241,7 +248,8 @@ class _Camera(threading.Thread):
                 img = np.asanyarray(fr.get_color_frame().get_data())
                 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
                 t0 = time.perf_counter()
-                dets = detect_tags(gray, det)
+                self.dim = DIM_MEAN > 0 and gray[::8, ::8].mean() < DIM_MEAN
+                dets = detect_tags(clahe.apply(gray) if self.dim else gray, det)   # dark room: local contrast first
                 prior = self.owner._prior_cam(self.serial, self.last)
                 est = estimate_pose(dets, self.K, self.owner.cube, prior)
                 self.detect_ms = .9 * self.detect_ms + .1 * 1000 * (time.perf_counter() - t0) if self.n_frames else 1000 * (time.perf_counter() - t0)

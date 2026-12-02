@@ -86,7 +86,11 @@ class PPO:
                 d = self.agent.dist(flat['obs'][ids])
                 logp = d.log_prob(flat['action'][ids]).sum(-1)
                 ratio = (logp - flat['logp'][ids]).exp()
-                pl = -torch.minimum(ratio * adv[ids], ratio.clamp(1 - self.clip, 1 + self.clip) * adv[ids]).mean()
+                pobj = torch.minimum(ratio * adv[ids], ratio.clamp(1 - self.clip, 1 + self.clip) * adv[ids])
+                if 'mask' in flat:     # steps where the env overrode the action carry no policy gradient
+                    mk = flat['mask'][ids]; pl = -(pobj * mk).sum() / mk.sum().clamp_min(1)
+                else:
+                    pl = -pobj.mean()
                 v = self.agent.value(flat['critic'][ids])
                 vl = .5 * (v - ret[ids]).square().mean()
                 loss = pl + self.vc * vl - self.entropy * d.entropy().sum(-1).mean()
