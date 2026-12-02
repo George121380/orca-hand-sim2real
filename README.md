@@ -63,8 +63,8 @@ tests/                          unit tests that run without hardware or GPU
 ## Getting started
 
 ```bash
-git clone https://github.com/George121380/ORCA_Hand_Feetech_Version.git
-cd ORCA_Hand_Feetech_Version
+git clone https://github.com/George121380/orca-hand-sim2real.git
+cd orca-hand-sim2real
 python scripts/bootstrap.py                  # official ORCA model and tools at pinned commits
 
 pip install -e tools/sts3215                 # talk to the servos

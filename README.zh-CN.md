@@ -60,8 +60,8 @@ tests/                          不需要硬件和 GPU 的单元测试
 ## 快速开始
 
 ```bash
-git clone https://github.com/George121380/ORCA_Hand_Feetech_Version.git
-cd ORCA_Hand_Feetech_Version
+git clone https://github.com/George121380/orca-hand-sim2real.git
+cd orca-hand-sim2real
 python scripts/bootstrap.py                  # 固定版本的 ORCA 官方模型和工具
 
 pip install -e tools/sts3215                 # 和舵机通信
