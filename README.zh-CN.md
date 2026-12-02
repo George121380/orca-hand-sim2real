@@ -1,0 +1,86 @@
+[English](README.md) · **中文**
+
+# ORCA Hand 飞特版
+
+用 17 个低成本飞特 STS3215 总线舵机重新搭建的 [ORCA Hand](https://www.orcahand.com) v1（17 自由度腱绳驱动灵巧手），
+以及测量这只手、把它和官方 MuJoCo 模型对齐的工具，和在它上面做的学习实验。
+
+![真手与叠加的仿真模型](docs/media/align_random.gif)
+
+*两台相机拍到的真手随机姿态。彩色线是官方 MuJoCo 模型，姿态由舵机读数经过标定好的关节映射换算得到。这些姿态没有
+参与标定。*
+
+## 包含什么
+
+| | | 真手 | 仿真 |
+|---|---|---|---|
+| [**硬件**](hardware) | 物料清单（约 2,230 元）、9 个适配 STS3215 的打印件、舵机对照表、搭建经验 | 已搭建并在使用 | |
+| [**舵机工具**](tools) | 自研 STS3215 驱动和命令行（同步读 345 Hz），16 个手指舵机的台架测量 | 已实测 | |
+| [**真机-仿真对齐**](algorithms/real2sim_alignment) | 只用照片求出 16 个关节的"读数→关节角"映射和两台相机位姿 | 轮廓误差 1.4 px（约 0.4 mm） | |
+| [**翻转方块**](algorithms/cube_reorientation) | 基于实测舵机模型的 GPU PPO，用规划器串联基本动作 | 整条链路跑通，完成了第一批基本动作 | 每分钟 20.9 个目标，掉落 0.6% |
+| [**遥操作与手势**](algorithms/teleop_and_gestures) | 摄像头 → MediaPipe → ORCA 重定向；PPO 手势跟踪 | 未测试 | 实时 19 FPS；手势成功率 100% |
+| [**转笔**](algorithms/pen_spinning) | 两次尝试和得到的教训 | 未达成 | 30° 转动成功率 81% |
+
+## 亮点
+
+**用照片标定，手指上不贴任何标记。** 每个舵机走完自己的行程，两台相机同时录像；把未修改的官方模型渲染到照片上，
+用光束平差一次求出 16 条关节直线和两台相机位姿（解析雅可比、Huber 损失、14 个工作进程，约 14 分钟）。没参与标定的随机
+姿态和标定姿态一样准；同一轮计算还能判断手本身自上次标定以来有没有变化。
+
+| 仿真 | 真手 |
+|---|---|
+| ![仿真中的方块](docs/media/cube_sim.gif) | ![真手上的方块](docs/media/cube_real.gif) |
+
+**舵机模型来自实测，不是猜的。** 80 ms 死区时间、固件限制的 5000 ticks/s² 加速度、1900 ticks/s 最高速度、2 Hz 时
+保留 0.78 的幅度。"延迟 + 速率限制"的模型在幅度上与真机相差不超过 0.04；方块策略就是在这个模型上训练的。
+
+![舵机阶跃响应](docs/media/actuator_step.png)
+
+**如实交代差距。** 仿真里方块策略每分钟完成 20.9 个目标；真手上整条链路（双相机二维码跟踪、20 Hz 的 numpy 策略、
+安全停机）都能运行，但目前只有最简单的基本动作迁移成功。方块目录里写了我们认为的两个原因——手掌碰撞凸包和受力时的
+腱绳伸长。
+
+## 目录结构
+
+```
+hardware/                       物料清单、打印件（STL）、舵机对照表、寄存器快照
+tools/
+  sts3215/                      舵机总线驱动 + `orca-servo` 命令行
+  bench/                        舵机台架测试、分析脚本、16 个关节的原始记录
+algorithms/
+  real2sim_alignment/           `hand_align`：采集、轮廓光束平差、报告
+  cube_reorientation/           `orca_rl` 训练、导出的策略、真机运行、可打印方块
+  teleop_and_gestures/          `orca_feetech`：仿真、RGB 遥操作、PPO 手势
+  pen_spinning/                 转笔实验总结
+scripts/bootstrap.py            把固定版本的 ORCA 上游（模型、重定向器）下载到 .upstream/
+docs/media/                     说明文档用到的图片和视频
+tests/                          不需要硬件和 GPU 的单元测试
+```
+
+## 快速开始
+
+```bash
+git clone https://github.com/George121380/ORCA_Hand_Feetech_Version.git
+cd ORCA_Hand_Feetech_Version
+python scripts/bootstrap.py                  # 固定版本的 ORCA 官方模型和工具
+
+pip install -e tools/sts3215                 # 和舵机通信
+orca-servo scan
+
+pip install pytest numpy opencv-python-headless pyserial
+pytest                                       # 41 个测试，不需要硬件
+```
+
+`algorithms/` 下每个目录都有自己的说明，写明依赖和命令。测试环境：Ubuntu 22.04（台架电脑，训练用 RTX 4090）和
+macOS（仿真、遥操作）。
+
+## 致谢
+
+手的设计、MuJoCo 模型和重定向器来自 [ORCA Hand 项目](https://www.orcahand.com)（[GitHub](https://github.com/orcahand)）。
+使用了 [MuJoCo](https://mujoco.org)、[MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp)、
+[MediaPipe](https://developers.google.com/mediapipe) 和 [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3)。
+
+## 许可
+
+代码：[MIT](LICENSE)。[`hardware/`](hardware) 中的硬件文件：[CC BY-NC-SA 4.0](hardware/LICENSE)，作为 ORCA Hand
+设计的衍生作品。

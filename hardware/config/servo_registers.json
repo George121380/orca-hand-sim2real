@@ -1,0 +1,461 @@
+{
+ "1": {
+  "joint": "right_index_pip",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 500,
+  "pos": 2498,
+  "voltage": 12.3,
+  "temp": 43,
+  "err": 0
+ },
+ "2": {
+  "joint": "right_index_mcp",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 500,
+  "pos": 685,
+  "voltage": 12.2,
+  "temp": 48,
+  "err": 0
+ },
+ "3": {
+  "joint": "right_index_abd",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": 2971,
+  "voltage": 12.2,
+  "temp": 47,
+  "err": 0
+ },
+ "4": {
+  "joint": "right_middle_abd",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 500,
+  "pos": 580,
+  "voltage": 12.2,
+  "temp": 45,
+  "err": 0
+ },
+ "5": {
+  "joint": "right_pinky_abd",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 500,
+  "pos": 1707,
+  "voltage": 12.3,
+  "temp": 41,
+  "err": 0
+ },
+ "6": {
+  "joint": "right_pinky_pip",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 300,
+  "pos": 785,
+  "voltage": 12.2,
+  "temp": 44,
+  "err": 0
+ },
+ "7": {
+  "joint": "right_pinky_mcp",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": 3265,
+  "voltage": 12.2,
+  "temp": 47,
+  "err": 0
+ },
+ "8": {
+  "joint": "right_middle_pip",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": 1868,
+  "voltage": 12.1,
+  "temp": 43,
+  "err": 0
+ },
+ "9": {
+  "joint": "right_middle_mcp",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 500,
+  "pos": 1497,
+  "voltage": 12.1,
+  "temp": 43,
+  "err": 0
+ },
+ "10": {
+  "joint": "right_ring_mcp",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 500,
+  "pos": 3791,
+  "voltage": 12.1,
+  "temp": 45,
+  "err": 0
+ },
+ "11": {
+  "joint": "right_ring_pip",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": 2083,
+  "voltage": 12.3,
+  "temp": 46,
+  "err": 0
+ },
+ "12": {
+  "joint": "right_ring_abd",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": -73,
+  "voltage": 12.2,
+  "temp": 45,
+  "err": 0
+ },
+ "13": {
+  "joint": "right_thumb_mcp",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": 1910,
+  "voltage": 12.3,
+  "temp": 45,
+  "err": 0
+ },
+ "14": {
+  "joint": "right_thumb_abd",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": 2741,
+  "voltage": 12.2,
+  "temp": 48,
+  "err": 0
+ },
+ "15": {
+  "joint": "right_thumb_dip",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": 3560,
+  "voltage": 12.1,
+  "temp": 48,
+  "err": 0
+ },
+ "16": {
+  "joint": "right_thumb_pip",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 200,
+  "pos": 573,
+  "voltage": 12.2,
+  "temp": 45,
+  "err": 0
+ },
+ "17": {
+  "joint": "right_wrist",
+  "firmware": "3.10",
+  "model": 777,
+  "return_delay": 0,
+  "max_torque_eeprom": 1000,
+  "pid": [
+   32,
+   32,
+   0
+  ],
+  "deadzone": [
+   1,
+   1
+  ],
+  "protect_current": 310,
+  "mode": 0,
+  "protect_torque": 20,
+  "protect_time": 200,
+  "overload_torque": 80,
+  "torque_on": 0,
+  "torque_limit_ram": 100,
+  "pos": 3973,
+  "voltage": 12.2,
+  "temp": 37,
+  "err": 0
+ }
+}

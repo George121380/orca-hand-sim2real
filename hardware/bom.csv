@@ -1,0 +1,21 @@
+item,description,qty,approx_cost_cny,notes
+1,Feetech STS3215 serial-bus servo (12 V),17,1800,"Set the ID of each servo before mounting it (see servo_map.csv)"
+2,Feetech serial-bus servo driver board (USB to TTL half-duplex),1,47,"FE-URT-1 or equivalent; 1 Mbps"
+3,Adjustable DC power supply 3-24 V / 5 A,1,53,"Run the hand at 12 V; limit the current for the first power-up"
+4,Braided PE fishing line #6 (X9),1,150,"Tendons; one 100 m spool is plenty"
+5,5264 crimp terminals (2.5 mm pitch),100,5,"Servo cable repairs and extensions"
+6,PTFE tube ID 1.0 mm / OD 1.6 mm,5 m,5,"Tendon sheaths"
+7,Ball bearing 4 x 8 x 3 mm,50,50,"Finger joints and pulleys"
+8,Steel wire 0.4 mm,10,11,"Threading aid"
+9,Steel wire 0.3 mm,45,6,"Threading aid"
+10,Dowel pin 3 x 55 mm,100,13,"Joint axles; buy spares"
+11,Dowel pin 2 x 6 mm,100,5,
+12,Ball bearing 6 x 13 x 5 mm,10,9,"Tower"
+13,Dowel pin 4 x 10 mm,100,17,
+14,2GT closed timing belt 138 mm x 6 mm,1,5,"Tower drive; a 136 mm belt is a useful spare"
+15,PTFE tube ID 1.2 mm / OD 1.6 mm,5 m,18,"Alternative sheath size"
+16,PTFE tube ID 1.0 mm / OD 1.4 mm,5 m,16,"Alternative sheath size"
+17,PTFE tube ID 0.8 mm / OD 1.2 mm,2 m,6,"Tight spots"
+18,M2 x 15 mm screws with nuts,10,3,
+19,M3 x 10 mm screws,25,5,"M3 x 12 mm also works and may hold better"
+20,M4 x 12 mm screws with nuts,10,5,

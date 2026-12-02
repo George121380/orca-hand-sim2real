@@ -1,0 +1,12 @@
+# Training / evaluation (CUDA GPU). Versions used for the released policy.
+torch==2.8.0
+mujoco==3.13.0
+mujoco-warp==3.16.0
+warp-lang==1.18.0
+numpy>=2.2
+scipy
+imageio[ffmpeg]
+matplotlib
+# optional: palm convex decomposition (scripts/palm_decomp.py)
+# coacd
+# trimesh

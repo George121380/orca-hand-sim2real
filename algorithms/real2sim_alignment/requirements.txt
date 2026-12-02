@@ -1,0 +1,9 @@
+# Fit / report (versions used for the published result)
+mujoco==3.14.0
+numpy>=2.2
+opencv-python-headless==4.13.0.92
+scipy>=1.15
+pillow
+# Capture (bench PC only)
+pyrealsense2>=2.55
+pyserial>=3.5

@@ -1,0 +1,124 @@
+{
+ "note": "Saved joint travel of this build (2026-12-01). Every build differs: record your own with the servo console.",
+ "joints": [
+  {
+   "servo_id": 1,
+   "joint": "index_pip",
+   "minimum_ticks": 1880,
+   "maximum_ticks": 2705,
+   "neutral_ticks": 2576
+  },
+  {
+   "servo_id": 2,
+   "joint": "index_mcp",
+   "minimum_ticks": 184,
+   "maximum_ticks": 1260,
+   "neutral_ticks": 1049
+  },
+  {
+   "servo_id": 3,
+   "joint": "index_abd",
+   "minimum_ticks": 2702,
+   "maximum_ticks": 3349,
+   "neutral_ticks": 3122
+  },
+  {
+   "servo_id": 4,
+   "joint": "middle_abd",
+   "minimum_ticks": 189,
+   "maximum_ticks": 721,
+   "neutral_ticks": 477
+  },
+  {
+   "servo_id": 5,
+   "joint": "pinky_abd",
+   "minimum_ticks": 1329,
+   "maximum_ticks": 1927,
+   "neutral_ticks": 1674
+  },
+  {
+   "servo_id": 6,
+   "joint": "pinky_pip",
+   "minimum_ticks": 188,
+   "maximum_ticks": 1183,
+   "neutral_ticks": 1033
+  },
+  {
+   "servo_id": 7,
+   "joint": "pinky_mcp",
+   "minimum_ticks": 2810,
+   "maximum_ticks": 3802,
+   "neutral_ticks": 3258
+  },
+  {
+   "servo_id": 8,
+   "joint": "middle_pip",
+   "minimum_ticks": 1266,
+   "maximum_ticks": 2211,
+   "neutral_ticks": 1834
+  },
+  {
+   "servo_id": 9,
+   "joint": "middle_mcp",
+   "minimum_ticks": 866,
+   "maximum_ticks": 1932,
+   "neutral_ticks": 1755
+  },
+  {
+   "servo_id": 10,
+   "joint": "ring_mcp",
+   "minimum_ticks": 3035,
+   "maximum_ticks": 4077,
+   "neutral_ticks": 3778
+  },
+  {
+   "servo_id": 11,
+   "joint": "ring_pip",
+   "minimum_ticks": 1487,
+   "maximum_ticks": 2528,
+   "neutral_ticks": 2231
+  },
+  {
+   "servo_id": 12,
+   "joint": "ring_abd",
+   "minimum_ticks": -774,
+   "maximum_ticks": -230,
+   "neutral_ticks": -502
+  },
+  {
+   "servo_id": 13,
+   "joint": "thumb_mcp",
+   "minimum_ticks": 1438,
+   "maximum_ticks": 2158,
+   "neutral_ticks": 2015
+  },
+  {
+   "servo_id": 14,
+   "joint": "thumb_abd",
+   "minimum_ticks": 2496,
+   "maximum_ticks": 2878,
+   "neutral_ticks": 2687
+  },
+  {
+   "servo_id": 15,
+   "joint": "thumb_dip",
+   "minimum_ticks": 2662,
+   "maximum_ticks": 3707,
+   "neutral_ticks": 3666
+  },
+  {
+   "servo_id": 16,
+   "joint": "thumb_pip",
+   "minimum_ticks": 2,
+   "maximum_ticks": 797,
+   "neutral_ticks": 400
+  },
+  {
+   "servo_id": 17,
+   "joint": "wrist",
+   "minimum_ticks": 3400,
+   "maximum_ticks": 3993,
+   "neutral_ticks": 3592
+  }
+ ]
+}

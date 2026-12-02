@@ -1,0 +1,24 @@
+run 20261201-1805
+fitted levels (424 photos): outline 1.4 / 2.07 px, fingertip 1.96 / 4.0 px (median / p90)
+held-out random poses (24): outline 1.42 px, fingertip 2.03 px
+neutral: outline 1.19 px, fingertip 1.68 px
+prior mapping kept fixed, cameras refit: outline 2.54 px, fingertip 4.35 / 19.97 px  -> the hand changed: re-use the new mapping
+joints that moved >= 2.5 deg vs the prior: pinky_pip 6.1, thumb_abd 4.7, thumb_pip 4.5, pinky_mcp 3.6, thumb_mcp 3.0
+
+joint           deg/tick  @neutral c5/c6 diff free-vs-line   hyst  status
+index_pip        -0.1174     +24.0        3.1         0.78  -0.73  measured
+index_mcp        -0.1098      +0.3        3.8         0.47  -0.68  measured
+index_abd        +0.1216      -9.3        2.3         0.55  +0.71  measured
+middle_abd       +0.1189      +2.7        2.5         0.31  +0.09  measured
+pinky_abd        +0.1262     +32.2        1.5         0.19  +0.29  measured
+pinky_pip        -0.1138      +7.8        7.3         1.22  -1.81  measured_low_confidence
+pinky_mcp        -0.1070     +36.4        2.9         0.34  -0.28  measured
+middle_pip       -0.1174     +37.9       10.1         1.17  -0.37  measured_low_confidence
+middle_mcp       -0.1088      -0.7        5.8         0.27  -0.65  measured
+ring_mcp         -0.1074     +12.7        2.4         0.38  -0.17  measured
+ring_pip         -0.1118     +22.8        6.0         1.09  +0.86  measured
+ring_abd         -0.1242     +10.8        0.2         0.08  +0.27  measured
+thumb_mcp        -0.0996     -21.9        3.7         0.68  -0.64  measured
+thumb_abd        -0.1355     -39.0        1.8         0.21  -0.32  measured
+thumb_dip        -0.1135     -38.0        7.2         1.10  -1.73  measured_low_confidence
+thumb_pip        -0.1102      -8.8        4.4         0.86  +0.56  measured

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORCA - live hand following</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f6f8f4;color:#193235;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:1320px;margin:auto;padding:25px 30px}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #dce3dc;font-size:12px;letter-spacing:1px;color:#607170}h1{font-size:34px;line-height:1.3;margin:25px 0 9px}p{margin:8px 0;color:#607170}.intro{display:flex;justify-content:space-between;gap:20px;align-items:center}.badge{white-space:nowrap;padding:6px 14px;border-radius:20px;background:#e5ebe6;font-size:13px}.badge.live{background:#d7edde;color:#126346}.badge.warning{background:#f1e4cf;color:#875717}.views{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.view{background:#163036;border-radius:10px;overflow:hidden;position:relative;aspect-ratio:4/3}.view img{display:block;width:100%;height:100%;object-fit:contain}.view img.mirrored{transform:scaleX(-1)}.view-label{position:absolute;top:12px;left:12px;padding:4px 10px;background:#122c32db;color:#dcece4;border-radius:4px;font-size:12px;z-index:1}.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#bdcdc6;font-size:18px;padding:30px}.placeholder small{font-size:13px;color:#8ba59a}.status{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:18px 0;background:#e7f0e7;border-radius:6px;padding:13px 16px}.status strong{font-weight:550}progress{width:110px;height:8px;accent-color:#157963}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}button{border:0;border-radius:5px;padding:11px 20px;background:#193235;color:white;font:inherit;font-size:14px;cursor:pointer}button.secondary{background:#e4ece6;color:#193235}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible{outline:3px solid #6598bc;outline-offset:3px}label{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:#607170;cursor:pointer}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:24px 0;margin-top:5px;border-bottom:1px solid #dce3dc}.stats strong{font-size:27px;font-weight:600;font-variant-numeric:tabular-nums}.stats span{display:block;font-size:12px;color:#607170}.instructions{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:24px 0}.instructions b{font-size:14px;font-weight:550}.instructions p{font-size:13px;margin:5px 0}.small{font-size:12px;color:#607170}footer{margin-top:24px;font-size:12px;color:#607170}a{color:#157963}.hidden{display:none!important}#error{color:#a04725;font-size:13px;white-space:pre-wrap}@media(max-width:700px){.wrap{padding:18px}.views{grid-template-columns:1fr}.intro{align-items:flex-start}h1{font-size:28px}.intro p{font-size:13px}.stats{grid-template-columns:repeat(2,1fr)}.instructions{grid-template-columns:1fr;gap:10px}header span{display:none}.actions label{width:100%;margin:3px 0}.status{font-size:13px}.badge{margin-top:26px;padding:4px 8px}}
+</style></head>
+<body><main class="wrap">
+<header><strong>ORCA LAB / LIVE TELEOPERATION</strong><span>WEBCAM -> HAND KEYPOINTS -> ORCA V1 SIMULATION</span></header>
+<div class="intro"><div><h1>Move your hand, the simulated hand follows</h1><p>Both panels show the same input frame: detection on the left, simulation on the right. After starting, hold your right hand open for about 2 s.</p></div><div class="badge" id="badge">ready</div></div>
+<section class="views" aria-label="Live hand and simulation">
+<div class="view"><span class="view-label">01 / camera and keypoints</span><img id="camera" class="hidden mirrored" alt="Live camera with detected right-hand keypoints"><div class="placeholder" id="camera-empty">Show your right hand<small>whole hand in view, palm toward the camera</small></div></div>
+<div class="view"><span class="view-label">02 / ORCA v1 · MuJoCo</span><img id="simulation" class="hidden" alt="Live ORCA v1 simulated hand"><div class="placeholder" id="simulation-empty">Simulation not started<small>open hand, fist, pointing, pinch</small></div></div>
+</section>
+<div class="status"><strong id="message" aria-live="polite">Press start and open your right hand to calibrate.</strong><progress id="calibration" max="30" value="0" aria-label="Scale calibration progress"></progress></div>
+<div class="actions"><button id="start">Start</button><button id="reset" class="secondary" disabled>Recalibrate</button><button id="stop" class="secondary" disabled>Stop and close camera</button><label><input id="mirror" type="checkbox" checked>Mirror camera</label></div>
+<p id="error" role="alert"></p>
+<section class="stats" aria-label="Live statistics">
+<div><strong id="fps">—</strong><span>processing rate / FPS</span></div><div><strong id="processing">—</strong><span>processing per frame / ms</span></div><div><strong id="age">—</strong><span>estimated frame age / ms</span></div><div><strong id="count">0</strong><span>targets produced / frames</span></div>
+</section>
+<div class="instructions"><div><b>01 - calibrate, then move slowly</b><p>Fingers spread, palm toward the camera. After 30 frames of scale calibration, try a slow fist, pointing and pinching.</p></div><div><b>02 - hand lost: hold</b><p>When the hand leaves the frame the last command is held; following resumes when it comes back. The wrist stays at neutral.</p></div><div><b>03 - recalibrate after moving</b><p>If the mapping looks off, open your hand and press Recalibrate. Thumb direction and pinching still have known errors.</p></div></div>
+<p class="small">Frame age is measured from reading the camera frame on this machine and conservatively includes the browser round trip and image decoding; sensor exposure and display scan-out are not included.</p>
+<footer>Runs locally - controls the simulated hand only - nothing is recorded - stops when the page closes.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),names={ready:'ready',initializing:'starting',awaiting_hand:'waiting for hand',calibrating:'calibrating',tracking:'following',holding:'hand lost: holding',rejected:'frame rejected',stale:'input stale',stopping:'stopping',stopped:'stopped',error:'error'};
+let lastFrame='',lastDisplayed=0,busy=false,connected=false,running=false;
+async function action(name){
+  busy=true;updateButtons();$('error').textContent='';
+  try{const response=await fetch('/api/'+name,{method:'POST'});const result=await response.json();if(!response.ok)throw new Error(result.error||'request failed');if(name==='start'){lastFrame='';$('message').textContent='Starting camera and simulation...';}}
+  catch(error){$('error').textContent=error.message}finally{busy=false;updateButtons()}
+}
+function updateButtons(){$('start').disabled=busy||running||!connected;$('stop').disabled=busy||!running;$('reset').disabled=busy||!running;}
+for(const name of ['start','stop'])$(name).addEventListener('click',()=>action(name));
+$('reset').addEventListener('click',()=>action('recalibrate'));
+$('mirror').addEventListener('change',()=>$('camera').classList.toggle('mirrored',$('mirror').checked));
+async function poll(){
+  const began=performance.now();
+  try{
+    const response=await fetch('/api/frame?after='+encodeURIComponent(lastFrame),{signal:AbortSignal.timeout(4000)});
+    if(!response.ok)throw new Error('live service returned an error');
+    const data=await response.json();connected=true;running=data.running;
+    $('badge').textContent=names[data.status]||data.status;
+    $('badge').className='badge'+(data.status==='tracking'?' live':['holding','stale','rejected','error'].includes(data.status)?' warning':'');
+    $('message').textContent=data.message;
+    $('calibration').value=data.calibrated?30:(data.calibration_frames||0);
+    $('calibration').classList.toggle('hidden',data.calibrated||!running);
+    $('fps').textContent=data.fps?.toFixed(1)||'—';$('processing').textContent=data.processing_ms?.toFixed(0)||'—';$('count').textContent=data.commanded_frames||0;
+    if(data.pair&&running){
+      const images=await Promise.all(['camera','simulation'].map(async name=>{const img=new Image();img.src='data:image/jpeg;base64,'+data.pair[name];await img.decode();return {name,img}}));
+      for(const {name,img} of images){$(name).src=img.src;$(name).classList.remove('hidden');$(name+'-empty').classList.add('hidden')}
+      lastFrame=data.generation+':'+data.frame_id;lastDisplayed=performance.now();
+      $('age').textContent=Math.round(data.frame_age_ms+performance.now()-began);
+    }
+    if(!running){$('fps').textContent='—';$('age').textContent='—';}
+    if(data.status==='error')$('error').textContent=data.message;
+    if(running&&lastDisplayed&&performance.now()-lastDisplayed>2000&&data.status!=='initializing'){$('badge').textContent='paused';$('age').textContent='—'}
+  }catch(error){connected=false;$('badge').textContent='disconnected';$('badge').className='badge warning';$('message').textContent='Reconnecting to the local service...';$('fps').textContent='—';$('age').textContent='—'}
+  updateButtons();setTimeout(poll,connected&&running?15:500);
+}
+window.addEventListener('pagehide',()=>{if(running)navigator.sendBeacon('/api/stop','')});
+poll();
+</script></body></html>

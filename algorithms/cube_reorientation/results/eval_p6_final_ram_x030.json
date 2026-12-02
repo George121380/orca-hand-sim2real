@@ -1,0 +1,38 @@
+{
+ "checkpoint": "runs/cube-p6/final-0640.pt",
+ "steps": 280166400,
+ "seconds": 60.0,
+ "worlds": 1024,
+ "randomize": 1.0,
+ "overrides": "{\"env.force_joint_spread\": 1.0, \"env.force_scale\": {\"thumb_mcp\": 0.4, \"thumb_abd\": 0.4, \"thumb_pip\": 0.4, \"thumb_dip\": 0.4, \"index_abd\": 0.4, \"index_mcp\": 1.0, \"index_pip\": 1.0, \"middle_abd\": 1.0, \"middle_mcp\": 1.0, \"middle_pip\": 0.4, \"ring_abd\": 0.4, \"ring_mcp\": 1.0, \"ring_pip\": 0.4, \"pinky_abd\": 1.0, \"pinky_mcp\": 0.4, \"pinky_pip\": 0.6}, \"env.force_range\": [0.3, 0.3]}",
+ "targets_reached_mean": 18.15234375,
+ "targets_reached_median": 19.0,
+ "at_least_1_target": 0.998046875,
+ "at_least_3_targets": 0.9892578125,
+ "drop_rate": 0.0400390625,
+ "seconds_per_target_median": 3.1000001430511475,
+ "plan_length_mean": 2.689169895982052,
+ "primitive_success_rate": {
+  "roll_to_wrist": 0.980629026889801,
+  "yaw_plus": 0.9840519428253174,
+  "yaw_minus": 0.9710959196090698
+ },
+ "primitive_counts": {
+  "roll_to_wrist": [
+   29463,
+   30045
+  ],
+  "yaw_plus": [
+   13945,
+   14171
+  ],
+  "yaw_minus": [
+   7257,
+   7473
+  ]
+ },
+ "servo_delay_ms_mean": 49.8583984375,
+ "force_limit_nm_mean": 0.1912499964237213,
+ "friction_mean": 0.8019604086875916,
+ "cube_mass_g_mean": 47.322213649749756
+}

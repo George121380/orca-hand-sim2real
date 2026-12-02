@@ -1,0 +1,1190 @@
+{
+ "created": "2026-12-01 19:18",
+ "run": "20261201-1805",
+ "model": "qpos_rad = rad_per_tick * ticks + offset_rad (official ORCA v1 MuJoCo model; valid inside usable_ticks)",
+ "method": "two-camera full-resolution silhouette bundle adjustment (hand_align)",
+ "prior": "20261201 afternoon result",
+ "joints": [
+  {
+   "servo_id": 1,
+   "joint": "right_index_pip",
+   "status": "measured",
+   "rad_per_tick": -0.0020484675775220315,
+   "deg_per_tick": -0.11736854666140019,
+   "offset_rad": 5.6964277334262485,
+   "saved_neutral_ticks": 2576,
+   "deg_at_saved_neutral": 24.03989122683075,
+   "saved_range_ticks": [
+    1880,
+    2705
+   ],
+   "saved_range_deg_by_mapping": [
+    8.9,
+    105.7
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    108.00025255097965
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "usable_ticks": [
+    1880,
+    2705
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 2141,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ],
+     "model_finger_distance_mm": 7.86,
+     "mapped_deg": 75.1,
+     "image_free_fit_deg": 83.4
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.78,
+   "per_level_free_vs_line_max_abs_deg": 2.68,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.122,
+     -0.1165
+    ],
+    "deg_at_saved_neutral": [
+     22.7,
+     23.3
+    ],
+    "max_angle_diff_over_saved_range_deg": 3.1
+   },
+   "hysteresis_down_minus_up_deg": -0.73,
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 4.6
+   },
+   "prior": {
+    "deg_per_tick": -0.11936144704018481,
+    "offset_rad": 5.77784491645445
+   }
+  },
+  {
+   "servo_id": 2,
+   "joint": "right_index_mcp",
+   "status": "measured",
+   "rad_per_tick": -0.0019156638952555764,
+   "deg_per_tick": -0.10975945616373593,
+   "offset_rad": 2.01511804563413,
+   "saved_neutral_ticks": 1049,
+   "deg_at_saved_neutral": 0.32008971972746575,
+   "saved_range_ticks": [
+    184,
+    1260
+   ],
+   "saved_range_deg_by_mapping": [
+    -22.8,
+    95.3
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    94.99984017946129
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    2.8,
+    0.3
+   ],
+   "usable_ticks": [
+    186,
+    1234
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 602,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id1"
+     ],
+     "model_finger_distance_mm": 7.86,
+     "mapped_deg": 49.4,
+     "image_free_fit_deg": 59.0
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.47,
+   "per_level_free_vs_line_max_abs_deg": 1.3,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.113,
+     -0.1118
+    ],
+    "deg_at_saved_neutral": [
+     -1.8,
+     1.7
+    ],
+    "max_angle_diff_over_saved_range_deg": 3.8
+   },
+   "hysteresis_down_minus_up_deg": -0.68,
+   "suggested_randomization": {
+    "offset_deg": 3.5,
+    "scale_pct": 2.0
+   },
+   "prior": {
+    "deg_per_tick": -0.11070159275071388,
+    "offset_rad": 2.0482096852270213
+   }
+  },
+  {
+   "servo_id": 3,
+   "joint": "right_index_abd",
+   "status": "measured",
+   "rad_per_tick": 0.0021215787409537097,
+   "deg_per_tick": 0.12155750776132655,
+   "offset_rad": -6.786363637624282,
+   "saved_neutral_ticks": 3122,
+   "deg_at_saved_neutral": -9.327455446058647,
+   "saved_range_ticks": [
+    2702,
+    3349
+   ],
+   "saved_range_deg_by_mapping": [
+    -60.4,
+    18.3
+   ],
+   "mujoco_range_deg": [
+    -59.918207341396105,
+    14.081583730930241
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.5,
+    4.2
+   ],
+   "usable_ticks": [
+    2706,
+    3315
+   ],
+   "levels_used": 13,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 2756,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id2"
+     ],
+     "model_finger_distance_mm": 9.59,
+     "mapped_deg": -53.8,
+     "image_free_fit_deg": -56.4
+    },
+    {
+     "ticks": 3313,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -7.12,
+     "mapped_deg": 13.9,
+     "image_free_fit_deg": 10.3
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.55,
+   "per_level_free_vs_line_max_abs_deg": 1.79,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     0.1216,
+     0.1191
+    ],
+    "deg_at_saved_neutral": [
+     -10.3,
+     -9.1
+    ],
+    "max_angle_diff_over_saved_range_deg": 2.3
+   },
+   "hysteresis_down_minus_up_deg": 0.71,
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.1
+   },
+   "prior": {
+    "deg_per_tick": 0.12253471372859501,
+    "offset_rad": -6.837034734253176
+   }
+  },
+  {
+   "servo_id": 4,
+   "joint": "right_middle_abd",
+   "status": "measured",
+   "rad_per_tick": 0.0020749141921283685,
+   "deg_per_tick": 0.11888382606075233,
+   "offset_rad": -0.9421951709415046,
+   "saved_neutral_ticks": 477,
+   "deg_at_saved_neutral": 2.723778258423508,
+   "saved_range_ticks": [
+    189,
+    721
+   ],
+   "saved_range_deg_by_mapping": [
+    -31.5,
+    31.7
+   ],
+   "mujoco_range_deg": [
+    -36.999895536163166,
+    36.999895536163166
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "usable_ticks": [
+    189,
+    721
+   ],
+   "levels_used": 9,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 224,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -15.71,
+     "mapped_deg": -27.3,
+     "image_free_fit_deg": -28.1
+    },
+    {
+     "ticks": 268,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -9.16,
+     "mapped_deg": -22.1,
+     "image_free_fit_deg": -18.1
+    },
+    {
+     "ticks": 638,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -3.02,
+     "mapped_deg": 21.9,
+     "image_free_fit_deg": 20.3
+    },
+    {
+     "ticks": 689,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -8.27,
+     "mapped_deg": 27.9,
+     "image_free_fit_deg": 21.8
+    },
+    {
+     "ticks": 642,
+     "dir": "down",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -3.44,
+     "mapped_deg": 22.3,
+     "image_free_fit_deg": 20.7
+    },
+    {
+     "ticks": 221,
+     "dir": "down",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -16.03,
+     "mapped_deg": -27.7,
+     "image_free_fit_deg": -28.4
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.31,
+   "per_level_free_vs_line_max_abs_deg": 0.69,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     0.1159,
+     0.1206
+    ],
+    "deg_at_saved_neutral": [
+     1.6,
+     3.0
+    ],
+    "max_angle_diff_over_saved_range_deg": 2.5
+   },
+   "hysteresis_down_minus_up_deg": 0.09,
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 3.9
+   },
+   "prior": {
+    "deg_per_tick": 0.12076377049973601,
+    "offset_rad": -0.97574814589847
+   }
+  },
+  {
+   "servo_id": 5,
+   "joint": "right_pinky_abd",
+   "status": "measured",
+   "rad_per_tick": 0.002202235883163754,
+   "deg_per_tick": 0.12617882159754856,
+   "offset_rad": -3.123751225660686,
+   "saved_neutral_ticks": 1674,
+   "deg_at_saved_neutral": 32.24558587512096,
+   "saved_range_ticks": [
+    1329,
+    1927
+   ],
+   "saved_range_deg_by_mapping": [
+    -11.3,
+    64.2
+   ],
+   "mujoco_range_deg": [
+    -7.015295243581799,
+    66.98449582874454
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    4.3,
+    0.0
+   ],
+   "usable_ticks": [
+    1363,
+    1927
+   ],
+   "levels_used": 13,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 1367,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -2.01,
+     "mapped_deg": -6.5,
+     "image_free_fit_deg": -4.3
+    },
+    {
+     "ticks": 1363,
+     "dir": "down",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -2.3,
+     "mapped_deg": -7.0,
+     "image_free_fit_deg": -4.4
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.19,
+   "per_level_free_vs_line_max_abs_deg": 0.9,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     0.1255,
+     0.1233
+    ],
+    "deg_at_saved_neutral": [
+     32.4,
+     31.4
+    ],
+    "max_angle_diff_over_saved_range_deg": 1.5
+   },
+   "hysteresis_down_minus_up_deg": 0.29,
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "prior": {
+    "deg_per_tick": 0.12707455020037275,
+    "offset_rad": -3.1638932718805135
+   }
+  },
+  {
+   "servo_id": 6,
+   "joint": "right_pinky_pip",
+   "status": "measured_low_confidence",
+   "rad_per_tick": -0.0019862490695665975,
+   "deg_per_tick": -0.11380368874795269,
+   "offset_rad": 2.1871837428148417,
+   "saved_neutral_ticks": 1033,
+   "deg_at_saved_neutral": 7.7571870062822095,
+   "saved_range_ticks": [
+    188,
+    1183
+   ],
+   "saved_range_deg_by_mapping": [
+    -9.3,
+    103.9
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    108.00025255097965
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "usable_ticks": [
+    188,
+    1183
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 608,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ],
+     "model_finger_distance_mm": 8.55,
+     "mapped_deg": 56.2,
+     "image_free_fit_deg": 68.1
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.22,
+   "per_level_free_vs_line_max_abs_deg": 4.48,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1042,
+     -0.117
+    ],
+    "deg_at_saved_neutral": [
+     9.6,
+     4.2
+    ],
+    "max_angle_diff_over_saved_range_deg": 7.3
+   },
+   "hysteresis_down_minus_up_deg": -1.81,
+   "suggested_randomization": {
+    "offset_deg": 5.4,
+    "scale_pct": 11.3
+   },
+   "prior": {
+    "deg_per_tick": -0.11556249913118184,
+    "offset_rad": 2.2993540805888957
+   }
+  },
+  {
+   "servo_id": 7,
+   "joint": "right_pinky_mcp",
+   "status": "measured",
+   "rad_per_tick": -0.001866837632017122,
+   "deg_per_tick": -0.10696191735077773,
+   "offset_rad": 6.71778523556684,
+   "saved_neutral_ticks": 3258,
+   "deg_at_saved_neutral": 36.41881494444357,
+   "saved_range_ticks": [
+    2810,
+    3802
+   ],
+   "saved_range_deg_by_mapping": [
+    -21.8,
+    84.3
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    97.99984719476628
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    1.8,
+    0.0
+   ],
+   "usable_ticks": [
+    2810,
+    3785
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 2883,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id6"
+     ],
+     "model_finger_distance_mm": 8.55,
+     "mapped_deg": 76.6,
+     "image_free_fit_deg": 78.4
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.34,
+   "per_level_free_vs_line_max_abs_deg": 1.25,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1042,
+     -0.1061
+    ],
+    "deg_at_saved_neutral": [
+     35.8,
+     37.8
+    ],
+    "max_angle_diff_over_saved_range_deg": 2.9
+   },
+   "hysteresis_down_minus_up_deg": -0.28,
+   "suggested_randomization": {
+    "offset_deg": 2.0,
+    "scale_pct": 2.0
+   },
+   "prior": {
+    "deg_per_tick": -0.10824542272773503,
+    "offset_rad": 6.843473959462323
+   }
+  },
+  {
+   "servo_id": 8,
+   "joint": "right_middle_pip",
+   "status": "measured_low_confidence",
+   "rad_per_tick": -0.0020485182920935946,
+   "deg_per_tick": -0.11737145239231056,
+   "offset_rad": 4.4188915409925205,
+   "saved_neutral_ticks": 1834,
+   "deg_at_saved_neutral": 37.92459173743447,
+   "saved_range_ticks": [
+    1266,
+    2211
+   ],
+   "saved_range_deg_by_mapping": [
+    -6.3,
+    104.6
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    106.99986824068124
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "usable_ticks": [
+    1266,
+    2211
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 1417,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ],
+     "model_finger_distance_mm": 6.33,
+     "mapped_deg": 86.9,
+     "image_free_fit_deg": 97.7
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.17,
+   "per_level_free_vs_line_max_abs_deg": 3.86,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1205,
+     -0.1099
+    ],
+    "deg_at_saved_neutral": [
+     38.3,
+     34.3
+    ],
+    "max_angle_diff_over_saved_range_deg": 10.1
+   },
+   "hysteresis_down_minus_up_deg": -0.37,
+   "suggested_randomization": {
+    "offset_deg": 4.0,
+    "scale_pct": 9.1
+   },
+   "prior": {
+    "deg_per_tick": -0.1172475443966611,
+    "offset_rad": 4.424885658366442
+   }
+  },
+  {
+   "servo_id": 9,
+   "joint": "right_middle_mcp",
+   "status": "measured",
+   "rad_per_tick": -0.0018983562209645114,
+   "deg_per_tick": -0.10876779947367082,
+   "offset_rad": 3.3189851457047936,
+   "saved_neutral_ticks": 1755,
+   "deg_at_saved_neutral": -0.7236469607950289,
+   "saved_range_ticks": [
+    866,
+    1932
+   ],
+   "saved_range_deg_by_mapping": [
+    -20.0,
+    96.0
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    91.000021811653
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    5.0
+   ],
+   "usable_ticks": [
+    912,
+    1932
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 1301,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ],
+     "model_finger_distance_mm": 6.33,
+     "mapped_deg": 48.7,
+     "image_free_fit_deg": 55.5
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.27,
+   "per_level_free_vs_line_max_abs_deg": 1.06,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1121,
+     -0.1057
+    ],
+    "deg_at_saved_neutral": [
+     -3.2,
+     1.4
+    ],
+    "max_angle_diff_over_saved_range_deg": 5.8
+   },
+   "hysteresis_down_minus_up_deg": -0.65,
+   "suggested_randomization": {
+    "offset_deg": 4.7,
+    "scale_pct": 5.9
+   },
+   "prior": {
+    "deg_per_tick": -0.10871408339837486,
+    "offset_rad": 3.284302336632657
+   }
+  },
+  {
+   "servo_id": 10,
+   "joint": "right_ring_mcp",
+   "status": "measured",
+   "rad_per_tick": -0.0018748075121061895,
+   "deg_per_tick": -0.10741855784310665,
+   "offset_rad": 7.3055456504058345,
+   "saved_neutral_ticks": 3778,
+   "deg_at_saved_neutral": 12.749621277153361,
+   "saved_range_ticks": [
+    3035,
+    4077
+   ],
+   "saved_range_deg_by_mapping": [
+    -19.4,
+    92.6
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    91.000021811653
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    1.6
+   ],
+   "usable_ticks": [
+    3050,
+    4077
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 3309,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id9"
+     ],
+     "model_finger_distance_mm": 6.33,
+     "mapped_deg": 63.1,
+     "image_free_fit_deg": 71.9
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.38,
+   "per_level_free_vs_line_max_abs_deg": 0.81,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1064,
+     -0.1081
+    ],
+    "deg_at_saved_neutral": [
+     13.4,
+     11.5
+    ],
+    "max_angle_diff_over_saved_range_deg": 2.4
+   },
+   "hysteresis_down_minus_up_deg": -0.17,
+   "suggested_randomization": {
+    "offset_deg": 1.9,
+    "scale_pct": 2.0
+   },
+   "prior": {
+    "deg_per_tick": -0.10841095759720264,
+    "offset_rad": 7.361074802977445
+   }
+  },
+  {
+   "servo_id": 11,
+   "joint": "right_ring_pip",
+   "status": "measured",
+   "rad_per_tick": -0.0019518169619193938,
+   "deg_per_tick": -0.11183087430002779,
+   "offset_rad": 4.751973842543334,
+   "saved_neutral_ticks": 2231,
+   "deg_at_saved_neutral": 22.77336497093542,
+   "saved_range_ticks": [
+    1487,
+    2528
+   ],
+   "saved_range_deg_by_mapping": [
+    -10.4,
+    106.0
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    106.99986824068124
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "usable_ticks": [
+    1487,
+    2528
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 1805,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id10"
+     ],
+     "model_finger_distance_mm": 6.33,
+     "mapped_deg": 70.4,
+     "image_free_fit_deg": 85.1
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.09,
+   "per_level_free_vs_line_max_abs_deg": 4.39,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1123,
+     -0.1131
+    ],
+    "deg_at_saved_neutral": [
+     21.6,
+     27.1
+    ],
+    "max_angle_diff_over_saved_range_deg": 6.0
+   },
+   "hysteresis_down_minus_up_deg": 0.86,
+   "suggested_randomization": {
+    "offset_deg": 5.5,
+    "scale_pct": 2.0
+   },
+   "prior": {
+    "deg_per_tick": -0.11311445758981842,
+    "offset_rad": 4.816368322748955
+   }
+  },
+  {
+   "servo_id": 12,
+   "joint": "right_ring_abd",
+   "status": "measured",
+   "rad_per_tick": -0.002168130520111094,
+   "deg_per_tick": -0.12422472823586973,
+   "offset_rad": -0.9001021034030585,
+   "saved_neutral_ticks": -502,
+   "deg_at_saved_neutral": 10.788761918563342,
+   "saved_range_ticks": [
+    -774,
+    -230
+   ],
+   "saved_range_deg_by_mapping": [
+    -23.0,
+    44.6
+   ],
+   "mujoco_range_deg": [
+    -27.259613018939177,
+    46.16722025825634
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "usable_ticks": [
+    -774,
+    -230
+   ],
+   "levels_used": 10,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": -742,
+     "dir": "up",
+     "why": [
+      "pushed_id11"
+     ],
+     "model_finger_distance_mm": 1.61,
+     "mapped_deg": 40.6,
+     "image_free_fit_deg": 40.9
+    },
+    {
+     "ticks": -368,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -1.8,
+     "mapped_deg": -5.9,
+     "image_free_fit_deg": -4.8
+    },
+    {
+     "ticks": -316,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -7.87,
+     "mapped_deg": -12.3,
+     "image_free_fit_deg": -8.6
+    },
+    {
+     "ticks": -264,
+     "dir": "up",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -11.64,
+     "mapped_deg": -18.8,
+     "image_free_fit_deg": -19.6
+    },
+    {
+     "ticks": -310,
+     "dir": "down",
+     "why": [
+      "model_finger_contact"
+     ],
+     "model_finger_distance_mm": -8.56,
+     "mapped_deg": -13.1,
+     "image_free_fit_deg": -9.4
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.08,
+   "per_level_free_vs_line_max_abs_deg": 0.74,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1246,
+     -0.1244
+    ],
+    "deg_at_saved_neutral": [
+     11.1,
+     11.2
+    ],
+    "max_angle_diff_over_saved_range_deg": 0.2
+   },
+   "hysteresis_down_minus_up_deg": 0.27,
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "prior": {
+    "deg_per_tick": -0.1224029552421433,
+    "offset_rad": -0.8983257256644255
+   }
+  },
+  {
+   "servo_id": 13,
+   "joint": "right_thumb_mcp",
+   "status": "measured",
+   "rad_per_tick": -0.0017375096859354444,
+   "deg_per_tick": -0.09955197186720213,
+   "offset_rad": 3.119120899008186,
+   "saved_neutral_ticks": 2015,
+   "deg_at_saved_neutral": -21.884760008192174,
+   "saved_range_ticks": [
+    1438,
+    2158
+   ],
+   "saved_range_deg_by_mapping": [
+    -36.1,
+    35.6
+   ],
+   "mujoco_range_deg": [
+    -49.99973494988642,
+    49.99973494988642
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "usable_ticks": [
+    1438,
+    2158
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 1569,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ],
+     "model_finger_distance_mm": 13.46,
+     "mapped_deg": 22.5,
+     "image_free_fit_deg": 33.7
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.68,
+   "per_level_free_vs_line_max_abs_deg": 4.73,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.0958,
+     -0.106
+    ],
+    "deg_at_saved_neutral": [
+     -21.3,
+     -23.5
+    ],
+    "max_angle_diff_over_saved_range_deg": 3.7
+   },
+   "hysteresis_down_minus_up_deg": -0.64,
+   "suggested_randomization": {
+    "offset_deg": 2.2,
+    "scale_pct": 10.2
+   },
+   "prior": {
+    "deg_per_tick": -0.10092219862207237,
+    "offset_rad": 3.204925513564874
+   }
+  },
+  {
+   "servo_id": 14,
+   "joint": "right_thumb_abd",
+   "status": "measured",
+   "rad_per_tick": -0.002364543670451956,
+   "deg_per_tick": -0.13547837279126965,
+   "offset_rad": 5.672841303604864,
+   "saved_neutral_ticks": 2687,
+   "deg_at_saved_neutral": -39.00052314609081,
+   "saved_range_ticks": [
+    2496,
+    2878
+   ],
+   "saved_range_deg_by_mapping": [
+    -64.9,
+    -13.1
+   ],
+   "mujoco_range_deg": [
+    -62.00033596890151,
+    0.0
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    2.9,
+    0.0
+   ],
+   "usable_ticks": [
+    2496,
+    2857
+   ],
+   "levels_used": 15,
+   "levels_total": 15,
+   "excluded_levels": [],
+   "per_level_free_vs_line_median_abs_deg": 0.21,
+   "per_level_free_vs_line_max_abs_deg": 0.5,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1355,
+     -0.1356
+    ],
+    "deg_at_saved_neutral": [
+     -39.2,
+     -41.0
+    ],
+    "max_angle_diff_over_saved_range_deg": 1.8
+   },
+   "hysteresis_down_minus_up_deg": -0.32,
+   "suggested_randomization": {
+    "offset_deg": 1.7,
+    "scale_pct": 2.0
+   },
+   "prior": {
+    "deg_per_tick": -0.13372848121828412,
+    "offset_rad": 5.667223405731271
+   }
+  },
+  {
+   "servo_id": 15,
+   "joint": "right_thumb_dip",
+   "status": "measured_low_confidence",
+   "rad_per_tick": -0.001980300518287387,
+   "deg_per_tick": -0.11346286186543676,
+   "offset_rad": 6.596953703030406,
+   "saved_neutral_ticks": 3666,
+   "deg_at_saved_neutral": -37.97724677184903,
+   "saved_range_ticks": [
+    2662,
+    3707
+   ],
+   "saved_range_deg_by_mapping": [
+    -42.6,
+    75.9
+   ],
+   "mujoco_range_deg": [
+    -48.92142837945021,
+    83.07888029396936
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "usable_ticks": [
+    2662,
+    3707
+   ],
+   "levels_used": 14,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 3190,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ],
+     "model_finger_distance_mm": 13.58,
+     "mapped_deg": 16.0,
+     "image_free_fit_deg": 15.3
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.1,
+   "per_level_free_vs_line_max_abs_deg": 3.43,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1125,
+     -0.123
+    ],
+    "deg_at_saved_neutral": [
+     -37.1,
+     -43.9
+    ],
+    "max_angle_diff_over_saved_range_deg": 7.2
+   },
+   "hysteresis_down_minus_up_deg": -1.73,
+   "suggested_randomization": {
+    "offset_deg": 6.8,
+    "scale_pct": 9.3
+   },
+   "prior": {
+    "deg_per_tick": -0.11383865036566625,
+    "offset_rad": 6.633565853724016
+   }
+  },
+  {
+   "servo_id": 16,
+   "joint": "right_thumb_pip",
+   "status": "measured",
+   "rad_per_tick": -0.0019230819718669535,
+   "deg_per_tick": -0.11018448064567256,
+   "offset_rad": 0.6156664469613913,
+   "saved_neutral_ticks": 400,
+   "deg_at_saved_neutral": -8.798703259566356,
+   "saved_range_ticks": [
+    2,
+    797
+   ],
+   "saved_range_deg_by_mapping": [
+    -52.5,
+    35.1
+   ],
+   "mujoco_range_deg": [
+    -45.5157672451926,
+    70.47380880109125
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    7.0,
+    0.0
+   ],
+   "usable_ticks": [
+    2,
+    733
+   ],
+   "levels_used": 12,
+   "levels_total": 15,
+   "excluded_levels": [
+    {
+     "ticks": 66,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id15"
+     ],
+     "model_finger_distance_mm": 13.59,
+     "mapped_deg": 28.0,
+     "image_free_fit_deg": 31.0
+    },
+    {
+     "ticks": 119,
+     "dir": "up",
+     "why": [
+      "pushed_id15"
+     ],
+     "model_finger_distance_mm": 13.59,
+     "mapped_deg": 22.2,
+     "image_free_fit_deg": 24.4
+    },
+    {
+     "ticks": 755,
+     "dir": "up",
+     "why": [
+      "beyond_mujoco_range"
+     ],
+     "model_finger_distance_mm": 13.59,
+     "mapped_deg": -47.9,
+     "image_free_fit_deg": -44.3
+    }
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.86,
+   "per_level_free_vs_line_max_abs_deg": 2.96,
+   "cam5_only_vs_cam6_only": {
+    "deg_per_tick": [
+     -0.1092,
+     -0.1171
+    ],
+    "deg_at_saved_neutral": [
+     -8.7,
+     -7.4
+    ],
+    "max_angle_diff_over_saved_range_deg": 4.4
+   },
+   "hysteresis_down_minus_up_deg": 0.56,
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 7.2
+   },
+   "prior": {
+    "deg_per_tick": -0.10830514241886767,
+    "offset_rad": 0.6683854106610234
+   }
+  }
+ ]
+}

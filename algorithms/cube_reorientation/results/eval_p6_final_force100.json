@@ -1,0 +1,38 @@
+{
+ "checkpoint": "runs/cube-p6/final-0640.pt",
+ "steps": 280166400,
+ "seconds": 60.0,
+ "worlds": 1024,
+ "randomize": 1.0,
+ "overrides": "{\"env.force_joint_spread\": 1.0, \"env.force_range\": [1.0, 1.0]}",
+ "targets_reached_mean": 20.810546875,
+ "targets_reached_median": 21.0,
+ "at_least_1_target": 0.9921875,
+ "at_least_3_targets": 0.990234375,
+ "drop_rate": 0.021484375,
+ "seconds_per_target_median": 2.9000000953674316,
+ "plan_length_mean": 2.6953076027581266,
+ "primitive_success_rate": {
+  "roll_to_wrist": 0.9823691248893738,
+  "yaw_plus": 0.984208881855011,
+  "yaw_minus": 0.981134295463562
+ },
+ "primitive_counts": {
+  "roll_to_wrist": [
+   33877,
+   34485
+  ],
+  "yaw_plus": [
+   15831,
+   16085
+  ],
+  "yaw_minus": [
+   8425,
+   8587
+  ]
+ },
+ "servo_delay_ms_mean": 50.0537109375,
+ "force_limit_nm_mean": 1.0,
+ "friction_mean": 0.802539050579071,
+ "cube_mass_g_mean": 47.35400527715683
+}

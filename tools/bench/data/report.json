@@ -1,0 +1,3682 @@
+{
+ "1": {
+  "joint": "right_index_pip",
+  "range": [
+   1881,
+   3003
+  ],
+  "stroke": [
+   {
+    "amp": 896.0,
+    "dead_ms": 80.2,
+    "t90_ms": 687.0,
+    "rise_ms": 468.3,
+    "settle_ms": 849.0,
+    "final_err": -2.3,
+    "overshoot": -2.0,
+    "vpeak": 1868.0,
+    "imax": 104.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -896.0,
+    "dead_ms": 80.3,
+    "t90_ms": 687.0,
+    "rise_ms": 469.0,
+    "settle_ms": 845.2,
+    "final_err": 2.9,
+    "overshoot": -2.0,
+    "vpeak": 1944.0,
+    "imax": 110.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 896.0,
+    "dead_ms": 80.5,
+    "t90_ms": 687.8,
+    "rise_ms": 467.5,
+    "settle_ms": 847.0,
+    "final_err": -2.3,
+    "overshoot": -2.0,
+    "vpeak": 1889.0,
+    "imax": 110.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -447.0,
+    "dead_ms": 78.0,
+    "t90_ms": 493.0,
+    "rise_ms": 331.0,
+    "settle_ms": 593.7,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1519.0,
+    "imax": 78.0,
+    "vmin_volt": 12.199999809265137
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 166.0,
+    "dead_ms": 83.2,
+    "t90_ms": 320.0,
+    "rise_ms": 203.0,
+    "settle_ms": 373.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 929.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 170.0,
+    "dead_ms": 65.9,
+    "t90_ms": 316.4,
+    "rise_ms": 212.1,
+    "settle_ms": 366.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 925.0,
+    "imax": 52.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 170.0,
+    "dead_ms": 64.0,
+    "t90_ms": 315.5,
+    "rise_ms": 207.9,
+    "settle_ms": 364.9,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 915.0,
+    "imax": 39.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 171.0,
+    "dead_ms": 57.8,
+    "t90_ms": 315.6,
+    "rise_ms": 209.7,
+    "settle_ms": 366.5,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 978.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 170.0,
+    "dead_ms": 63.8,
+    "t90_ms": 317.4,
+    "rise_ms": 209.7,
+    "settle_ms": 374.4,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 923.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -167.0,
+    "dead_ms": 77.7,
+    "t90_ms": 319.5,
+    "rise_ms": 205.0,
+    "settle_ms": 366.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 918.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -171.0,
+    "dead_ms": 51.0,
+    "t90_ms": 318.5,
+    "rise_ms": 217.6,
+    "settle_ms": 359.0,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1022.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -170.0,
+    "dead_ms": 60.6,
+    "t90_ms": 318.8,
+    "rise_ms": 217.8,
+    "settle_ms": 363.7,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 899.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -171.0,
+    "dead_ms": 55.8,
+    "t90_ms": 315.5,
+    "rise_ms": 214.0,
+    "settle_ms": 362.0,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 926.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -171.0,
+    "dead_ms": 60.4,
+    "t90_ms": 316.5,
+    "rise_ms": 211.7,
+    "settle_ms": 368.8,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 960.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.965,
+    "lag_ms": 73.8,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.789,
+    "lag_ms": 213.3,
+    "resid_rms": 9.4,
+    "imax": 71.5
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.303,
+    "lag_ms": 182.8,
+    "resid_rms": 6.8,
+    "imax": 45.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.171,
+    "lag_ms": 157.0,
+    "resid_rms": 8.2,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.052,
+    "lag_ms": 122.5,
+    "resid_rms": 7.7,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 150.0,
+    "gain": 0.973,
+    "lag_ms": 128.3,
+    "resid_rms": 2.2,
+    "imax": 52.0
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 150.1,
+    "gain": 0.245,
+    "lag_ms": 272.9,
+    "resid_rms": 22.9,
+    "imax": 45.5
+   }
+  }
+ },
+ "2": {
+  "joint": "right_index_mcp",
+  "range": [
+   203,
+   1157
+  ],
+  "stroke": [
+   {
+    "amp": 760.0,
+    "dead_ms": 83.3,
+    "t90_ms": 634.0,
+    "rise_ms": 427.7,
+    "settle_ms": 782.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1798.0,
+    "imax": 104.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -761.0,
+    "dead_ms": 81.2,
+    "t90_ms": 634.0,
+    "rise_ms": 429.0,
+    "settle_ms": 808.0,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 1845.0,
+    "imax": 91.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 760.0,
+    "dead_ms": 82.6,
+    "t90_ms": 633.5,
+    "rise_ms": 428.1,
+    "settle_ms": 776.3,
+    "final_err": -2.7,
+    "overshoot": -2.0,
+    "vpeak": 1801.0,
+    "imax": 91.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -380.0,
+    "dead_ms": 75.6,
+    "t90_ms": 455.5,
+    "rise_ms": 304.0,
+    "settle_ms": 556.5,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 1463.0,
+    "imax": 71.5,
+    "vmin_volt": 12.199999809265137
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 140.0,
+    "dead_ms": 84.0,
+    "t90_ms": 298.1,
+    "rise_ms": 185.0,
+    "settle_ms": 347.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 870.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 146.0,
+    "dead_ms": 62.4,
+    "t90_ms": 295.4,
+    "rise_ms": 196.4,
+    "settle_ms": 339.4,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 829.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 145.0,
+    "dead_ms": 65.0,
+    "t90_ms": 297.0,
+    "rise_ms": 195.9,
+    "settle_ms": 339.2,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 909.0,
+    "imax": 45.5,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": 146.0,
+    "dead_ms": 59.3,
+    "t90_ms": 293.2,
+    "rise_ms": 196.3,
+    "settle_ms": 334.4,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 889.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 145.0,
+    "dead_ms": 69.4,
+    "t90_ms": 296.0,
+    "rise_ms": 194.0,
+    "settle_ms": 338.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 854.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -142.0,
+    "dead_ms": 73.0,
+    "t90_ms": 295.3,
+    "rise_ms": 188.0,
+    "settle_ms": 337.3,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 884.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -146.0,
+    "dead_ms": 57.8,
+    "t90_ms": 292.8,
+    "rise_ms": 198.8,
+    "settle_ms": 336.8,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 928.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -146.0,
+    "dead_ms": 58.9,
+    "t90_ms": 294.0,
+    "rise_ms": 196.3,
+    "settle_ms": 337.7,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 833.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -146.0,
+    "dead_ms": 55.0,
+    "t90_ms": 295.0,
+    "rise_ms": 198.9,
+    "settle_ms": 344.0,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 861.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -147.0,
+    "dead_ms": 52.3,
+    "t90_ms": 295.4,
+    "rise_ms": 202.1,
+    "settle_ms": 346.4,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 862.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.963,
+    "lag_ms": 75.5,
+    "resid_rms": 0.8,
+    "imax": 58.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.793,
+    "lag_ms": 213.6,
+    "resid_rms": 10.0,
+    "imax": 45.5
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.295,
+    "lag_ms": 189.1,
+    "resid_rms": 10.1,
+    "imax": 39.0
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.172,
+    "lag_ms": 158.0,
+    "resid_rms": 9.1,
+    "imax": 39.0
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.7,
+    "gain": 0.053,
+    "lag_ms": 119.4,
+    "resid_rms": 10.0,
+    "imax": 32.5
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 150.0,
+    "gain": 0.973,
+    "lag_ms": 129.2,
+    "resid_rms": 1.9,
+    "imax": 71.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 150.0,
+    "gain": 0.246,
+    "lag_ms": 271.1,
+    "resid_rms": 25.2,
+    "imax": 45.5
+   }
+  }
+ },
+ "3": {
+  "joint": "right_index_abd",
+  "range": [
+   2747,
+   3345
+  ],
+  "stroke": [
+   {
+    "amp": 476.0,
+    "dead_ms": 81.3,
+    "t90_ms": 506.1,
+    "rise_ms": 338.6,
+    "settle_ms": 611.2,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1592.0,
+    "imax": 78.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -475.0,
+    "dead_ms": 80.5,
+    "t90_ms": 503.3,
+    "rise_ms": 336.0,
+    "settle_ms": 609.3,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1587.0,
+    "imax": 78.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 475.0,
+    "dead_ms": 81.8,
+    "t90_ms": 505.9,
+    "rise_ms": 337.3,
+    "settle_ms": 617.6,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1589.0,
+    "imax": 84.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -236.0,
+    "dead_ms": 82.7,
+    "t90_ms": 369.0,
+    "rise_ms": 238.7,
+    "settle_ms": 436.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1097.0,
+    "imax": 58.5,
+    "vmin_volt": 12.0
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 86.0,
+    "dead_ms": 79.4,
+    "t90_ms": 247.3,
+    "rise_ms": 153.0,
+    "settle_ms": 269.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 648.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 92.0,
+    "dead_ms": 63.7,
+    "t90_ms": 242.2,
+    "rise_ms": 156.2,
+    "settle_ms": 268.7,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 692.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 92.0,
+    "dead_ms": 64.4,
+    "t90_ms": 244.2,
+    "rise_ms": 158.8,
+    "settle_ms": 273.6,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 699.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 93.0,
+    "dead_ms": 58.3,
+    "t90_ms": 243.4,
+    "rise_ms": 161.5,
+    "settle_ms": 274.3,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 670.0,
+    "imax": 39.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 92.0,
+    "dead_ms": 61.2,
+    "t90_ms": 245.0,
+    "rise_ms": 161.0,
+    "settle_ms": 276.7,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 667.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -86.0,
+    "dead_ms": 80.2,
+    "t90_ms": 243.5,
+    "rise_ms": 149.3,
+    "settle_ms": 266.2,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 684.0,
+    "imax": 32.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -93.0,
+    "dead_ms": 52.0,
+    "t90_ms": 239.1,
+    "rise_ms": 161.0,
+    "settle_ms": 262.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 714.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -93.0,
+    "dead_ms": 55.0,
+    "t90_ms": 240.1,
+    "rise_ms": 160.3,
+    "settle_ms": 267.8,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 686.0,
+    "imax": 32.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -92.0,
+    "dead_ms": 57.0,
+    "t90_ms": 238.2,
+    "rise_ms": 156.2,
+    "settle_ms": 269.1,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 679.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -91.0,
+    "dead_ms": 62.0,
+    "t90_ms": 238.6,
+    "rise_ms": 156.7,
+    "settle_ms": 265.8,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 719.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.964,
+    "lag_ms": 73.3,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.791,
+    "lag_ms": 210.8,
+    "resid_rms": 9.5,
+    "imax": 39.0
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.306,
+    "lag_ms": 185.8,
+    "resid_rms": 9.1,
+    "imax": 39.0
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.8,
+    "gain": 0.181,
+    "lag_ms": 155.5,
+    "resid_rms": 7.6,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.057,
+    "lag_ms": 121.2,
+    "resid_rms": 5.4,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 150.0,
+    "gain": 0.973,
+    "lag_ms": 126.2,
+    "resid_rms": 2.0,
+    "imax": 52.0
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.9,
+    "gain": 0.246,
+    "lag_ms": 275.1,
+    "resid_rms": 22.4,
+    "imax": 45.5
+   }
+  }
+ },
+ "4": {
+  "joint": "right_middle_abd",
+  "range": [
+   237,
+   773
+  ],
+  "stroke": [
+   {
+    "amp": 426.0,
+    "dead_ms": 74.3,
+    "t90_ms": 484.0,
+    "rise_ms": 323.5,
+    "settle_ms": null,
+    "final_err": -6.0,
+    "overshoot": -6.0,
+    "vpeak": 1584.0,
+    "imax": 84.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -422.0,
+    "dead_ms": 77.0,
+    "t90_ms": 480.0,
+    "rise_ms": 318.3,
+    "settle_ms": 579.6,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1491.0,
+    "imax": 84.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 426.0,
+    "dead_ms": 76.0,
+    "t90_ms": 484.3,
+    "rise_ms": 323.8,
+    "settle_ms": null,
+    "final_err": -6.0,
+    "overshoot": -6.0,
+    "vpeak": 1579.0,
+    "imax": 84.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -208.0,
+    "dead_ms": 80.3,
+    "t90_ms": 352.3,
+    "rise_ms": 227.0,
+    "settle_ms": 413.3,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1042.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 78.0,
+    "dead_ms": 76.6,
+    "t90_ms": 245.1,
+    "rise_ms": 151.1,
+    "settle_ms": 253.8,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 642.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 82.0,
+    "dead_ms": 60.9,
+    "t90_ms": 236.2,
+    "rise_ms": 155.1,
+    "settle_ms": 257.9,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 613.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 83.0,
+    "dead_ms": 61.3,
+    "t90_ms": 237.6,
+    "rise_ms": 156.4,
+    "settle_ms": 259.3,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 595.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 82.0,
+    "dead_ms": 66.3,
+    "t90_ms": 241.5,
+    "rise_ms": 157.5,
+    "settle_ms": null,
+    "final_err": -5.0,
+    "overshoot": -5.0,
+    "vpeak": 657.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 85.0,
+    "dead_ms": 59.0,
+    "t90_ms": 250.3,
+    "rise_ms": 171.0,
+    "settle_ms": null,
+    "final_err": -6.0,
+    "overshoot": -6.0,
+    "vpeak": 648.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -74.0,
+    "dead_ms": 77.9,
+    "t90_ms": 228.9,
+    "rise_ms": 135.8,
+    "settle_ms": 243.0,
+    "final_err": 1.0,
+    "overshoot": -1.0,
+    "vpeak": 693.0,
+    "imax": 26.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -81.0,
+    "dead_ms": 59.7,
+    "t90_ms": 230.7,
+    "rise_ms": 150.7,
+    "settle_ms": 247.9,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 697.0,
+    "imax": 26.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -83.0,
+    "dead_ms": 58.7,
+    "t90_ms": 230.9,
+    "rise_ms": 153.3,
+    "settle_ms": 249.0,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 670.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -82.0,
+    "dead_ms": 58.1,
+    "t90_ms": 231.0,
+    "rise_ms": 152.1,
+    "settle_ms": 247.9,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 653.0,
+    "imax": 32.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -83.0,
+    "dead_ms": 58.6,
+    "t90_ms": 232.8,
+    "rise_ms": 155.0,
+    "settle_ms": 249.9,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 645.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.965,
+    "lag_ms": 73.4,
+    "resid_rms": 0.7,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.794,
+    "lag_ms": 211.2,
+    "resid_rms": 9.7,
+    "imax": 45.5
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.307,
+    "lag_ms": 186.7,
+    "resid_rms": 10.1,
+    "imax": 45.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.178,
+    "lag_ms": 157.5,
+    "resid_rms": 6.5,
+    "imax": 39.0
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.7,
+    "gain": 0.062,
+    "lag_ms": 123.2,
+    "resid_rms": 6.6,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 149.9,
+    "gain": 0.967,
+    "lag_ms": 126.1,
+    "resid_rms": 1.9,
+    "imax": 45.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 150.0,
+    "gain": 0.242,
+    "lag_ms": 271.8,
+    "resid_rms": 23.5,
+    "imax": 78.0
+   }
+  }
+ },
+ "5": {
+  "joint": "right_pinky_abd",
+  "range": [
+   1357,
+   1904
+  ],
+  "stroke": [
+   {
+    "amp": 435.0,
+    "dead_ms": 80.6,
+    "t90_ms": 487.6,
+    "rise_ms": 326.0,
+    "settle_ms": 592.9,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 1636.0,
+    "imax": 104.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -435.0,
+    "dead_ms": 78.0,
+    "t90_ms": 485.9,
+    "rise_ms": 325.1,
+    "settle_ms": 585.4,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1587.0,
+    "imax": 91.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 435.0,
+    "dead_ms": 81.0,
+    "t90_ms": 488.0,
+    "rise_ms": 325.9,
+    "settle_ms": 591.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1546.0,
+    "imax": 84.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -216.0,
+    "dead_ms": 82.8,
+    "t90_ms": 356.1,
+    "rise_ms": 231.1,
+    "settle_ms": 416.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1015.0,
+    "imax": 52.0,
+    "vmin_volt": 12.199999809265137
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 80.0,
+    "dead_ms": 79.0,
+    "t90_ms": 236.8,
+    "rise_ms": 144.5,
+    "settle_ms": 256.3,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 670.0,
+    "imax": 26.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 85.0,
+    "dead_ms": 59.9,
+    "t90_ms": 236.8,
+    "rise_ms": 156.7,
+    "settle_ms": 258.9,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 646.0,
+    "imax": 32.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 84.0,
+    "dead_ms": 63.8,
+    "t90_ms": 237.7,
+    "rise_ms": 155.7,
+    "settle_ms": 261.8,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 682.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 84.0,
+    "dead_ms": 65.1,
+    "t90_ms": 234.7,
+    "rise_ms": 151.6,
+    "settle_ms": 257.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 599.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 84.0,
+    "dead_ms": 67.0,
+    "t90_ms": 239.1,
+    "rise_ms": 155.9,
+    "settle_ms": 262.2,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 684.0,
+    "imax": 32.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -80.0,
+    "dead_ms": 75.7,
+    "t90_ms": 231.0,
+    "rise_ms": 141.9,
+    "settle_ms": 252.1,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 744.0,
+    "imax": 32.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -84.0,
+    "dead_ms": 61.3,
+    "t90_ms": 231.0,
+    "rise_ms": 152.8,
+    "settle_ms": 250.4,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 649.0,
+    "imax": 32.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -85.0,
+    "dead_ms": 53.0,
+    "t90_ms": 231.4,
+    "rise_ms": 155.8,
+    "settle_ms": 253.9,
+    "final_err": 1.0,
+    "overshoot": -1.0,
+    "vpeak": 683.0,
+    "imax": 32.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -83.0,
+    "dead_ms": 63.0,
+    "t90_ms": 232.1,
+    "rise_ms": 150.8,
+    "settle_ms": 254.4,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 685.0,
+    "imax": 32.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -85.0,
+    "dead_ms": 55.0,
+    "t90_ms": 232.4,
+    "rise_ms": 155.5,
+    "settle_ms": 252.6,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 683.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 59.9,
+    "gain": 0.962,
+    "lag_ms": 74.5,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 59.9,
+    "gain": 0.784,
+    "lag_ms": 209.8,
+    "resid_rms": 10.2,
+    "imax": 39.0
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.8,
+    "gain": 0.302,
+    "lag_ms": 186.1,
+    "resid_rms": 8.0,
+    "imax": 45.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.7,
+    "gain": 0.179,
+    "lag_ms": 153.3,
+    "resid_rms": 7.1,
+    "imax": 52.0
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.058,
+    "lag_ms": 119.3,
+    "resid_rms": 7.3,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 149.9,
+    "gain": 0.966,
+    "lag_ms": 125.5,
+    "resid_rms": 2.3,
+    "imax": 45.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.9,
+    "gain": 0.247,
+    "lag_ms": 273.8,
+    "resid_rms": 25.2,
+    "imax": 45.5
+   }
+  }
+ },
+ "6": {
+  "joint": "right_pinky_pip",
+  "range": [
+   175,
+   1369
+  ],
+  "stroke": [
+   {
+    "amp": 954.0,
+    "dead_ms": 79.9,
+    "t90_ms": 713.9,
+    "rise_ms": 489.9,
+    "settle_ms": 865.8,
+    "final_err": -3.4,
+    "overshoot": -3.0,
+    "vpeak": 1881.0,
+    "imax": 104.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -953.0,
+    "dead_ms": 75.6,
+    "t90_ms": 716.8,
+    "rise_ms": 492.8,
+    "settle_ms": 868.0,
+    "final_err": 3.1,
+    "overshoot": -2.0,
+    "vpeak": 1898.0,
+    "imax": 104.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 954.0,
+    "dead_ms": 82.6,
+    "t90_ms": 713.8,
+    "rise_ms": 490.0,
+    "settle_ms": 862.0,
+    "final_err": -4.1,
+    "overshoot": -4.0,
+    "vpeak": 1918.0,
+    "imax": 104.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -474.0,
+    "dead_ms": 81.9,
+    "t90_ms": 506.7,
+    "rise_ms": 337.9,
+    "settle_ms": 611.7,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1558.0,
+    "imax": 84.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 177.0,
+    "dead_ms": 77.0,
+    "t90_ms": 329.2,
+    "rise_ms": 214.2,
+    "settle_ms": 381.7,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 975.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 182.0,
+    "dead_ms": 61.6,
+    "t90_ms": 325.6,
+    "rise_ms": 219.7,
+    "settle_ms": 378.9,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 944.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 182.0,
+    "dead_ms": 59.0,
+    "t90_ms": 324.9,
+    "rise_ms": 217.3,
+    "settle_ms": 378.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 998.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 181.0,
+    "dead_ms": 59.6,
+    "t90_ms": 324.5,
+    "rise_ms": 216.5,
+    "settle_ms": 376.9,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 975.0,
+    "imax": 39.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 182.0,
+    "dead_ms": 63.9,
+    "t90_ms": 325.8,
+    "rise_ms": 217.3,
+    "settle_ms": 384.9,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 996.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -178.0,
+    "dead_ms": 78.1,
+    "t90_ms": 327.8,
+    "rise_ms": 215.0,
+    "settle_ms": 377.6,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1023.0,
+    "imax": 52.0,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -181.0,
+    "dead_ms": 57.9,
+    "t90_ms": 323.0,
+    "rise_ms": 216.2,
+    "settle_ms": 372.6,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 968.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -181.0,
+    "dead_ms": 56.5,
+    "t90_ms": 322.4,
+    "rise_ms": 215.4,
+    "settle_ms": 374.3,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 967.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -182.0,
+    "dead_ms": 55.0,
+    "t90_ms": 323.0,
+    "rise_ms": 217.0,
+    "settle_ms": 382.1,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 975.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -181.0,
+    "dead_ms": 55.7,
+    "t90_ms": 323.9,
+    "rise_ms": 216.7,
+    "settle_ms": 376.2,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 925.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.965,
+    "lag_ms": 73.4,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.783,
+    "lag_ms": 212.3,
+    "resid_rms": 9.8,
+    "imax": 39.0
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.305,
+    "lag_ms": 184.5,
+    "resid_rms": 6.9,
+    "imax": 39.0
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.174,
+    "lag_ms": 156.6,
+    "resid_rms": 9.3,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.06,
+    "lag_ms": 120.1,
+    "resid_rms": 9.6,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 149.9,
+    "gain": 0.971,
+    "lag_ms": 128.2,
+    "resid_rms": 1.7,
+    "imax": 45.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.9,
+    "gain": 0.248,
+    "lag_ms": 273.2,
+    "resid_rms": 22.5,
+    "imax": 39.0
+   }
+  }
+ },
+ "7": {
+  "joint": "right_pinky_mcp",
+  "range": [
+   2712,
+   3804
+  ],
+  "stroke": [
+   {
+    "amp": 871.0,
+    "dead_ms": 88.8,
+    "t90_ms": 678.8,
+    "rise_ms": 460.2,
+    "settle_ms": 826.6,
+    "final_err": -2.1,
+    "overshoot": -2.0,
+    "vpeak": 1889.0,
+    "imax": 97.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -872.0,
+    "dead_ms": 79.9,
+    "t90_ms": 679.6,
+    "rise_ms": 463.5,
+    "settle_ms": 824.3,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1837.0,
+    "imax": 110.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 871.0,
+    "dead_ms": 90.8,
+    "t90_ms": 676.8,
+    "rise_ms": 459.0,
+    "settle_ms": 826.8,
+    "final_err": -2.1,
+    "overshoot": -2.0,
+    "vpeak": 1850.0,
+    "imax": 110.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -435.0,
+    "dead_ms": 80.9,
+    "t90_ms": 488.7,
+    "rise_ms": 326.6,
+    "settle_ms": 604.9,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1518.0,
+    "imax": 84.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 161.0,
+    "dead_ms": 85.1,
+    "t90_ms": 316.0,
+    "rise_ms": 198.7,
+    "settle_ms": 368.3,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 955.0,
+    "imax": 58.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 166.0,
+    "dead_ms": 61.9,
+    "t90_ms": 316.6,
+    "rise_ms": 213.6,
+    "settle_ms": 373.7,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 1022.0,
+    "imax": 58.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 166.0,
+    "dead_ms": 65.9,
+    "t90_ms": 316.7,
+    "rise_ms": 210.7,
+    "settle_ms": 377.0,
+    "final_err": -4.0,
+    "overshoot": -4.0,
+    "vpeak": 948.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 168.0,
+    "dead_ms": 57.1,
+    "t90_ms": 316.8,
+    "rise_ms": 214.8,
+    "settle_ms": 369.9,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1007.0,
+    "imax": 58.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 167.0,
+    "dead_ms": 60.3,
+    "t90_ms": 316.3,
+    "rise_ms": 212.3,
+    "settle_ms": 366.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 916.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -162.0,
+    "dead_ms": 76.9,
+    "t90_ms": 314.2,
+    "rise_ms": 200.3,
+    "settle_ms": 368.3,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 951.0,
+    "imax": 58.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -167.0,
+    "dead_ms": 59.5,
+    "t90_ms": 313.6,
+    "rise_ms": 212.9,
+    "settle_ms": 371.3,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 872.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -168.0,
+    "dead_ms": 55.8,
+    "t90_ms": 313.8,
+    "rise_ms": 214.9,
+    "settle_ms": 366.6,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 911.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -165.0,
+    "dead_ms": 62.8,
+    "t90_ms": 313.8,
+    "rise_ms": 211.2,
+    "settle_ms": 368.5,
+    "final_err": 3.1,
+    "overshoot": -2.0,
+    "vpeak": 916.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -166.0,
+    "dead_ms": 59.8,
+    "t90_ms": 314.5,
+    "rise_ms": 210.4,
+    "settle_ms": 363.5,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 974.0,
+    "imax": 58.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.961,
+    "lag_ms": 76.1,
+    "resid_rms": 0.7,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.778,
+    "lag_ms": 212.9,
+    "resid_rms": 10.3,
+    "imax": 39.0
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 60.0,
+    "gain": 0.291,
+    "lag_ms": 186.5,
+    "resid_rms": 7.1,
+    "imax": 45.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.172,
+    "lag_ms": 157.3,
+    "resid_rms": 11.2,
+    "imax": 39.0
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.7,
+    "gain": 0.046,
+    "lag_ms": 123.3,
+    "resid_rms": 6.7,
+    "imax": 32.5
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 150.0,
+    "gain": 0.975,
+    "lag_ms": 130.2,
+    "resid_rms": 2.2,
+    "imax": 58.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 150.0,
+    "gain": 0.24,
+    "lag_ms": 278.8,
+    "resid_rms": 23.2,
+    "imax": 52.0
+   }
+  }
+ },
+ "8": {
+  "joint": "right_middle_pip",
+  "range": [
+   1293,
+   2375
+  ],
+  "stroke": [
+   {
+    "amp": 864.0,
+    "dead_ms": 81.7,
+    "t90_ms": 671.7,
+    "rise_ms": 457.0,
+    "settle_ms": 817.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1847.0,
+    "imax": 110.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -863.0,
+    "dead_ms": 78.6,
+    "t90_ms": 671.8,
+    "rise_ms": 457.2,
+    "settle_ms": 819.9,
+    "final_err": 2.8,
+    "overshoot": -2.0,
+    "vpeak": 1876.0,
+    "imax": 104.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 864.0,
+    "dead_ms": 82.8,
+    "t90_ms": 672.0,
+    "rise_ms": 457.0,
+    "settle_ms": 818.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1877.0,
+    "imax": 130.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -430.0,
+    "dead_ms": 79.2,
+    "t90_ms": 482.0,
+    "rise_ms": 320.3,
+    "settle_ms": 587.7,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1568.0,
+    "imax": 78.0,
+    "vmin_volt": 12.0
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 161.0,
+    "dead_ms": 80.7,
+    "t90_ms": 314.0,
+    "rise_ms": 197.8,
+    "settle_ms": 368.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 915.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 164.0,
+    "dead_ms": 66.0,
+    "t90_ms": 312.0,
+    "rise_ms": 206.0,
+    "settle_ms": 363.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 946.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 164.0,
+    "dead_ms": 66.5,
+    "t90_ms": 310.4,
+    "rise_ms": 205.1,
+    "settle_ms": 361.3,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 909.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 164.0,
+    "dead_ms": 65.0,
+    "t90_ms": 310.0,
+    "rise_ms": 205.8,
+    "settle_ms": 358.7,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 906.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 165.0,
+    "dead_ms": 63.0,
+    "t90_ms": 314.0,
+    "rise_ms": 210.0,
+    "settle_ms": 365.0,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 917.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -162.0,
+    "dead_ms": 73.0,
+    "t90_ms": 311.7,
+    "rise_ms": 202.6,
+    "settle_ms": 361.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 924.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -165.0,
+    "dead_ms": 51.2,
+    "t90_ms": 309.0,
+    "rise_ms": 210.0,
+    "settle_ms": 356.7,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 912.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -165.0,
+    "dead_ms": 57.4,
+    "t90_ms": 308.8,
+    "rise_ms": 210.0,
+    "settle_ms": 362.8,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 877.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -165.0,
+    "dead_ms": 56.0,
+    "t90_ms": 309.7,
+    "rise_ms": 208.7,
+    "settle_ms": 364.0,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 999.0,
+    "imax": 52.0,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -165.0,
+    "dead_ms": 61.0,
+    "t90_ms": 310.8,
+    "rise_ms": 206.3,
+    "settle_ms": 366.0,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 886.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.961,
+    "lag_ms": 74.1,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.785,
+    "lag_ms": 210.6,
+    "resid_rms": 9.7,
+    "imax": 52.0
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.295,
+    "lag_ms": 183.6,
+    "resid_rms": 9.1,
+    "imax": 45.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.171,
+    "lag_ms": 156.1,
+    "resid_rms": 8.2,
+    "imax": 39.0
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.053,
+    "lag_ms": 123.7,
+    "resid_rms": 6.6,
+    "imax": 32.5
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 150.0,
+    "gain": 0.969,
+    "lag_ms": 126.5,
+    "resid_rms": 2.0,
+    "imax": 65.0
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 150.0,
+    "gain": 0.245,
+    "lag_ms": 270.1,
+    "resid_rms": 26.9,
+    "imax": 45.5
+   }
+  }
+ },
+ "9": {
+  "joint": "right_middle_mcp",
+  "range": [
+   976,
+   1981
+  ],
+  "stroke": [
+   {
+    "amp": 801.0,
+    "dead_ms": 78.0,
+    "t90_ms": 644.5,
+    "rise_ms": 435.7,
+    "settle_ms": 777.4,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 1909.0,
+    "imax": 91.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -803.0,
+    "dead_ms": 70.3,
+    "t90_ms": 645.3,
+    "rise_ms": 439.2,
+    "settle_ms": 807.6,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1862.0,
+    "imax": 117.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 801.0,
+    "dead_ms": 79.8,
+    "t90_ms": 642.8,
+    "rise_ms": 433.8,
+    "settle_ms": 778.9,
+    "final_err": -1.3,
+    "overshoot": -1.0,
+    "vpeak": 1854.0,
+    "imax": 104.0,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -401.0,
+    "dead_ms": 69.8,
+    "t90_ms": 466.5,
+    "rise_ms": 312.7,
+    "settle_ms": 580.8,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 1502.0,
+    "imax": 104.0,
+    "vmin_volt": 12.0
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 148.0,
+    "dead_ms": 81.1,
+    "t90_ms": 306.3,
+    "rise_ms": 194.3,
+    "settle_ms": 358.3,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 897.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 152.0,
+    "dead_ms": 65.7,
+    "t90_ms": 300.9,
+    "rise_ms": 200.8,
+    "settle_ms": 357.7,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 881.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 154.0,
+    "dead_ms": 64.5,
+    "t90_ms": 305.5,
+    "rise_ms": 203.3,
+    "settle_ms": 357.2,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 887.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 154.0,
+    "dead_ms": 60.8,
+    "t90_ms": 301.8,
+    "rise_ms": 201.6,
+    "settle_ms": 351.5,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 925.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 152.0,
+    "dead_ms": 62.7,
+    "t90_ms": 296.1,
+    "rise_ms": 194.6,
+    "settle_ms": 340.5,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 972.0,
+    "imax": 39.0,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -149.0,
+    "dead_ms": 69.0,
+    "t90_ms": 302.0,
+    "rise_ms": 199.0,
+    "settle_ms": 349.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 925.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -154.0,
+    "dead_ms": 59.2,
+    "t90_ms": 302.2,
+    "rise_ms": 205.0,
+    "settle_ms": 354.2,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 853.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -154.0,
+    "dead_ms": 58.5,
+    "t90_ms": 303.7,
+    "rise_ms": 205.0,
+    "settle_ms": 380.2,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 882.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -154.0,
+    "dead_ms": 58.0,
+    "t90_ms": 299.7,
+    "rise_ms": 200.0,
+    "settle_ms": 347.5,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 883.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -153.0,
+    "dead_ms": 61.1,
+    "t90_ms": 303.3,
+    "rise_ms": 203.1,
+    "settle_ms": 351.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 905.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 59.9,
+    "gain": 0.952,
+    "lag_ms": 75.1,
+    "resid_rms": 0.8,
+    "imax": 39.0
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 59.9,
+    "gain": 0.771,
+    "lag_ms": 207.8,
+    "resid_rms": 10.8,
+    "imax": 39.0
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.302,
+    "lag_ms": 187.4,
+    "resid_rms": 8.4,
+    "imax": 39.0
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.8,
+    "gain": 0.172,
+    "lag_ms": 154.2,
+    "resid_rms": 9.4,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.055,
+    "lag_ms": 124.7,
+    "resid_rms": 7.4,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 149.9,
+    "gain": 0.963,
+    "lag_ms": 125.6,
+    "resid_rms": 2.6,
+    "imax": 52.0
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.9,
+    "gain": 0.246,
+    "lag_ms": 271.9,
+    "resid_rms": 23.2,
+    "imax": 45.5
+   }
+  }
+ },
+ "10": {
+  "joint": "right_ring_mcp",
+  "range": [
+   3235,
+   4239
+  ],
+  "stroke": [
+   {
+    "amp": 802.0,
+    "dead_ms": 81.7,
+    "t90_ms": 649.0,
+    "rise_ms": 441.3,
+    "settle_ms": 789.0,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 1843.0,
+    "imax": 104.0,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -803.0,
+    "dead_ms": 72.0,
+    "t90_ms": 647.2,
+    "rise_ms": 441.2,
+    "settle_ms": 786.7,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1846.0,
+    "imax": 104.0,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": 802.0,
+    "dead_ms": 81.7,
+    "t90_ms": 649.2,
+    "rise_ms": 442.1,
+    "settle_ms": 786.9,
+    "final_err": -1.3,
+    "overshoot": -1.0,
+    "vpeak": 1860.0,
+    "imax": 84.5,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -401.0,
+    "dead_ms": 73.7,
+    "t90_ms": 470.5,
+    "rise_ms": 314.9,
+    "settle_ms": 623.9,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1467.0,
+    "imax": 71.5,
+    "vmin_volt": 12.0
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 148.0,
+    "dead_ms": 78.7,
+    "t90_ms": 303.0,
+    "rise_ms": 194.9,
+    "settle_ms": 341.3,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 923.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 153.0,
+    "dead_ms": 62.7,
+    "t90_ms": 305.1,
+    "rise_ms": 203.3,
+    "settle_ms": 356.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 852.0,
+    "imax": 39.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 153.0,
+    "dead_ms": 61.1,
+    "t90_ms": 302.1,
+    "rise_ms": 203.2,
+    "settle_ms": 348.9,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 851.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 153.0,
+    "dead_ms": 66.0,
+    "t90_ms": 305.0,
+    "rise_ms": 201.3,
+    "settle_ms": 360.1,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 911.0,
+    "imax": 65.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 154.0,
+    "dead_ms": 59.2,
+    "t90_ms": 301.2,
+    "rise_ms": 201.2,
+    "settle_ms": 346.7,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 923.0,
+    "imax": 39.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -150.0,
+    "dead_ms": 72.0,
+    "t90_ms": 302.0,
+    "rise_ms": 196.7,
+    "settle_ms": 347.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 857.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -154.0,
+    "dead_ms": 52.4,
+    "t90_ms": 305.4,
+    "rise_ms": 207.5,
+    "settle_ms": 362.3,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 941.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -154.0,
+    "dead_ms": 56.1,
+    "t90_ms": 301.2,
+    "rise_ms": 203.1,
+    "settle_ms": 354.7,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 910.0,
+    "imax": 52.0,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -153.0,
+    "dead_ms": 58.8,
+    "t90_ms": 301.0,
+    "rise_ms": 203.0,
+    "settle_ms": 343.8,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 899.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -153.0,
+    "dead_ms": 51.4,
+    "t90_ms": 297.8,
+    "rise_ms": 202.2,
+    "settle_ms": 342.7,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 977.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.963,
+    "lag_ms": 73.7,
+    "resid_rms": 1.0,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.779,
+    "lag_ms": 211.4,
+    "resid_rms": 9.5,
+    "imax": 45.5
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 60.0,
+    "gain": 0.306,
+    "lag_ms": 184.2,
+    "resid_rms": 9.9,
+    "imax": 32.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.171,
+    "lag_ms": 156.3,
+    "resid_rms": 9.0,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.063,
+    "lag_ms": 117.0,
+    "resid_rms": 7.4,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 150.0,
+    "gain": 0.969,
+    "lag_ms": 128.1,
+    "resid_rms": 1.7,
+    "imax": 71.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.9,
+    "gain": 0.242,
+    "lag_ms": 271.0,
+    "resid_rms": 27.9,
+    "imax": 45.5
+   }
+  }
+ },
+ "11": {
+  "joint": "right_ring_pip",
+  "range": [
+   1532,
+   2620
+  ],
+  "stroke": [
+   {
+    "amp": 867.0,
+    "dead_ms": 85.1,
+    "t90_ms": 683.2,
+    "rise_ms": 465.3,
+    "settle_ms": 839.2,
+    "final_err": -3.1,
+    "overshoot": -3.0,
+    "vpeak": 1852.0,
+    "imax": 117.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -867.0,
+    "dead_ms": 83.5,
+    "t90_ms": 680.4,
+    "rise_ms": 464.8,
+    "settle_ms": 843.6,
+    "final_err": 3.1,
+    "overshoot": -3.0,
+    "vpeak": 1846.0,
+    "imax": 110.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 867.0,
+    "dead_ms": 84.5,
+    "t90_ms": 682.6,
+    "rise_ms": 465.9,
+    "settle_ms": 838.5,
+    "final_err": -3.1,
+    "overshoot": -3.0,
+    "vpeak": 1825.0,
+    "imax": 110.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -432.0,
+    "dead_ms": 83.8,
+    "t90_ms": 486.7,
+    "rise_ms": 322.7,
+    "settle_ms": 651.8,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1505.0,
+    "imax": 84.5,
+    "vmin_volt": 12.199999809265137
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 160.0,
+    "dead_ms": 86.0,
+    "t90_ms": 316.2,
+    "rise_ms": 199.4,
+    "settle_ms": 374.7,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 925.0,
+    "imax": 52.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 167.0,
+    "dead_ms": 68.6,
+    "t90_ms": 317.7,
+    "rise_ms": 212.6,
+    "settle_ms": 377.8,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 942.0,
+    "imax": 52.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 165.0,
+    "dead_ms": 69.0,
+    "t90_ms": 316.7,
+    "rise_ms": 209.0,
+    "settle_ms": 371.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 899.0,
+    "imax": 52.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 166.0,
+    "dead_ms": 64.0,
+    "t90_ms": 314.7,
+    "rise_ms": 210.7,
+    "settle_ms": 369.9,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 998.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 166.0,
+    "dead_ms": 61.9,
+    "t90_ms": 318.0,
+    "rise_ms": 213.0,
+    "settle_ms": 377.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 939.0,
+    "imax": 52.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -160.0,
+    "dead_ms": 85.5,
+    "t90_ms": 312.7,
+    "rise_ms": 199.0,
+    "settle_ms": 362.4,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 925.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -166.0,
+    "dead_ms": 57.2,
+    "t90_ms": 314.0,
+    "rise_ms": 212.0,
+    "settle_ms": 374.5,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 899.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -167.0,
+    "dead_ms": 55.0,
+    "t90_ms": 315.3,
+    "rise_ms": 213.9,
+    "settle_ms": 384.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 899.0,
+    "imax": 58.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -167.0,
+    "dead_ms": 56.6,
+    "t90_ms": 314.6,
+    "rise_ms": 212.3,
+    "settle_ms": 375.8,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 975.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -166.0,
+    "dead_ms": 61.8,
+    "t90_ms": 316.0,
+    "rise_ms": 213.0,
+    "settle_ms": 383.9,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 909.0,
+    "imax": 58.5,
+    "vmin_volt": 12.199999809265137
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.96,
+    "lag_ms": 76.7,
+    "resid_rms": 0.8,
+    "imax": 26.0
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.782,
+    "lag_ms": 213.4,
+    "resid_rms": 9.9,
+    "imax": 39.0
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 60.0,
+    "gain": 0.302,
+    "lag_ms": 186.6,
+    "resid_rms": 7.0,
+    "imax": 39.0
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.161,
+    "lag_ms": 159.1,
+    "resid_rms": 6.2,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.7,
+    "gain": 0.051,
+    "lag_ms": 121.4,
+    "resid_rms": 7.7,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 150.0,
+    "gain": 0.971,
+    "lag_ms": 129.9,
+    "resid_rms": 2.2,
+    "imax": 58.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 150.0,
+    "gain": 0.241,
+    "lag_ms": 274.2,
+    "resid_rms": 23.4,
+    "imax": 45.5
+   }
+  }
+ },
+ "12": {
+  "joint": "right_ring_abd",
+  "range": [
+   -396,
+   103
+  ],
+  "stroke": [
+   {
+    "amp": 397.0,
+    "dead_ms": 73.7,
+    "t90_ms": 475.6,
+    "rise_ms": 322.0,
+    "settle_ms": null,
+    "final_err": -5.0,
+    "overshoot": -5.0,
+    "vpeak": 1544.0,
+    "imax": 78.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -394.0,
+    "dead_ms": 74.9,
+    "t90_ms": 470.6,
+    "rise_ms": 312.0,
+    "settle_ms": 568.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1455.0,
+    "imax": 71.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 396.0,
+    "dead_ms": 79.8,
+    "t90_ms": 473.8,
+    "rise_ms": 318.0,
+    "settle_ms": null,
+    "final_err": -5.0,
+    "overshoot": -5.0,
+    "vpeak": 1399.0,
+    "imax": 71.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -194.0,
+    "dead_ms": 76.0,
+    "t90_ms": 344.8,
+    "rise_ms": 219.5,
+    "settle_ms": 403.0,
+    "final_err": 1.0,
+    "overshoot": -1.0,
+    "vpeak": 1009.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 73.0,
+    "dead_ms": 77.1,
+    "t90_ms": 226.8,
+    "rise_ms": 138.9,
+    "settle_ms": 243.8,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 693.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 78.0,
+    "dead_ms": 51.0,
+    "t90_ms": 229.0,
+    "rise_ms": 158.3,
+    "settle_ms": 250.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 598.0,
+    "imax": 26.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 76.0,
+    "dead_ms": 60.0,
+    "t90_ms": 227.0,
+    "rise_ms": 149.3,
+    "settle_ms": 246.7,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 599.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 77.0,
+    "dead_ms": 61.4,
+    "t90_ms": 233.0,
+    "rise_ms": 156.2,
+    "settle_ms": 268.8,
+    "final_err": -4.0,
+    "overshoot": -4.0,
+    "vpeak": 585.0,
+    "imax": 32.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 79.0,
+    "dead_ms": 56.2,
+    "t90_ms": 251.9,
+    "rise_ms": 177.7,
+    "settle_ms": null,
+    "final_err": -5.0,
+    "overshoot": -5.0,
+    "vpeak": 677.0,
+    "imax": 45.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -70.0,
+    "dead_ms": 75.1,
+    "t90_ms": 227.0,
+    "rise_ms": 139.3,
+    "settle_ms": 243.0,
+    "final_err": 1.0,
+    "overshoot": -1.0,
+    "vpeak": 592.0,
+    "imax": 26.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -76.0,
+    "dead_ms": 62.0,
+    "t90_ms": 231.5,
+    "rise_ms": 151.5,
+    "settle_ms": 252.3,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 588.0,
+    "imax": 26.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -77.0,
+    "dead_ms": 56.1,
+    "t90_ms": 230.2,
+    "rise_ms": 156.0,
+    "settle_ms": 252.2,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 652.0,
+    "imax": 32.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -77.0,
+    "dead_ms": 65.8,
+    "t90_ms": 232.0,
+    "rise_ms": 151.2,
+    "settle_ms": 249.9,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 672.0,
+    "imax": 26.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -78.0,
+    "dead_ms": 56.6,
+    "t90_ms": 231.9,
+    "rise_ms": 158.0,
+    "settle_ms": 253.0,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 585.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 59.9,
+    "gain": 0.962,
+    "lag_ms": 73.5,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 59.9,
+    "gain": 0.774,
+    "lag_ms": 211.9,
+    "resid_rms": 9.7,
+    "imax": 45.5
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.8,
+    "gain": 0.304,
+    "lag_ms": 183.3,
+    "resid_rms": 5.6,
+    "imax": 39.0
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.8,
+    "gain": 0.172,
+    "lag_ms": 154.9,
+    "resid_rms": 10.1,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.065,
+    "lag_ms": 113.8,
+    "resid_rms": 9.9,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 149.9,
+    "gain": 0.966,
+    "lag_ms": 128.8,
+    "resid_rms": 1.8,
+    "imax": 58.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.8,
+    "gain": 0.238,
+    "lag_ms": 271.6,
+    "resid_rms": 23.4,
+    "imax": 45.5
+   }
+  }
+ },
+ "13": {
+  "joint": "right_thumb_mcp",
+  "range": [
+   1380,
+   2309
+  ],
+  "stroke": [
+   {
+    "amp": 740.0,
+    "dead_ms": 82.6,
+    "t90_ms": 626.2,
+    "rise_ms": 423.2,
+    "settle_ms": 765.2,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1898.0,
+    "imax": 104.0,
+    "vmin_volt": 12.300000190734863
+   },
+   {
+    "amp": -740.0,
+    "dead_ms": 81.0,
+    "t90_ms": 626.0,
+    "rise_ms": 424.8,
+    "settle_ms": 766.7,
+    "final_err": 3.8,
+    "overshoot": -3.0,
+    "vpeak": 1846.0,
+    "imax": 110.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 740.0,
+    "dead_ms": 83.3,
+    "t90_ms": 627.4,
+    "rise_ms": 425.0,
+    "settle_ms": 768.3,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1796.0,
+    "imax": 117.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -369.0,
+    "dead_ms": 81.0,
+    "t90_ms": 454.0,
+    "rise_ms": 302.1,
+    "settle_ms": 553.6,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1400.0,
+    "imax": 71.5,
+    "vmin_volt": 12.300000190734863
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 137.0,
+    "dead_ms": 81.6,
+    "t90_ms": 296.8,
+    "rise_ms": 187.0,
+    "settle_ms": 343.8,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 894.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": 141.0,
+    "dead_ms": 65.7,
+    "t90_ms": 292.0,
+    "rise_ms": 190.9,
+    "settle_ms": 340.8,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 851.0,
+    "imax": 45.5,
+    "vmin_volt": 12.300000190734863
+   },
+   {
+    "amp": 141.0,
+    "dead_ms": 65.0,
+    "t90_ms": 292.3,
+    "rise_ms": 192.4,
+    "settle_ms": 341.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 846.0,
+    "imax": 45.5,
+    "vmin_volt": 12.300000190734863
+   },
+   {
+    "amp": 143.0,
+    "dead_ms": 59.9,
+    "t90_ms": 293.1,
+    "rise_ms": 194.4,
+    "settle_ms": 338.7,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 833.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 142.0,
+    "dead_ms": 60.0,
+    "t90_ms": 292.7,
+    "rise_ms": 196.7,
+    "settle_ms": 337.8,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 907.0,
+    "imax": 39.0,
+    "vmin_volt": 12.300000190734863
+   },
+   {
+    "amp": -136.0,
+    "dead_ms": 80.3,
+    "t90_ms": 292.7,
+    "rise_ms": 185.1,
+    "settle_ms": 335.1,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 798.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -143.0,
+    "dead_ms": 53.7,
+    "t90_ms": 289.9,
+    "rise_ms": 196.3,
+    "settle_ms": 337.8,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 860.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -141.0,
+    "dead_ms": 62.8,
+    "t90_ms": 291.7,
+    "rise_ms": 193.0,
+    "settle_ms": 333.2,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 800.0,
+    "imax": 52.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -142.0,
+    "dead_ms": 52.9,
+    "t90_ms": 289.3,
+    "rise_ms": 196.0,
+    "settle_ms": 333.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 819.0,
+    "imax": 52.0,
+    "vmin_volt": 12.199999809265137
+   },
+   {
+    "amp": -143.0,
+    "dead_ms": 56.3,
+    "t90_ms": 290.3,
+    "rise_ms": 195.8,
+    "settle_ms": 332.1,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 918.0,
+    "imax": 45.5,
+    "vmin_volt": 12.199999809265137
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 59.9,
+    "gain": 0.964,
+    "lag_ms": 75.0,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 59.9,
+    "gain": 0.776,
+    "lag_ms": 210.8,
+    "resid_rms": 9.8,
+    "imax": 39.0
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.8,
+    "gain": 0.297,
+    "lag_ms": 185.5,
+    "resid_rms": 10.1,
+    "imax": 32.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.7,
+    "gain": 0.174,
+    "lag_ms": 153.6,
+    "resid_rms": 9.3,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.7,
+    "gain": 0.054,
+    "lag_ms": 120.8,
+    "resid_rms": 6.5,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 149.9,
+    "gain": 0.967,
+    "lag_ms": 127.0,
+    "resid_rms": 2.3,
+    "imax": 58.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.9,
+    "gain": 0.238,
+    "lag_ms": 273.8,
+    "resid_rms": 24.7,
+    "imax": 45.5
+   }
+  }
+ },
+ "14": {
+  "joint": "right_thumb_abd",
+  "range": [
+   2548,
+   3059
+  ],
+  "stroke": [
+   {
+    "amp": 406.0,
+    "dead_ms": 79.4,
+    "t90_ms": 469.0,
+    "rise_ms": 310.5,
+    "settle_ms": 562.2,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1545.0,
+    "imax": 91.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -406.0,
+    "dead_ms": 80.7,
+    "t90_ms": 469.0,
+    "rise_ms": 313.1,
+    "settle_ms": 562.9,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1496.0,
+    "imax": 78.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 406.0,
+    "dead_ms": 79.3,
+    "t90_ms": 469.3,
+    "rise_ms": 308.9,
+    "settle_ms": 562.2,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1561.0,
+    "imax": 104.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -201.0,
+    "dead_ms": 79.9,
+    "t90_ms": 341.9,
+    "rise_ms": 220.1,
+    "settle_ms": 398.1,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 1091.0,
+    "imax": 58.5,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 72.0,
+    "dead_ms": 86.3,
+    "t90_ms": 231.5,
+    "rise_ms": 133.2,
+    "settle_ms": 249.3,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 624.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 80.0,
+    "dead_ms": 61.0,
+    "t90_ms": 226.9,
+    "rise_ms": 149.9,
+    "settle_ms": 248.0,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 646.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 79.0,
+    "dead_ms": 64.9,
+    "t90_ms": 232.8,
+    "rise_ms": 152.9,
+    "settle_ms": 249.8,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 662.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 79.0,
+    "dead_ms": 57.9,
+    "t90_ms": 229.9,
+    "rise_ms": 156.9,
+    "settle_ms": 246.9,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 596.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 80.0,
+    "dead_ms": 57.8,
+    "t90_ms": 225.1,
+    "rise_ms": 151.3,
+    "settle_ms": 249.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 694.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -74.0,
+    "dead_ms": 79.8,
+    "t90_ms": 226.9,
+    "rise_ms": 136.9,
+    "settle_ms": 248.8,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 664.0,
+    "imax": 26.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -78.0,
+    "dead_ms": 63.9,
+    "t90_ms": 225.1,
+    "rise_ms": 149.2,
+    "settle_ms": 245.0,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 600.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -79.0,
+    "dead_ms": 58.0,
+    "t90_ms": 228.0,
+    "rise_ms": 154.0,
+    "settle_ms": 245.7,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 600.0,
+    "imax": 32.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -80.0,
+    "dead_ms": 52.6,
+    "t90_ms": 224.8,
+    "rise_ms": 154.0,
+    "settle_ms": 248.8,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 652.0,
+    "imax": 32.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -79.0,
+    "dead_ms": 58.1,
+    "t90_ms": 228.3,
+    "rise_ms": 154.2,
+    "settle_ms": 248.1,
+    "final_err": 4.0,
+    "overshoot": -4.0,
+    "vpeak": 664.0,
+    "imax": 26.0,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 59.9,
+    "gain": 0.963,
+    "lag_ms": 74.1,
+    "resid_rms": 0.8,
+    "imax": 52.0
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.784,
+    "lag_ms": 207.6,
+    "resid_rms": 10.6,
+    "imax": 45.5
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.301,
+    "lag_ms": 184.3,
+    "resid_rms": 8.8,
+    "imax": 32.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.172,
+    "lag_ms": 155.5,
+    "resid_rms": 9.3,
+    "imax": 39.0
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.6,
+    "gain": 0.06,
+    "lag_ms": 114.9,
+    "resid_rms": 9.5,
+    "imax": 32.5
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 149.9,
+    "gain": 0.967,
+    "lag_ms": 124.2,
+    "resid_rms": 2.2,
+    "imax": 52.0
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.9,
+    "gain": 0.247,
+    "lag_ms": 271.2,
+    "resid_rms": 25.6,
+    "imax": 45.5
+   }
+  }
+ },
+ "15": {
+  "joint": "right_thumb_dip",
+  "range": [
+   2909,
+   4107
+  ],
+  "stroke": [
+   {
+    "amp": 955.0,
+    "dead_ms": 77.8,
+    "t90_ms": 711.6,
+    "rise_ms": 487.0,
+    "settle_ms": 867.8,
+    "final_err": -3.4,
+    "overshoot": -3.0,
+    "vpeak": 1894.0,
+    "imax": 104.0,
+    "vmin_volt": 11.800000190734863
+   },
+   {
+    "amp": -955.0,
+    "dead_ms": 81.3,
+    "t90_ms": 711.2,
+    "rise_ms": 488.9,
+    "settle_ms": 861.2,
+    "final_err": 3.3,
+    "overshoot": -3.0,
+    "vpeak": 1943.0,
+    "imax": 84.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 955.0,
+    "dead_ms": 79.8,
+    "t90_ms": 709.8,
+    "rise_ms": 485.3,
+    "settle_ms": 866.5,
+    "final_err": -3.4,
+    "overshoot": -3.0,
+    "vpeak": 1909.0,
+    "imax": 84.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -476.0,
+    "dead_ms": 80.9,
+    "t90_ms": 503.9,
+    "rise_ms": 336.2,
+    "settle_ms": 603.9,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1616.0,
+    "imax": 78.0,
+    "vmin_volt": 12.0
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 176.0,
+    "dead_ms": 81.0,
+    "t90_ms": 327.1,
+    "rise_ms": 208.3,
+    "settle_ms": 376.3,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 1005.0,
+    "imax": 45.5,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": 182.0,
+    "dead_ms": 64.7,
+    "t90_ms": 327.5,
+    "rise_ms": 217.8,
+    "settle_ms": 383.0,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 1052.0,
+    "imax": 58.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 181.0,
+    "dead_ms": 67.3,
+    "t90_ms": 327.0,
+    "rise_ms": 216.6,
+    "settle_ms": 383.3,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 948.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 182.0,
+    "dead_ms": 65.9,
+    "t90_ms": 328.1,
+    "rise_ms": 219.3,
+    "settle_ms": 382.8,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 925.0,
+    "imax": 58.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 182.0,
+    "dead_ms": 60.1,
+    "t90_ms": 324.4,
+    "rise_ms": 218.0,
+    "settle_ms": 378.1,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 977.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -176.0,
+    "dead_ms": 79.7,
+    "t90_ms": 323.0,
+    "rise_ms": 207.0,
+    "settle_ms": 372.7,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1006.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -183.0,
+    "dead_ms": 58.4,
+    "t90_ms": 323.0,
+    "rise_ms": 219.0,
+    "settle_ms": 374.2,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 999.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -183.0,
+    "dead_ms": 51.3,
+    "t90_ms": 323.3,
+    "rise_ms": 219.0,
+    "settle_ms": 379.2,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 967.0,
+    "imax": 45.5,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -183.0,
+    "dead_ms": 53.1,
+    "t90_ms": 323.0,
+    "rise_ms": 219.0,
+    "settle_ms": 375.7,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 931.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -182.0,
+    "dead_ms": 55.8,
+    "t90_ms": 320.5,
+    "rise_ms": 216.0,
+    "settle_ms": 372.6,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 1002.0,
+    "imax": 52.0,
+    "vmin_volt": 11.899999618530273
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 60.0,
+    "gain": 0.965,
+    "lag_ms": 72.7,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 60.0,
+    "gain": 0.797,
+    "lag_ms": 210.6,
+    "resid_rms": 9.7,
+    "imax": 45.5
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.309,
+    "lag_ms": 186.7,
+    "resid_rms": 9.9,
+    "imax": 32.5
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.9,
+    "gain": 0.178,
+    "lag_ms": 155.2,
+    "resid_rms": 7.3,
+    "imax": 32.5
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.7,
+    "gain": 0.062,
+    "lag_ms": 114.2,
+    "resid_rms": 11.0,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 150.0,
+    "gain": 0.974,
+    "lag_ms": 126.1,
+    "resid_rms": 2.2,
+    "imax": 45.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 150.0,
+    "gain": 0.245,
+    "lag_ms": 272.8,
+    "resid_rms": 25.1,
+    "imax": 39.0
+   }
+  }
+ },
+ "16": {
+  "joint": "right_thumb_pip",
+  "range": [
+   3,
+   1048
+  ],
+  "stroke": [
+   {
+    "amp": 834.0,
+    "dead_ms": 79.2,
+    "t90_ms": 657.2,
+    "rise_ms": 444.2,
+    "settle_ms": 814.3,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1963.0,
+    "imax": 104.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -833.0,
+    "dead_ms": 76.3,
+    "t90_ms": 655.3,
+    "rise_ms": 446.0,
+    "settle_ms": 805.0,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1876.0,
+    "imax": 84.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 834.0,
+    "dead_ms": 79.9,
+    "t90_ms": 657.6,
+    "rise_ms": 442.1,
+    "settle_ms": 815.9,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 1898.0,
+    "imax": 84.5,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": -415.0,
+    "dead_ms": 78.0,
+    "t90_ms": 471.7,
+    "rise_ms": 313.6,
+    "settle_ms": 567.1,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 1559.0,
+    "imax": 65.0,
+    "vmin_volt": 12.100000381469727
+   }
+  ],
+  "stairs": [
+   {
+    "amp": 154.0,
+    "dead_ms": 75.4,
+    "t90_ms": 308.3,
+    "rise_ms": 194.9,
+    "settle_ms": 357.3,
+    "final_err": -1.0,
+    "overshoot": -1.0,
+    "vpeak": 909.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 158.0,
+    "dead_ms": 67.1,
+    "t90_ms": 307.5,
+    "rise_ms": 204.3,
+    "settle_ms": 353.2,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 879.0,
+    "imax": 52.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 159.0,
+    "dead_ms": 69.0,
+    "t90_ms": 306.7,
+    "rise_ms": 203.7,
+    "settle_ms": 354.0,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 870.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": 160.0,
+    "dead_ms": 61.3,
+    "t90_ms": 303.9,
+    "rise_ms": 203.6,
+    "settle_ms": 354.3,
+    "final_err": -2.0,
+    "overshoot": -2.0,
+    "vpeak": 928.0,
+    "imax": 39.0,
+    "vmin_volt": 12.0
+   },
+   {
+    "amp": 159.0,
+    "dead_ms": 65.9,
+    "t90_ms": 304.9,
+    "rise_ms": 204.0,
+    "settle_ms": 355.1,
+    "final_err": -3.0,
+    "overshoot": -3.0,
+    "vpeak": 911.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -154.0,
+    "dead_ms": 76.2,
+    "t90_ms": 304.2,
+    "rise_ms": 193.2,
+    "settle_ms": 352.0,
+    "final_err": 1.0,
+    "overshoot": -1.0,
+    "vpeak": 919.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -158.0,
+    "dead_ms": 65.0,
+    "t90_ms": 303.7,
+    "rise_ms": 202.7,
+    "settle_ms": 345.0,
+    "final_err": 3.0,
+    "overshoot": -3.0,
+    "vpeak": 898.0,
+    "imax": 45.5,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -160.0,
+    "dead_ms": 56.0,
+    "t90_ms": 300.3,
+    "rise_ms": 203.9,
+    "settle_ms": 346.3,
+    "final_err": 1.0,
+    "overshoot": -1.0,
+    "vpeak": 915.0,
+    "imax": 39.0,
+    "vmin_volt": 11.899999618530273
+   },
+   {
+    "amp": -158.0,
+    "dead_ms": 62.0,
+    "t90_ms": 303.0,
+    "rise_ms": 201.3,
+    "settle_ms": 346.7,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 899.0,
+    "imax": 39.0,
+    "vmin_volt": 12.100000381469727
+   },
+   {
+    "amp": -158.0,
+    "dead_ms": 61.7,
+    "t90_ms": 304.7,
+    "rise_ms": 206.6,
+    "settle_ms": 350.2,
+    "final_err": 2.0,
+    "overshoot": -2.0,
+    "vpeak": 924.0,
+    "imax": 52.0,
+    "vmin_volt": 12.0
+   }
+  ],
+  "sine": {
+   "sine_a60_f1": {
+    "cmd_amp": 59.9,
+    "gain": 0.97,
+    "lag_ms": 72.8,
+    "resid_rms": 0.8,
+    "imax": 19.5
+   },
+   "sine_a60_f2": {
+    "cmd_amp": 59.8,
+    "gain": 0.795,
+    "lag_ms": 209.1,
+    "resid_rms": 10.7,
+    "imax": 45.5
+   },
+   "sine_a60_f3": {
+    "cmd_amp": 59.9,
+    "gain": 0.306,
+    "lag_ms": 186.2,
+    "resid_rms": 9.8,
+    "imax": 39.0
+   },
+   "sine_a60_f4": {
+    "cmd_amp": 59.8,
+    "gain": 0.18,
+    "lag_ms": 155.4,
+    "resid_rms": 7.0,
+    "imax": 39.0
+   },
+   "sine_a60_f6": {
+    "cmd_amp": 59.5,
+    "gain": 0.062,
+    "lag_ms": 118.9,
+    "resid_rms": 6.7,
+    "imax": 26.0
+   },
+   "sine_a150_f1": {
+    "cmd_amp": 149.9,
+    "gain": 0.969,
+    "lag_ms": 124.1,
+    "resid_rms": 2.2,
+    "imax": 45.5
+   },
+   "sine_a150_f2": {
+    "cmd_amp": 149.9,
+    "gain": 0.249,
+    "lag_ms": 270.3,
+    "resid_rms": 26.1,
+    "imax": 45.5
+   }
+  }
+ }
+}

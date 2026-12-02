@@ -1,0 +1,1703 @@
+{
+ "created": "2026-11-30",
+ "source": "two-camera silhouette alignment of 2026-11-30 (the mapping the released policy was trained with)",
+ "method": "Full-resolution silhouette bundle adjustment. Observed white-hand mask (improved segmentation) vs MuJoCo-rendered model outline (official scene_right.xml, UNMODIFIED geometry, finger-bone + skin meshes white, palm bone dark). Unknowns fitted jointly: 4 camera->palm poses, linear ticks->qpos map of all 16 joints (applied to all 16 servos' hold ticks in every frame), per-view boundary bias. Data: 838 frames = 2 runs x 2 views x (neutral + settled levels); levels excluded where the moving servo did not reach its target (>15 ticks), another servo was pushed (>8 ticks), the model fingers interpenetrate (<0.5 mm) or the mapped angle leaves the MuJoCo range.",
+ "model": "qpos_rad = rad_per_tick * ticks + offset_rad  (valid inside usable_ticks; clip to mujoco_range_deg). Optional: quadratic_option.",
+ "joints": [
+  {
+   "servo_id": 1,
+   "joint": "right_index_pip",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 1937,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0020872623141173887,
+   "deg_per_tick": -0.11959132133563588,
+   "offset_rad": 5.771589155022304,
+   "saved_neutral_ticks": 2576,
+   "deg_at_saved_neutral": 22.620455905657025,
+   "saved_range_ticks": [
+    1881,
+    3003
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    108.00025255097965
+   ],
+   "usable_ticks": [
+    1881,
+    2932
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.42,
+   "per_level_free_vs_line_rms_deg": 4.82,
+   "note": "levels beyond the MuJoCo range; image-measured angle there (run, ticks, deg): [('run1', 2944, -3.9), ('run2', 2944, -15.7)]",
+   "saved_range_deg_by_mapping": [
+    -28.445038304659516,
+    105.73642423392394
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    8.4,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11838055124965723,
+     -0.11999669713373458
+    ],
+    "deg_at_saved_neutral": [
+     22.8819789228958,
+     23.477544272105074
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 1.7
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": 0.11,
+   "quadratic_option": {
+    "rad_per_tick": -0.002021023767234807,
+    "offset_rad": 5.598354441593651,
+    "quad_rad_per_kilotick2": 0.15426796863123002,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     16.8,
+     2.6
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     4.27,
+     1.61
+    ],
+    "reproducible": false
+   },
+   "excluded_levels_detail": [
+    {
+     "run": "run1",
+     "target": 2947,
+     "dir": "up",
+     "ticks": 2944,
+     "model_finger_distance_mm": 7.86,
+     "other_finger": "middle",
+     "beyond_mujoco_range": true,
+     "mapped_deg": -20.7,
+     "image_free_fit_minus_map_deg": 16.9
+    },
+    {
+     "run": "run2",
+     "target": 2947,
+     "dir": "up",
+     "ticks": 2944,
+     "model_finger_distance_mm": 7.86,
+     "other_finger": "middle",
+     "beyond_mujoco_range": true,
+     "mapped_deg": -20.7,
+     "image_free_fit_minus_map_deg": 5.0
+    }
+   ]
+  },
+  {
+   "servo_id": 2,
+   "joint": "right_index_mcp",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 251,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id1"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0019224924822846617,
+   "deg_per_tick": -0.1101507053805403,
+   "offset_rad": 2.0462512406683033,
+   "saved_neutral_ticks": 1049,
+   "deg_at_saved_neutral": 1.6934699695154891,
+   "saved_range_ticks": [
+    203,
+    1157
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    94.99984017946129
+   ],
+   "usable_ticks": [
+    203,
+    1157
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.25,
+   "per_level_free_vs_line_rms_deg": 3.13,
+   "note": "",
+   "saved_range_deg_by_mapping": [
+    -10.202806211582866,
+    94.88096672145258
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.1107730472507898,
+     -0.11035061872780774
+    ],
+    "deg_at_saved_neutral": [
+     0.8153939523446442,
+     1.363332761086848
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 0.6
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -0.64,
+   "quadratic_option": {
+    "rad_per_tick": -0.001839929078798026,
+    "offset_rad": 1.9607632034269002,
+    "quad_rad_per_kilotick2": 0.14308137678428684,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     10.8,
+     6.2
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     5.87,
+     0.1
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": []
+  },
+  {
+   "servo_id": 3,
+   "joint": "right_index_abd",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 2777,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id2"
+     ]
+    }
+   ],
+   "rad_per_tick": 0.0021400192747552866,
+   "deg_per_tick": 0.12261407252012524,
+   "offset_rad": -6.829862718399374,
+   "saved_neutral_ticks": 3122,
+   "deg_at_saved_neutral": -8.521174010200594,
+   "saved_range_ticks": [
+    2747,
+    3345
+   ],
+   "mujoco_range_deg": [
+    -59.918207341396105,
+    14.081583730930241
+   ],
+   "usable_ticks": [
+    2747,
+    3306
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.25,
+   "per_level_free_vs_line_rms_deg": 1.5,
+   "note": "levels beyond the MuJoCo range; image-measured angle there (run, ticks, deg): [('run1', 3310, 8.7), ('run2', 3310, 9.6)]; extreme levels where the model fingers would interpenetrate: real finger is blocked by its neighbour (image angle lags the map)",
+   "saved_range_deg_by_mapping": [
+    -54.501451205247584,
+    18.82176416178734
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    4.7
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     0.12225107785185571,
+     0.12299044517687457
+    ],
+    "deg_at_saved_neutral": [
+     -8.849872046671381,
+     -8.338561476304983
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 0.6
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": 0.38,
+   "quadratic_option": {
+    "rad_per_tick": 0.0021905777544574973,
+    "offset_rad": -6.987622375862228,
+    "quad_rad_per_kilotick2": 0.20832530024671447,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     10.7,
+     13.5
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     1.68,
+     0.59
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": [
+    {
+     "run": "run1",
+     "target": 3255,
+     "dir": "up",
+     "ticks": 3252,
+     "model_finger_distance_mm": -0.89,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 7.3,
+     "image_free_fit_minus_map_deg": -1.1
+    },
+    {
+     "run": "run1",
+     "target": 3315,
+     "dir": "up",
+     "ticks": 3310,
+     "model_finger_distance_mm": -10.42,
+     "other_finger": "middle",
+     "beyond_mujoco_range": true,
+     "mapped_deg": 14.4,
+     "image_free_fit_minus_map_deg": -5.7
+    },
+    {
+     "run": "run1",
+     "target": 3255,
+     "dir": "down",
+     "ticks": 3258,
+     "model_finger_distance_mm": -1.66,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 8.0,
+     "image_free_fit_minus_map_deg": -0.5
+    },
+    {
+     "run": "run2",
+     "target": 3255,
+     "dir": "up",
+     "ticks": 3252,
+     "model_finger_distance_mm": -0.89,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 7.3,
+     "image_free_fit_minus_map_deg": -0.2
+    },
+    {
+     "run": "run2",
+     "target": 3315,
+     "dir": "up",
+     "ticks": 3310,
+     "model_finger_distance_mm": -10.4,
+     "other_finger": "middle",
+     "beyond_mujoco_range": true,
+     "mapped_deg": 14.4,
+     "image_free_fit_minus_map_deg": -4.8
+    },
+    {
+     "run": "run2",
+     "target": 3255,
+     "dir": "down",
+     "ticks": 3258,
+     "model_finger_distance_mm": -1.66,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 8.0,
+     "image_free_fit_minus_map_deg": 0.4
+    }
+   ]
+  },
+  {
+   "servo_id": 4,
+   "joint": "right_middle_abd",
+   "status": "measured",
+   "levels_used": 15,
+   "levels_total": 15,
+   "skipped_levels_contact": [],
+   "rad_per_tick": 0.002175969947457763,
+   "deg_per_tick": 0.12467389433663333,
+   "offset_rad": -1.014207952799056,
+   "saved_neutral_ticks": 477,
+   "deg_at_saved_neutral": 1.3596123545847794,
+   "saved_range_ticks": [
+    237,
+    773
+   ],
+   "mujoco_range_deg": [
+    -36.999895536163166,
+    36.999895536163166
+   ],
+   "usable_ticks": [
+    237,
+    763
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.04,
+   "per_level_free_vs_line_rms_deg": 4.46,
+   "note": "extreme levels where the model fingers would interpenetrate: real finger is blocked by its neighbour (image angle lags the map)",
+   "saved_range_deg_by_mapping": [
+    -28.562122286207217,
+    38.263085078228244
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    1.3
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     0.12454708317247244,
+     0.12444162796786783
+    ],
+    "deg_at_saved_neutral": [
+     0.8992636901310116,
+     1.6901765440608585
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 0.8
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -0.36,
+   "quadratic_option": {
+    "rad_per_tick": 0.002175113846311182,
+    "offset_rad": -1.0140089761129711,
+    "quad_rad_per_kilotick2": 0.05092867612232592,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     4.3,
+     0.1
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     0.17,
+     0.26
+    ],
+    "reproducible": false
+   },
+   "excluded_levels_detail": [
+    {
+     "run": "run1",
+     "target": 264,
+     "dir": "up",
+     "ticks": 268,
+     "model_finger_distance_mm": -8.76,
+     "other_finger": "index",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -21.0,
+     "image_free_fit_minus_map_deg": 3.8
+    },
+    {
+     "run": "run1",
+     "target": 317,
+     "dir": "up",
+     "ticks": 315,
+     "model_finger_distance_mm": -1.84,
+     "other_finger": "index",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -16.0,
+     "image_free_fit_minus_map_deg": -0.0
+    },
+    {
+     "run": "run1",
+     "target": 639,
+     "dir": "up",
+     "ticks": 636,
+     "model_finger_distance_mm": -2.2,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 18.2,
+     "image_free_fit_minus_map_deg": 0.6
+    },
+    {
+     "run": "run1",
+     "target": 693,
+     "dir": "up",
+     "ticks": 689,
+     "model_finger_distance_mm": -6.21,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 23.8,
+     "image_free_fit_minus_map_deg": -2.4
+    },
+    {
+     "run": "run1",
+     "target": 746,
+     "dir": "up",
+     "ticks": 741,
+     "model_finger_distance_mm": -9.06,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 29.4,
+     "image_free_fit_minus_map_deg": -5.2
+    },
+    {
+     "run": "run1",
+     "target": 693,
+     "dir": "down",
+     "ticks": 695,
+     "model_finger_distance_mm": -6.56,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 24.5,
+     "image_free_fit_minus_map_deg": -2.0
+    },
+    {
+     "run": "run1",
+     "target": 264,
+     "dir": "down",
+     "ticks": 268,
+     "model_finger_distance_mm": -8.78,
+     "other_finger": "index",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -21.0,
+     "image_free_fit_minus_map_deg": 3.8
+    },
+    {
+     "run": "run2",
+     "target": 264,
+     "dir": "up",
+     "ticks": 268,
+     "model_finger_distance_mm": -8.76,
+     "other_finger": "index",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -21.0,
+     "image_free_fit_minus_map_deg": 4.2
+    },
+    {
+     "run": "run2",
+     "target": 317,
+     "dir": "up",
+     "ticks": 315,
+     "model_finger_distance_mm": -1.84,
+     "other_finger": "index",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -16.0,
+     "image_free_fit_minus_map_deg": 0.2
+    },
+    {
+     "run": "run2",
+     "target": 639,
+     "dir": "up",
+     "ticks": 636,
+     "model_finger_distance_mm": -2.2,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 18.2,
+     "image_free_fit_minus_map_deg": 1.2
+    },
+    {
+     "run": "run2",
+     "target": 693,
+     "dir": "up",
+     "ticks": 689,
+     "model_finger_distance_mm": -6.21,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 23.8,
+     "image_free_fit_minus_map_deg": -1.5
+    },
+    {
+     "run": "run2",
+     "target": 746,
+     "dir": "up",
+     "ticks": 741,
+     "model_finger_distance_mm": -9.06,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 29.4,
+     "image_free_fit_minus_map_deg": -4.8
+    },
+    {
+     "run": "run2",
+     "target": 693,
+     "dir": "down",
+     "ticks": 695,
+     "model_finger_distance_mm": -6.56,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": 24.5,
+     "image_free_fit_minus_map_deg": -1.2
+    },
+    {
+     "run": "run2",
+     "target": 264,
+     "dir": "down",
+     "ticks": 268,
+     "model_finger_distance_mm": -8.78,
+     "other_finger": "index",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -21.0,
+     "image_free_fit_minus_map_deg": 4.2
+    }
+   ]
+  },
+  {
+   "servo_id": 5,
+   "joint": "right_pinky_abd",
+   "status": "measured",
+   "levels_used": 15,
+   "levels_total": 15,
+   "skipped_levels_contact": [],
+   "rad_per_tick": 0.002242849048381015,
+   "deg_per_tick": 0.12850578455716513,
+   "offset_rad": -3.193972959504867,
+   "saved_neutral_ticks": 1674,
+   "deg_at_saved_neutral": 32.11751289015653,
+   "saved_range_ticks": [
+    1357,
+    1904
+   ],
+   "mujoco_range_deg": [
+    -7.015295243581799,
+    66.98449582874454
+   ],
+   "usable_ticks": [
+    1369,
+    1904
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.49,
+   "per_level_free_vs_line_rms_deg": 0.74,
+   "note": "extreme levels where the model fingers would interpenetrate: real finger is blocked by its neighbour (image angle lags the map)",
+   "saved_range_deg_by_mapping": [
+    -8.618820814464803,
+    61.67384333830454
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    1.6,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     0.12794765531765728,
+     0.1281572458600149
+    ],
+    "deg_at_saved_neutral": [
+     31.805238696973444,
+     31.937441815599314
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 0.2
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": 0.39,
+   "quadratic_option": {
+    "rad_per_tick": 0.0022452288190087178,
+    "offset_rad": -3.198647375795631,
+    "quad_rad_per_kilotick2": 0.03843881773436099,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     -2.6,
+     5.7
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     0.22,
+     0.12
+    ],
+    "reproducible": false
+   },
+   "excluded_levels_detail": [
+    {
+     "run": "run1",
+     "target": 1384,
+     "dir": "up",
+     "ticks": 1392,
+     "model_finger_distance_mm": -1.35,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -3.9,
+     "image_free_fit_minus_map_deg": -0.3
+    },
+    {
+     "run": "run1",
+     "target": 1384,
+     "dir": "down",
+     "ticks": 1387,
+     "model_finger_distance_mm": -1.73,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -4.6,
+     "image_free_fit_minus_map_deg": 0.2
+    },
+    {
+     "run": "run2",
+     "target": 1384,
+     "dir": "up",
+     "ticks": 1390,
+     "model_finger_distance_mm": -1.49,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -4.3,
+     "image_free_fit_minus_map_deg": 0.1
+    },
+    {
+     "run": "run2",
+     "target": 1384,
+     "dir": "down",
+     "ticks": 1387,
+     "model_finger_distance_mm": -1.68,
+     "other_finger": "ring",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -4.6,
+     "image_free_fit_minus_map_deg": 0.2
+    }
+   ]
+  },
+  {
+   "servo_id": 6,
+   "joint": "right_pinky_pip",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 235,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0019779981048328897,
+   "deg_per_tick": -0.11333094329179993,
+   "offset_rad": 2.2819417999426337,
+   "saved_neutral_ticks": 1033,
+   "deg_at_saved_neutral": 13.674769810770014,
+   "saved_range_ticks": [
+    175,
+    1369
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    108.00025255097965
+   ],
+   "usable_ticks": [
+    201,
+    1330
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.5,
+   "per_level_free_vs_line_rms_deg": 2.11,
+   "note": "",
+   "saved_range_deg_by_mapping": [
+    -24.404427135274773,
+    110.91271915513437
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    4.4,
+    2.9
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11382659106404126,
+     -0.11261019149818996
+    ],
+    "deg_at_saved_neutral": [
+     14.818191726576291,
+     13.313713127975866
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 2.5
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -0.81,
+   "quadratic_option": {
+    "rad_per_tick": -0.0018775260410303527,
+    "offset_rad": 2.1787344033241878,
+    "quad_rad_per_kilotick2": 0.22199579721339477,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     11.9,
+     13.3
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     9.36,
+     1.44
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": []
+  },
+  {
+   "servo_id": 7,
+   "joint": "right_pinky_mcp",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 2767,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id6"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0019145390011037083,
+   "deg_per_tick": -0.10969500447643495,
+   "offset_rad": 6.918843470368741,
+   "saved_neutral_ticks": 3258,
+   "deg_at_saved_neutral": 39.034205379551636,
+   "saved_range_ticks": [
+    2712,
+    3804
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    97.99984719476628
+   ],
+   "usable_ticks": [
+    2720,
+    3796
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.79,
+   "per_level_free_vs_line_rms_deg": 1.06,
+   "note": "",
+   "saved_range_deg_by_mapping": [
+    -20.8592670645818,
+    98.92767782368514
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.9,
+    0.9
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11080269609908408,
+     -0.1091225914616896
+    ],
+    "deg_at_saved_neutral": [
+     37.59955220319573,
+     39.474021769618275
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 2.8
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.9,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -0.0,
+   "quadratic_option": {
+    "rad_per_tick": -0.001928898682311965,
+    "offset_rad": 6.9645734561452475,
+    "quad_rad_per_kilotick2": 0.12907827585665393,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     7.9,
+     6.5
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     2.2,
+     2.2
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": []
+  },
+  {
+   "servo_id": 8,
+   "joint": "right_middle_pip",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 1347,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.002008731863098564,
+   "deg_per_tick": -0.1150918579289984,
+   "offset_rad": 4.359814609225251,
+   "saved_neutral_ticks": 1834,
+   "deg_at_saved_neutral": 38.720509126302076,
+   "saved_range_ticks": [
+    1293,
+    2375
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    106.99986824068124
+   ],
+   "usable_ticks": [
+    1293,
+    2344
+   ],
+   "per_level_free_vs_line_median_abs_deg": 2.9,
+   "per_level_free_vs_line_rms_deg": 6.45,
+   "note": "in the extended half the middle fingertip leaves the cam6 image and the side view sees it at ~1 px/deg: slope is the least observable of the PIPs",
+   "saved_range_deg_by_mapping": [
+    -23.54418601328604,
+    100.98520426589022
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    3.5,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11613374168115008,
+     -0.11487919016504414
+    ],
+    "deg_at_saved_neutral": [
+     38.90283451780356,
+     39.37996528732477
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 1.1
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": 0.04,
+   "quadratic_option": {
+    "rad_per_tick": -0.0019651680146706868,
+    "offset_rad": 4.276373472329976,
+    "quad_rad_per_kilotick2": 0.2467058107000468,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     14.3,
+     13.9
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     4.14,
+     4.14
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": []
+  },
+  {
+   "servo_id": 9,
+   "joint": "right_middle_mcp",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 1026,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.001939321932938382,
+   "deg_per_tick": -0.11111496187452216,
+   "offset_rad": 3.4719579557240206,
+   "saved_neutral_ticks": 1755,
+   "deg_at_saved_neutral": 3.9217794200691305,
+   "saved_range_ticks": [
+    976,
+    1981
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    91.000021811653
+   ],
+   "usable_ticks": [
+    976,
+    1970
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.79,
+   "per_level_free_vs_line_rms_deg": 1.7,
+   "note": "",
+   "saved_range_deg_by_mapping": [
+    -21.190201963572893,
+    90.48033472032189
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    1.2,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11208952632579315,
+     -0.11073237103909046
+    ],
+    "deg_at_saved_neutral": [
+     2.8725772711545017,
+     4.011545338893038
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 1.4
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -0.64,
+   "quadratic_option": {
+    "rad_per_tick": -0.0018658282753762202,
+    "offset_rad": 3.3440552055937505,
+    "quad_rad_per_kilotick2": 0.1329112730394688,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     9.7,
+     6.3
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     4.62,
+     0.39
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": []
+  },
+  {
+   "servo_id": 10,
+   "joint": "right_ring_mcp",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 3285,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id9"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0019774851252172547,
+   "deg_per_tick": -0.11330155172484782,
+   "offset_rad": 7.917118105277012,
+   "saved_neutral_ticks": 3778,
+   "deg_at_saved_neutral": 25.564190922508768,
+   "saved_range_ticks": [
+    3235,
+    4239
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    91.000021811653
+   ],
+   "usable_ticks": [
+    3235,
+    4180
+   ],
+   "per_level_free_vs_line_median_abs_deg": 0.57,
+   "per_level_free_vs_line_rms_deg": 1.19,
+   "note": "levels beyond the MuJoCo range; image-measured angle there (run, ticks, deg): [('run1', 4188, -18.0), ('run2', 4188, -19.6)]",
+   "saved_range_deg_by_mapping": [
+    -26.667824422646117,
+    87.0869335091011
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    6.7,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11424803558362921,
+     -0.11286953976990424
+    ],
+    "deg_at_saved_neutral": [
+     23.996871117194488,
+     25.996029911236665
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 2.6
+   },
+   "suggested_randomization": {
+    "offset_deg": 2.0,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": 0.1,
+   "quadratic_option": {
+    "rad_per_tick": -0.001949601449024973,
+    "offset_rad": 7.811237295426954,
+    "quad_rad_per_kilotick2": 0.14173871298162358,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     9.3,
+     6.5
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     2.39,
+     1.73
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": [
+    {
+     "run": "run1",
+     "target": 4189,
+     "dir": "up",
+     "ticks": 4188,
+     "model_finger_distance_mm": 5.98,
+     "other_finger": "middle",
+     "beyond_mujoco_range": true,
+     "mapped_deg": -21.0,
+     "image_free_fit_minus_map_deg": 3.0
+    },
+    {
+     "run": "run2",
+     "target": 4189,
+     "dir": "up",
+     "ticks": 4188,
+     "model_finger_distance_mm": 5.98,
+     "other_finger": "middle",
+     "beyond_mujoco_range": true,
+     "mapped_deg": -21.0,
+     "image_free_fit_minus_map_deg": 1.4
+    }
+   ]
+  },
+  {
+   "servo_id": 11,
+   "joint": "right_ring_pip",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 1586,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0019491148587804268,
+   "deg_per_tick": -0.11167605519435593,
+   "offset_rad": 4.787181639883726,
+   "saved_neutral_ticks": 2231,
+   "deg_at_saved_neutral": 25.136024589245753,
+   "saved_range_ticks": [
+    1532,
+    2620
+   ],
+   "mujoco_range_deg": [
+    -20.000237754631645,
+    106.99986824068124
+   ],
+   "usable_ticks": [
+    1532,
+    2620
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.86,
+   "per_level_free_vs_line_rms_deg": 2.35,
+   "note": "",
+   "saved_range_deg_by_mapping": [
+    -18.30596088135871,
+    103.19758717010053
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11305397612917902,
+     -0.1101580691160415
+    ],
+    "deg_at_saved_neutral": [
+     26.46604073229549,
+     24.759906449639583
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.3,
+    "run1_run2_max_angle_diff_deg": 3.7
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.7,
+    "scale_pct": 2.6
+   },
+   "hysteresis_down_minus_up_deg": 0.01,
+   "quadratic_option": {
+    "rad_per_tick": -0.0019312814704730917,
+    "offset_rad": 4.746450180643684,
+    "quad_rad_per_kilotick2": 0.15580382580064636,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     6.6,
+     10.8
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     4.36,
+     1.35
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": []
+  },
+  {
+   "servo_id": 12,
+   "joint": "right_ring_abd",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": -371,
+     "dir": "up",
+     "why": [
+      "pushed_id11"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0017313059118687364,
+   "deg_per_tick": -0.09919652179612705,
+   "offset_rad": -0.13435576134833896,
+   "saved_neutral_ticks": -146,
+   "deg_at_saved_neutral": 6.784674103707814,
+   "saved_range_ticks": [
+    -396,
+    103
+   ],
+   "mujoco_range_deg": [
+    -27.259613018939177,
+    46.16722025825634
+   ],
+   "usable_ticks": [
+    -396,
+    103
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.3,
+   "per_level_free_vs_line_rms_deg": 1.95,
+   "note": "extreme levels where the model fingers would interpenetrate: real finger is blocked by its neighbour (image angle lags the map)",
+   "saved_range_deg_by_mapping": [
+    -17.915259823527823,
+    31.583804552739576
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.09996315737324189,
+     -0.09667867863953025
+    ],
+    "deg_at_saved_neutral": [
+     6.583084037441272,
+     6.778696157535773
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.7,
+    "run1_run2_max_angle_diff_deg": 1.0
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.5,
+    "scale_pct": 3.3
+   },
+   "hysteresis_down_minus_up_deg": -0.97,
+   "quadratic_option": {
+    "rad_per_tick": -0.001851396097846549,
+    "offset_rad": -0.15217460669066263,
+    "quad_rad_per_kilotick2": -1.0917600570196078,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     -63.4,
+     -59.7
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     -3.91,
+     -3.88
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": [
+    {
+     "run": "run1",
+     "target": 28,
+     "dir": "up",
+     "ticks": 25,
+     "model_finger_distance_mm": -2.71,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -9.1,
+     "image_free_fit_minus_map_deg": 0.8
+    },
+    {
+     "run": "run1",
+     "target": 78,
+     "dir": "up",
+     "ticks": 73,
+     "model_finger_distance_mm": -5.29,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -13.6,
+     "image_free_fit_minus_map_deg": 3.5
+    },
+    {
+     "run": "run1",
+     "target": 28,
+     "dir": "down",
+     "ticks": 30,
+     "model_finger_distance_mm": -2.98,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -9.6,
+     "image_free_fit_minus_map_deg": 0.7
+    },
+    {
+     "run": "run2",
+     "target": 28,
+     "dir": "up",
+     "ticks": 25,
+     "model_finger_distance_mm": -2.71,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -9.1,
+     "image_free_fit_minus_map_deg": 0.9
+    },
+    {
+     "run": "run2",
+     "target": 78,
+     "dir": "up",
+     "ticks": 73,
+     "model_finger_distance_mm": -5.29,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -13.6,
+     "image_free_fit_minus_map_deg": 3.7
+    },
+    {
+     "run": "run2",
+     "target": 28,
+     "dir": "down",
+     "ticks": 30,
+     "model_finger_distance_mm": -2.98,
+     "other_finger": "middle",
+     "beyond_mujoco_range": false,
+     "mapped_deg": -9.6,
+     "image_free_fit_minus_map_deg": 0.9
+    }
+   ]
+  },
+  {
+   "servo_id": 13,
+   "joint": "right_thumb_mcp",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 1426,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0018208979105399715,
+   "deg_per_tick": -0.1043297651981305,
+   "offset_rad": 3.6471494614530857,
+   "saved_neutral_ticks": 2015,
+   "deg_at_saved_neutral": -1.2582054795600517,
+   "saved_range_ticks": [
+    1380,
+    2309
+   ],
+   "mujoco_range_deg": [
+    -49.99973494988642,
+    49.99973494988642
+   ],
+   "usable_ticks": [
+    1524,
+    2309
+   ],
+   "per_level_free_vs_line_median_abs_deg": 2.3,
+   "per_level_free_vs_line_rms_deg": 2.91,
+   "note": "levels beyond the MuJoCo range; image-measured angle there (run, ticks, deg): [('run1', 1517, 55.0), ('run1', 1429, 63.2), ('run2', 1517, 53.3), ('run2', 1429, 62.3)]",
+   "saved_range_deg_by_mapping": [
+    -31.93115644781041,
+    64.99119542125284
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    15.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.10316968015506726,
+     -0.10473358916652377
+    ],
+    "deg_at_saved_neutral": [
+     1.5431982991952067,
+     -1.5806320906457572
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.6,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 3.6
+   },
+   "suggested_randomization": {
+    "offset_deg": 3.1,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -0.28,
+   "quadratic_option": {
+    "rad_per_tick": -0.0017869588975187327,
+    "offset_rad": 3.5778941702973825,
+    "quad_rad_per_kilotick2": 0.17742415746474988,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     12.1,
+     8.8
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     4.1,
+     0.88
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": [
+    {
+     "run": "run1",
+     "target": 1519,
+     "dir": "up",
+     "ticks": 1517,
+     "model_finger_distance_mm": 13.68,
+     "other_finger": "index",
+     "beyond_mujoco_range": true,
+     "mapped_deg": 51.1,
+     "image_free_fit_minus_map_deg": 3.9
+    },
+    {
+     "run": "run1",
+     "target": 1426,
+     "dir": "down",
+     "ticks": 1429,
+     "model_finger_distance_mm": 14.17,
+     "other_finger": "index",
+     "beyond_mujoco_range": true,
+     "mapped_deg": 60.3,
+     "image_free_fit_minus_map_deg": 2.9
+    },
+    {
+     "run": "run2",
+     "target": 1519,
+     "dir": "up",
+     "ticks": 1517,
+     "model_finger_distance_mm": 13.68,
+     "other_finger": "index",
+     "beyond_mujoco_range": true,
+     "mapped_deg": 51.1,
+     "image_free_fit_minus_map_deg": 2.3
+    },
+    {
+     "run": "run2",
+     "target": 1426,
+     "dir": "down",
+     "ticks": 1429,
+     "model_finger_distance_mm": 14.17,
+     "other_finger": "index",
+     "beyond_mujoco_range": true,
+     "mapped_deg": 60.3,
+     "image_free_fit_minus_map_deg": 2.1
+    }
+   ]
+  },
+  {
+   "servo_id": 14,
+   "joint": "right_thumb_abd",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 2574,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0021892389178610576,
+   "deg_per_tick": -0.12543415033922609,
+   "offset_rad": 5.625363608053752,
+   "saved_neutral_ticks": 2984,
+   "deg_at_saved_neutral": -51.98591164428566,
+   "saved_range_ticks": [
+    2548,
+    3059
+   ],
+   "mujoco_range_deg": [
+    -62.00033596890151,
+    0.0
+   ],
+   "usable_ticks": [
+    2570,
+    3059
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.03,
+   "per_level_free_vs_line_rms_deg": 1.53,
+   "note": "",
+   "saved_range_deg_by_mapping": [
+    -61.3934729197276,
+    2.7033779036169374
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    0.0,
+    2.7
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.12435945816270624,
+     -0.12531646712537292
+    ],
+    "deg_at_saved_neutral": [
+     -50.51352083445923,
+     -52.064553596788826
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.0,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 1.6
+   },
+   "suggested_randomization": {
+    "offset_deg": 1.6,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -0.82,
+   "quadratic_option": {
+    "rad_per_tick": -0.0021516945406450266,
+    "offset_rad": 5.512930917371173,
+    "quad_rad_per_kilotick2": 0.12389202975046451,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     -0.5,
+     12.2
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     1.35,
+     0.04
+    ],
+    "reproducible": false
+   },
+   "excluded_levels_detail": []
+  },
+  {
+   "servo_id": 15,
+   "joint": "right_thumb_dip",
+   "status": "measured_low_confidence",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 2969,
+     "dir": "up",
+     "why": [
+      "not_reached"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.0019539887816212628,
+   "deg_per_tick": -0.11195531040280823,
+   "offset_rad": 7.066590213263127,
+   "saved_neutral_ticks": 3666,
+   "deg_at_saved_neutral": -5.54237316826551,
+   "saved_range_ticks": [
+    2909,
+    4107
+   ],
+   "mujoco_range_deg": [
+    -48.92142837945021,
+    83.07888029396936
+   ],
+   "usable_ticks": [
+    2909,
+    4053
+   ],
+   "per_level_free_vs_line_median_abs_deg": 3.0,
+   "per_level_free_vs_line_rms_deg": 5.16,
+   "note": "run1 views (fingertip end + cam6) constrain the thumb DIP poorly; run2 side view dominates; run1-only vs run2-only fits differ up to ~6 deg",
+   "saved_range_deg_by_mapping": [
+    -54.91466505590392,
+    79.20779680666037
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    6.0,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11281743720827785,
+     -0.11117948718938314
+    ],
+    "deg_at_saved_neutral": [
+     -9.725945871076757,
+     -4.243698450943551
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 2.7,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 6.1
+   },
+   "suggested_randomization": {
+    "offset_deg": 5.5,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -0.96,
+   "quadratic_option": {
+    "rad_per_tick": -0.001901943453369657,
+    "offset_rad": 6.874573454452018,
+    "quad_rad_per_kilotick2": 0.163939062601553,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     16.5,
+     8.5
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     5.38,
+     1.83
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": []
+  },
+  {
+   "servo_id": 16,
+   "joint": "right_thumb_pip",
+   "status": "measured",
+   "levels_used": 14,
+   "levels_total": 15,
+   "skipped_levels_contact": [
+    {
+     "target": 55,
+     "dir": "up",
+     "why": [
+      "not_reached",
+      "pushed_id15"
+     ]
+    }
+   ],
+   "rad_per_tick": -0.001962609346213741,
+   "deg_per_tick": -0.11244923237097715,
+   "offset_rad": 1.2251459845320345,
+   "saved_neutral_ticks": 798,
+   "deg_at_saved_neutral": -19.538793230954145,
+   "saved_range_ticks": [
+    3,
+    1048
+   ],
+   "mujoco_range_deg": [
+    -45.5157672451926,
+    70.47380880109125
+   ],
+   "usable_ticks": [
+    3,
+    1029
+   ],
+   "per_level_free_vs_line_median_abs_deg": 1.81,
+   "per_level_free_vs_line_rms_deg": 4.03,
+   "note": "",
+   "saved_range_deg_by_mapping": [
+    -47.65110132369845,
+    69.85834650397268
+   ],
+   "real_exceeds_mujoco_by_deg": [
+    2.1,
+    0.0
+   ],
+   "run1_vs_run2": {
+    "deg_per_tick": [
+     -0.11165896678924468,
+     -0.11257834032517149
+    ],
+    "deg_at_saved_neutral": [
+     -21.86967539077834,
+     -19.625458331994196
+    ]
+   },
+   "uncertainty": {
+    "offset_deg": 1.1,
+    "slope_pct": 1.0,
+    "run1_run2_max_angle_diff_deg": 3.0
+   },
+   "suggested_randomization": {
+    "offset_deg": 2.2,
+    "scale_pct": 2.0
+   },
+   "hysteresis_down_minus_up_deg": -1.07,
+   "quadratic_option": {
+    "rad_per_tick": -0.0019132176719804234,
+    "offset_rad": 1.187075856658551,
+    "quad_rad_per_kilotick2": 0.1094768690001858,
+    "formula": "qpos = rad_per_tick*ticks + offset_rad + quad_rad_per_kilotick2*((ticks - saved_neutral_ticks)/1000)^2",
+    "quad_deg_per_kilotick2_run1_run2": [
+     11.4,
+     4.9
+    ],
+    "quad_effect_at_saved_range_ends_deg": [
+     3.96,
+     0.39
+    ],
+    "reproducible": true
+   },
+   "excluded_levels_detail": []
+  }
+ ],
+ "registration_file": "not published"
+}

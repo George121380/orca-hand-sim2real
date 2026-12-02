@@ -1,0 +1,5 @@
+{
+ "note": "Wrist hinge of the Feetech base in the frame of AprilTag 36h11 id 320 (20 mm) stuck on the wrist base. Used only to seed the camera pose from the tag; the fit itself does not depend on it.",
+ "point_m": [-0.0021820035737888034, -0.045510943092321746, -0.012601418032344552],
+ "direction": [0.9924995726150163, -0.013957336535712093, -0.12144871804938497]
+}

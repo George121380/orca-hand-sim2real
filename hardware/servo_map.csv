@@ -1,0 +1,18 @@
+servo_id,mujoco_joint,ratchet_side_tendon,horn_side_tendon,saved_min_ticks,saved_neutral_ticks,saved_max_ticks,deg_per_tick,deg_at_neutral
+1,right_index_pip,index tip extensor,index tip flexor,1880,2576,2705,-0.1174,+24.0
+2,right_index_mcp,index middle extensor,index middle flexor,184,1049,1260,-0.1098,+0.3
+3,right_index_abd,index base left,index base right,2702,3122,3349,+0.1216,-9.3
+4,right_middle_abd,middle base left,middle base right,189,477,721,+0.1195,+2.7
+5,right_pinky_abd,pinky base left,pinky base right,1329,1674,1927,+0.1266,+32.2
+6,right_pinky_pip,pinky tip extensor,pinky tip flexor,188,1033,1183,-0.1137,+7.8
+7,right_pinky_mcp,pinky middle extensor,pinky middle flexor,2810,3258,3802,-0.1070,+36.4
+8,right_middle_pip,middle tip extensor,middle tip flexor,1266,1834,2211,-0.1174,+37.9
+9,right_middle_mcp,middle middle extensor,middle middle flexor,866,1755,1932,-0.1088,-0.7
+10,right_ring_mcp,ring middle extensor,ring middle flexor,3035,3778,4077,-0.1074,+12.7
+11,right_ring_pip,ring tip extensor,ring tip flexor,1487,2231,2528,-0.1119,+22.8
+12,right_ring_abd,ring base left,ring base right,-774,-502,-230,-0.1243,+10.8
+13,right_thumb_mcp,thumb base back,thumb base front,1438,2015,2158,-0.0994,-21.9
+14,right_thumb_abd,thumb base down,thumb base up,2496,2687,2878,-0.1355,-39.0
+15,right_thumb_dip,thumb tip extensor,thumb tip flexor,2662,3666,3707,-0.1135,-38.0
+16,right_thumb_pip,thumb middle extensor,thumb middle flexor,2,400,797,-0.1104,-8.8
+17,right_wrist,,wrist,3400,3592,3993,,
