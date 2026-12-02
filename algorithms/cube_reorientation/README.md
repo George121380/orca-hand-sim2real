@@ -6,11 +6,13 @@ Palm-up, the hand turns a 55 mm cube with an AprilTag on every face until a requ
 trained in simulation against a servo model fitted to bench measurements and the joint mapping from
 [real-to-sim alignment](../real2sim_alignment), then run on the real hand with two cameras tracking the cube.
 
-| Real hand, policy p16: random goals, 8 in a row within 90 s ([full run](../../docs/media/cube_real_p16_8goals.mp4)) |
+| Real hand, policy p16: random goals, goals 4-8 of a run with 8 in a row in 65 s ([another full run](../../docs/media/cube_real_p16_8goals.mp4), 8 goals in 90 s) |
 |---|
 | <img src="../../docs/media/cube_hero.webp" width="100%" alt="real hand"> |
 
-Coloured faces: the cube pose re-estimated from the tags in every frame. Top-right: the goal, seen from the same camera; when a goal is reached it flies onto the cube. Shown at 3x speed.
+**x1**
+
+Coloured faces: the cube pose re-estimated from the tags in every frame. Top-right: the goal, seen from the same camera; when a goal is reached it flies onto the cube. Real time.
 
 | Simulation (policy + planner, goal cube on the left) | First real-hand test, 2026-12-01 (roll toward the wrist, 6.7 s) |
 |---|---|

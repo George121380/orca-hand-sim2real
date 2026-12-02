@@ -10,10 +10,12 @@ learning experiments run on it.
   <img src="docs/media/cube_hero.webp" width="100%" alt="The real hand turning a cube to random target orientations">
 </p>
 
-*The real hand turning a 55 mm cube to random target orientations (3x speed). The policy was trained only in
-simulation. Coloured faces: the cube pose tracked from its tags in each camera; top right: the current goal, which flies
-onto the cube when it is reached. 8 goals in a row within 90 s —
-[full run](docs/media/cube_real_p16_8goals.mp4) · [how it was done](algorithms/cube_reorientation).*
+**x1**
+
+*The real hand turning a 55 mm cube to random target orientations, in real time: goals 4 to 8 of a run that reached
+8 in a row in 65 s. The policy was trained only in simulation. Coloured faces: the cube pose tracked from its tags in
+each camera; top right: the current goal, which flies onto the cube when it is reached.
+[Another full run](docs/media/cube_real_p16_8goals.mp4) (8 goals in 90 s) · [how it was done](algorithms/cube_reorientation).*
 
 ## What is here
 
