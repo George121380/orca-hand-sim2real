@@ -10,8 +10,6 @@ learning experiments run on it.
   <img src="docs/media/cube_hero.webp" width="100%" alt="The real hand turning a cube to random target orientations">
 </p>
 
-**x1**
-
 *The real hand turning a 55 mm cube to random target orientations, in real time: goals 4 to 8 of a run that reached
 8 in a row in 65 s. The policy was trained only in simulation. Coloured faces: the cube pose tracked from its tags in
 each camera; top right: the current goal, which flies onto the cube when it is reached.

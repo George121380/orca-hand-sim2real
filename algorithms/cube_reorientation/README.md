@@ -10,8 +10,6 @@ trained in simulation against a servo model fitted to bench measurements and the
 |---|
 | <img src="../../docs/media/cube_hero.webp" width="100%" alt="real hand"> |
 
-**x1**
-
 Coloured faces: the cube pose re-estimated from the tags in every frame. Top-right: the goal, seen from the same camera; when a goal is reached it flies onto the cube. Real time.
 
 | Simulation (policy + planner, goal cube on the left) | First real-hand test, 2026-12-01 (roll toward the wrist, 6.7 s) |
